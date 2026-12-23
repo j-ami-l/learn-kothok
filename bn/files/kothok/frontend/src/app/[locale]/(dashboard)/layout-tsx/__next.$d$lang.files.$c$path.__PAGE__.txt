@@ -1,0 +1,31 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+12:I[1453,["$4"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[1453,["$4"],"$16"]
+18:"MetadataBoundary"
+19:I[1453,["$4"],"$18"]
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok/frontend/src/app/[locale]/(dashboard)/layout.tsx"}],[null,["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","g15",{"children":[["$","$L11",null,{"href":"/bn/guides/g15-nextjs/","children":"Next.js, দুই ভাষা আর Tailwind"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"<span id=\"L1\" data-l=\"1\"><i class=\"tk\">import</i> { DashboardShell } <i class=\"tk\">from</i> <i class=\"ts\">\"@/components/DashboardShell\"</i>;</span>\n<span id=\"L2\" data-l=\"2\"></span>\n<span id=\"L3\" data-l=\"3\"><i class=\"tk\">export</i> <i class=\"tk\">default</i> <i class=\"tk\">function</i> <i class=\"tf\">DashboardLayout</i>({</span>\n<span id=\"L4\" data-l=\"4\">  children,</span>\n<span id=\"L5\" data-l=\"5\">}<i class=\"tk\">:</i> {</span>\n<span id=\"L6\" data-l=\"6\">  children<i class=\"tk\">:</i> <i class=\"tf\">React</i>.<i class=\"tf\">ReactNode</i>;</span>\n<span id=\"L7\" data-l=\"7\">}) {</span>\n<span id=\"L8\" data-l=\"8\" class=\"used\">  <i class=\"tk\">return</i> &lt;<i class=\"tn\">DashboardShell</i>&gt;{children}&lt;/<i class=\"tn\">DashboardShell</i>&gt;;</span>\n<span id=\"L9\" data-l=\"9\">}</span>"}}]}]]]}]],[["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}],["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/frontend/src/app/%5Blocale%5D/(dashboard)/layout-tsx","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"layout.tsx · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/frontend/src/app/[locale]/(dashboard)/layout.tsx"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/frontend/src/app/[locale]/(dashboard)/layout-tsx/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/frontend/src/app/[locale]/(dashboard)/layout-tsx/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/frontend/src/app/[locale]/(dashboard)/layout-tsx/"}],["$","meta","5",{"property":"og:title","content":"layout.tsx"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/frontend/src/app/[locale]/(dashboard)/layout.tsx"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/frontend/src/app/[locale]/(dashboard)/layout-tsx/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"layout.tsx"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/frontend/src/app/[locale]/(dashboard)/layout.tsx"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":null,"s":"$9"}},"u":"$@1b","b":"lfW25zm14Lmi4-rPI6Xy8"}
+14:null
+1b:true
+9:300
+9:C
+b:"$undefined"
+7:"$undefined"
+1a:"$undefined"
+15:"$undefined"

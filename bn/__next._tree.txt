@@ -1,0 +1,5 @@
+:HL["/learn-kothok/_next/static/chunks/0d019r6cg_7ky.css","style"]
+:HC["/",""]
+2:[["children",{"s":"__PAGE__","h":128}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":131120,"c":"$Q2"}]]
+0:{"b":"lfW25zm14Lmi4-rPI6Xy8","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

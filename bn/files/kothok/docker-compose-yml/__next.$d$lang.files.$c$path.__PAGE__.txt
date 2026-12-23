@@ -1,0 +1,209 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+1c:"ViewportBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[1453,["$4"],"$1e"]
+20:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok/docker-compose.yml"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 394","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"যারা এই ফাইল ব্যবহার করে"}],["$","text",null,{"className":"elabel","x":821,"y":"16","children":"এই ফাইল যাদের ব্যবহার করে"}],[["$","path","kothok-learning/practice/issues/tasks.json",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 174C304 174 300 204 350 204"}],["$","path","kothok/Makefile",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 234C304 234 300 204 350 204"}]],[["$","path","kothok/backend/app/main.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 204C650 204 646 54 696 54"}],["$","path","kothok/docker/db/init/01-roles.sh",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 204C650 204 646 114 696 114"}],["$","path","kothok/docker-compose.override.yml",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 204C650 204 646 174 696 174"}],["$","path","kothok/backend/Dockerfile",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 204C650 204 646 234 696 234"}],["$","path","kothok/backend/app/core/config.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 204C650 204 646 294 696 294"}],["$","path","kothok/backend/app/worker.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 204C650 204 646 354 696 354"}]],[["$","$L11","kothok-learning/practice/issues/tasks.json",{"href":"/bn/files/kothok-learning/practice/issues/tasks-json/","aria-label":"kothok-learning/practice/issues/tasks.json","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":179,"className":"mono","children":"issues/tasks.json"}]]}]}],["$","$L11","kothok/Makefile",{"href":"/bn/files/kothok/Makefile/","aria-label":"kothok/Makefile","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":210,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":239,"className":"mono","children":"kothok/Makefile"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":180,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":209,"className":"mono","children":"kothok/docker-compose.yml"}]]}],[["$","$L11","kothok/backend/app/main.py",{"href":"/bn/files/kothok/backend/app/main-py/","aria-label":"kothok/backend/app/main.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"app/main.py"}]]}]}],["$","$L11","kothok/docker/db/init/01-roles.sh",{"href":"/bn/files/kothok/docker/db/init/01-roles-sh/","aria-label":"kothok/docker/db/init/01-roles.sh","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":119,"className":"mono","children":"init/01-roles.sh"}]]}]}],["$","$L11","kothok/docker-compose.override.yml",{"href":"/bn/files/kothok/docker-compose-override-yml/","aria-label":"kothok/docker-compose.override.yml","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":179,"className":"mono","children":"…docker-compose.override.yml"}]]}]}],["$","$L11","kothok/backend/Dockerfile",{"href":"/bn/files/kothok/backend/Dockerfile/","aria-label":"kothok/backend/Dockerfile","children":"$L12"}],"$L13","$L14"]]}]}]]}],"$L15"],"$L16"],"$L17"]}]],["$L18","$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/docker-compose-yml","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"docker-compose.yml · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docker-compose.yml"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docker-compose-yml/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docker-compose-yml/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/docker-compose-yml/"}],["$","meta","5",{"property":"og:title","content":"docker-compose.yml"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docker-compose.yml"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docker-compose-yml/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"docker-compose.yml"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docker-compose.yml"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$9"}},"u":"$@22","b":"lfW25zm14Lmi4-rPI6Xy8"}
+24:I[1453,["$4"],"OutletBoundary"]
+12:["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":210,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":239,"className":"mono","children":"backend/Dockerfile"}]]}]
+13:["$","$L11","kothok/backend/app/core/config.py",{"href":"/bn/files/kothok/backend/app/core/config-py/","aria-label":"kothok/backend/app/core/config.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":270,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":299,"className":"mono","children":"core/config.py"}]]}]}]
+14:["$","$L11","kothok/backend/app/worker.py",{"href":"/bn/files/kothok/backend/app/worker-py/","aria-label":"kothok/backend/app/worker.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":330,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":359,"className":"mono","children":"app/worker.py"}]]}]}]
+15:["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok-learning/practice/issues/tasks.json",{"children":[["$","$L11",null,{"href":"/bn/files/kothok-learning/practice/issues/tasks-json/","children":["$","code",null,{"children":"kothok-learning/practice/issues/tasks.json"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/05-issue-sequence/#pic-w-05","children":["ধাপে ধাপে দেখুন",": ","issue-র ক্রম, F0 থেকে v1.1"]}]}]]}],["$","li","kothok/Makefile",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/Makefile/","children":["$","code",null,{"children":"kothok/Makefile"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/09-kothok-docker-tour/#pic-w-09","children":["ধাপে ধাপে দেখুন",": ","Kothok-এর Docker, লাইন ধরে ধরে"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/main.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/backend/app/main-py/","children":["$","code",null,{"children":"kothok/backend/app/main.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/03-tour-of-finished-kothok/#pic-w-03","children":["ধাপে ধাপে দেখুন",": ","সম্পূর্ণ Kothok ঘুরে দেখা"]}]}]]}],["$","li","kothok/docker/db/init/01-roles.sh",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/docker/db/init/01-roles-sh/","children":["$","code",null,{"children":"kothok/docker/db/init/01-roles.sh"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/09-kothok-docker-tour/#pic-w-09","children":["ধাপে ধাপে দেখুন",": ","Kothok-এর Docker, লাইন ধরে ধরে"]}]}]]}],["$","li","kothok/docker-compose.override.yml",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/docker-compose-override-yml/","children":["$","code",null,{"children":"kothok/docker-compose.override.yml"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/09-kothok-docker-tour/#pic-w-09","children":["ধাপে ধাপে দেখুন",": ","Kothok-এর Docker, লাইন ধরে ধরে"]}]}]]}],["$","li","kothok/backend/Dockerfile",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/backend/Dockerfile/","children":["$","code",null,{"children":"kothok/backend/Dockerfile"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/guides/g17-toolbox/#pic-w-g17","children":["ধাপে ধাপে দেখুন",": ","বাকি টুলগুলো, আর সবকিছুর মানচিত্র"]}]}]]}],["$","li","kothok/backend/app/core/config.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/backend/app/core/config-py/","children":["$","code",null,{"children":"kothok/backend/app/core/config.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/guides/g17-toolbox/#pic-w-g17","children":["ধাপে ধাপে দেখুন",": ","বাকি টুলগুলো, আর সবকিছুর মানচিত্র"]}]}]]}],["$","li","kothok/backend/app/worker.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/backend/app/worker-py/","children":["$","code",null,{"children":"kothok/backend/app/worker.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/guides/g17-toolbox/#pic-w-g17","children":["ধাপে ধাপে দেখুন",": ","বাকি টুলগুলো, আর সবকিছুর মানচিত্র"]}]}]]}]]}]]}]]}]
+16:["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","02",{"children":[["$","$L11",null,{"href":"/bn/lessons/02-how-programs-talk/","children":"প্রোগ্রামরা কীভাবে কথা বলে"}],["$","small",null,{"children":"পর্ব 0: পুরো ছবিটা"}]]}],["$","li","09",{"children":[["$","$L11",null,{"href":"/bn/lessons/09-kothok-docker-tour/","children":"Kothok-এর Docker, লাইন ধরে ধরে"}],["$","small",null,{"children":"পর্ব 2: Docker"}]]}],["$","li","d6",{"children":[["$","$L11",null,{"href":"/bn/deep-dives/d6-every-connection/","children":"Kothok-এর প্রতিটা সংযোগ"}],["$","small",null,{"children":"আরও গভীরে"}]]}],["$","li","g18",{"children":[["$","$L11",null,{"href":"/bn/guides/g18-docker/","children":"Docker, শূন্য থেকে গভীর"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}],["$","li","g19",{"children":[["$","$L11",null,{"href":"/bn/guides/g19-first-app/","children":"চার ধাপে নিজের প্রথম backend"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}],["$","li","03",{"children":[["$","$L11",null,{"href":"/bn/lessons/03-tour-of-finished-kothok/","children":"সম্পূর্ণ Kothok ঘুরে দেখা"}],["$","small",null,{"children":"পর্ব 0: পুরো ছবিটা"}]]}],["$","li","05",{"children":[["$","$L11",null,{"href":"/bn/lessons/05-issue-sequence/","children":"issue-র ক্রম, F0 থেকে v1.1"}],["$","small",null,{"children":"পর্ব 1: পরিকল্পনা আর Git"}]]}],["$","li","g17",{"children":[["$","$L11",null,{"href":"/bn/guides/g17-toolbox/","children":"বাকি টুলগুলো, আর সবকিছুর মানচিত্র"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}]]}]]}]}]
+23:T4bbf,<span id="L1" data-l="1"><i class="tc"># Same file on laptops and the server (NFR-PO-01). Values come from .env.</i></span>
+<span id="L2" data-l="2"><i class="tk">name</i><i class="tk">:</i> <i class="ts">kothok</i></span>
+<span id="L3" data-l="3"></span>
+<span id="L4" data-l="4" class="used"><i class="tk">services</i><i class="tk">:</i></span>
+<span id="L5" data-l="5" class="used">  <i class="tk">db</i><i class="tk">:</i></span>
+<span id="L6" data-l="6" class="used">    <i class="tk">image</i><i class="tk">:</i> <i class="ts">pgvector/pgvector:0.8.7-pg17-trixie</i></span>
+<span id="L7" data-l="7">    <i class="tk">restart</i><i class="tk">:</i> <i class="ts">unless-stopped</i></span>
+<span id="L8" data-l="8">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L9" data-l="9">      <i class="tk">POSTGRES_DB</i><i class="tk">:</i> <i class="ts">${POSTGRES_DB:?set POSTGRES_DB in .env}</i></span>
+<span id="L10" data-l="10">      <i class="tk">POSTGRES_USER</i><i class="tk">:</i> <i class="ts">${POSTGRES_USER:?set POSTGRES_USER in .env}</i></span>
+<span id="L11" data-l="11">      <i class="tk">POSTGRES_PASSWORD</i><i class="tk">:</i> <i class="ts">${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}</i></span>
+<span id="L12" data-l="12">      <i class="tk">DB_APP_PASSWORD</i><i class="tk">:</i> <i class="ts">${DB_APP_PASSWORD:?set DB_APP_PASSWORD in .env}</i></span>
+<span id="L13" data-l="13">    <i class="tk">volumes</i><i class="tk">:</i></span>
+<span id="L14" data-l="14">      - <i class="ts">db-data:/var/lib/postgresql/data</i></span>
+<span id="L15" data-l="15" class="used">      - <i class="ts">./docker/db/init:/docker-entrypoint-initdb.d:ro</i></span>
+<span id="L16" data-l="16">    <i class="tk">healthcheck</i><i class="tk">:</i></span>
+<span id="L17" data-l="17">      <i class="tc"># TCP, so it stays unhealthy until the init scripts finish</i></span>
+<span id="L18" data-l="18">      <i class="tk">test</i><i class="tk">:</i> [<i class="ts">"CMD-SHELL"</i>, <i class="ts">"pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""</i>]</span>
+<span id="L19" data-l="19">      <i class="tk">interval</i><i class="tk">:</i> <i class="ts">5s</i></span>
+<span id="L20" data-l="20">      <i class="tk">timeout</i><i class="tk">:</i> <i class="ts">3s</i></span>
+<span id="L21" data-l="21">      <i class="tk">retries</i><i class="tk">:</i> <i class="tn">10</i></span>
+<span id="L22" data-l="22">      <i class="tk">start_period</i><i class="tk">:</i> <i class="ts">10s</i></span>
+<span id="L23" data-l="23"></span>
+<span id="L24" data-l="24">  <i class="tk">redis</i><i class="tk">:</i></span>
+<span id="L25" data-l="25">    <i class="tk">image</i><i class="tk">:</i> <i class="ts">redis:8.12.2-alpine</i></span>
+<span id="L26" data-l="26">    <i class="tk">restart</i><i class="tk">:</i> <i class="ts">unless-stopped</i></span>
+<span id="L27" data-l="27">    <i class="tk">command</i><i class="tk">:</i> [<i class="ts">"redis-server"</i>, <i class="ts">"--appendonly"</i>, <i class="ts">"yes"</i>]</span>
+<span id="L28" data-l="28">    <i class="tk">volumes</i><i class="tk">:</i></span>
+<span id="L29" data-l="29">      - <i class="ts">redis-data:/data</i></span>
+<span id="L30" data-l="30">    <i class="tk">healthcheck</i><i class="tk">:</i></span>
+<span id="L31" data-l="31">      <i class="tk">test</i><i class="tk">:</i> [<i class="ts">"CMD"</i>, <i class="ts">"redis-cli"</i>, <i class="ts">"ping"</i>]</span>
+<span id="L32" data-l="32">      <i class="tk">interval</i><i class="tk">:</i> <i class="ts">5s</i></span>
+<span id="L33" data-l="33">      <i class="tk">timeout</i><i class="tk">:</i> <i class="ts">3s</i></span>
+<span id="L34" data-l="34">      <i class="tk">retries</i><i class="tk">:</i> <i class="tn">10</i></span>
+<span id="L35" data-l="35"></span>
+<span id="L36" data-l="36">  <i class="tk">seaweedfs</i><i class="tk">:</i></span>
+<span id="L37" data-l="37">    <i class="tk">image</i><i class="tk">:</i> <i class="ts">chrislusf/seaweedfs:4.58</i></span>
+<span id="L38" data-l="38">    <i class="tk">restart</i><i class="tk">:</i> <i class="ts">unless-stopped</i></span>
+<span id="L39" data-l="39">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L40" data-l="40">      <i class="tk">S3_ACCESS_KEY</i><i class="tk">:</i> <i class="ts">${S3_ACCESS_KEY:?set S3_ACCESS_KEY in .env}</i></span>
+<span id="L41" data-l="41">      <i class="tk">S3_SECRET_KEY</i><i class="tk">:</i> <i class="ts">${S3_SECRET_KEY:?set S3_SECRET_KEY in .env}</i></span>
+<span id="L42" data-l="42">    <i class="tk">entrypoint</i><i class="tk">:</i> [<i class="ts">"/bin/sh"</i>, <i class="ts">"-c"</i>]</span>
+<span id="L43" data-l="43">    <i class="tk">command</i><i class="tk">:</i></span>
+<span id="L44" data-l="44">      - <i class="tk">|</i></span>
+<span id="L45" data-l="45"><i class="ts">        printf '{"identities":[{"name":"app","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin","Read","Write","List","Tagging"]}]}' \</i></span>
+<span id="L46" data-l="46"><i class="ts">          "$$S3_ACCESS_KEY" "$$S3_SECRET_KEY" &gt; /tmp/s3.json</i></span>
+<span id="L47" data-l="47"><i class="ts">        exec weed server -dir=/data -ip.bind=0.0.0.0 -volume.max=0 -master.volumeSizeLimitMB=1024 \</i></span>
+<span id="L48" data-l="48"><i class="ts">          -s3 -s3.port=8333 -s3.config=/tmp/s3.json</i></span>
+<span id="L49" data-l="49">    <i class="tk">volumes</i><i class="tk">:</i></span>
+<span id="L50" data-l="50">      - <i class="ts">seaweedfs-data:/data</i></span>
+<span id="L51" data-l="51">    <i class="tk">healthcheck</i><i class="tk">:</i></span>
+<span id="L52" data-l="52">      <i class="tk">test</i><i class="tk">:</i> [<i class="ts">"CMD-SHELL"</i>, <i class="ts">"wget -q -O /dev/null http://127.0.0.1:8333/healthz || exit 1"</i>]</span>
+<span id="L53" data-l="53">      <i class="tk">interval</i><i class="tk">:</i> <i class="ts">5s</i></span>
+<span id="L54" data-l="54">      <i class="tk">timeout</i><i class="tk">:</i> <i class="ts">3s</i></span>
+<span id="L55" data-l="55">      <i class="tk">retries</i><i class="tk">:</i> <i class="tn">20</i></span>
+<span id="L56" data-l="56">      <i class="tk">start_period</i><i class="tk">:</i> <i class="ts">10s</i></span>
+<span id="L57" data-l="57"></span>
+<span id="L58" data-l="58">  <i class="tc"># Used only by `make check-storage`</i></span>
+<span id="L59" data-l="59">  <i class="tk">storage-check</i><i class="tk">:</i></span>
+<span id="L60" data-l="60">    <i class="tk">image</i><i class="tk">:</i> <i class="ts">amazon/aws-cli:2.44.2</i></span>
+<span id="L61" data-l="61">    <i class="tk">profiles</i><i class="tk">:</i> [<i class="ts">"tools"</i>]</span>
+<span id="L62" data-l="62">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L63" data-l="63">      <i class="tk">AWS_ACCESS_KEY_ID</i><i class="tk">:</i> <i class="ts">${S3_ACCESS_KEY}</i></span>
+<span id="L64" data-l="64">      <i class="tk">AWS_SECRET_ACCESS_KEY</i><i class="tk">:</i> <i class="ts">${S3_SECRET_KEY}</i></span>
+<span id="L65" data-l="65">      <i class="tk">AWS_DEFAULT_REGION</i><i class="tk">:</i> <i class="ts">us-east-1</i></span>
+<span id="L66" data-l="66">    <i class="tk">depends_on</i><i class="tk">:</i></span>
+<span id="L67" data-l="67">      <i class="tk">seaweedfs</i><i class="tk">:</i></span>
+<span id="L68" data-l="68">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L69" data-l="69"></span>
+<span id="L70" data-l="70">  <i class="tc"># Used by `make migrate`, `make lint`, `make test`</i></span>
+<span id="L71" data-l="71">  <i class="tk">backend</i><i class="tk">:</i></span>
+<span id="L72" data-l="72">    <i class="tk">build</i><i class="tk">:</i></span>
+<span id="L73" data-l="73">      <i class="tk">context</i><i class="tk">:</i> <i class="ts">./backend</i></span>
+<span id="L74" data-l="74">    <i class="tk">profiles</i><i class="tk">:</i> [<i class="ts">"tools"</i>]</span>
+<span id="L75" data-l="75">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L76" data-l="76">      <i class="tk">DATABASE_ADMIN_URL</i><i class="tk">:</i> <i class="ts">${DATABASE_ADMIN_URL:?set DATABASE_ADMIN_URL in .env}</i></span>
+<span id="L77" data-l="77">      <i class="tk">DATABASE_URL</i><i class="tk">:</i> <i class="ts">${DATABASE_URL:?set DATABASE_URL in .env}</i></span>
+<span id="L78" data-l="78">      <i class="tk">REDIS_URL</i><i class="tk">:</i> <i class="ts">${REDIS_URL:-redis://redis:6379/0}</i></span>
+<span id="L79" data-l="79">      <i class="tk">S3_ENDPOINT</i><i class="tk">:</i> <i class="ts">${S3_ENDPOINT:-http://seaweedfs:8333}</i></span>
+<span id="L80" data-l="80">      <i class="tk">S3_PUBLIC_ENDPOINT</i><i class="tk">:</i> <i class="ts">${S3_PUBLIC_ENDPOINT:-http://localhost:8333}</i></span>
+<span id="L81" data-l="81">      <i class="tk">S3_ACCESS_KEY</i><i class="tk">:</i> <i class="ts">${S3_ACCESS_KEY:?set S3_ACCESS_KEY in .env}</i></span>
+<span id="L82" data-l="82">      <i class="tk">S3_SECRET_KEY</i><i class="tk">:</i> <i class="ts">${S3_SECRET_KEY:?set S3_SECRET_KEY in .env}</i></span>
+<span id="L83" data-l="83">      <i class="tk">S3_BUCKET</i><i class="tk">:</i> <i class="ts">${S3_BUCKET:-app}</i></span>
+<span id="L84" data-l="84">    <i class="tk">depends_on</i><i class="tk">:</i></span>
+<span id="L85" data-l="85">      <i class="tk">db</i><i class="tk">:</i></span>
+<span id="L86" data-l="86">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L87" data-l="87"></span>
+<span id="L88" data-l="88" class="used">  <i class="tk">api</i><i class="tk">:</i></span>
+<span id="L89" data-l="89">    <i class="tk">build</i><i class="tk">:</i></span>
+<span id="L90" data-l="90" class="used">      <i class="tk">context</i><i class="tk">:</i> <i class="ts">./backend</i></span>
+<span id="L91" data-l="91">    <i class="tk">restart</i><i class="tk">:</i> <i class="ts">unless-stopped</i></span>
+<span id="L92" data-l="92">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L93" data-l="93">      <i class="tk">APP_ENV</i><i class="tk">:</i> <i class="ts">${APP_ENV:-local}</i></span>
+<span id="L94" data-l="94">      <i class="tk">LOG_LEVEL</i><i class="tk">:</i> <i class="ts">${LOG_LEVEL:-info}</i></span>
+<span id="L95" data-l="95">      <i class="tk">FRONTEND_URL</i><i class="tk">:</i> <i class="ts">${FRONTEND_URL:-http://localhost:3000}</i></span>
+<span id="L96" data-l="96">      <i class="tk">API_URL</i><i class="tk">:</i> <i class="ts">${API_URL:-http://localhost:8000}</i></span>
+<span id="L97" data-l="97">      <i class="tk">COOKIE_DOMAIN</i><i class="tk">:</i> <i class="ts">${COOKIE_DOMAIN:-}</i></span>
+<span id="L98" data-l="98">      <i class="tk">SESSION_SECRET</i><i class="tk">:</i> <i class="ts">${SESSION_SECRET:?set SESSION_SECRET in .env}</i></span>
+<span id="L99" data-l="99">      <i class="tk">DEV_LOGIN_ENABLED</i><i class="tk">:</i> <i class="ts">${DEV_LOGIN_ENABLED:-false}</i></span>
+<span id="L100" data-l="100" class="used">      <i class="tk">REDIS_URL</i><i class="tk">:</i> <i class="ts">${REDIS_URL:-redis://redis:6379/0}</i></span>
+<span id="L101" data-l="101">      <i class="tk">S3_ENDPOINT</i><i class="tk">:</i> <i class="ts">${S3_ENDPOINT:-http://seaweedfs:8333}</i></span>
+<span id="L102" data-l="102">      <i class="tk">S3_PUBLIC_ENDPOINT</i><i class="tk">:</i> <i class="ts">${S3_PUBLIC_ENDPOINT:-http://localhost:8333}</i></span>
+<span id="L103" data-l="103">      <i class="tk">S3_ACCESS_KEY</i><i class="tk">:</i> <i class="ts">${S3_ACCESS_KEY:?set S3_ACCESS_KEY in .env}</i></span>
+<span id="L104" data-l="104">      <i class="tk">S3_SECRET_KEY</i><i class="tk">:</i> <i class="ts">${S3_SECRET_KEY:?set S3_SECRET_KEY in .env}</i></span>
+<span id="L105" data-l="105">      <i class="tk">S3_BUCKET</i><i class="tk">:</i> <i class="ts">${S3_BUCKET:-app}</i></span>
+<span id="L106" data-l="106">    <i class="tk">depends_on</i><i class="tk">:</i></span>
+<span id="L107" data-l="107">      <i class="tk">db</i><i class="tk">:</i></span>
+<span id="L108" data-l="108">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L109" data-l="109">      <i class="tk">redis</i><i class="tk">:</i></span>
+<span id="L110" data-l="110">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L111" data-l="111">      <i class="tk">seaweedfs</i><i class="tk">:</i></span>
+<span id="L112" data-l="112">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L113" data-l="113">    <i class="tk">healthcheck</i><i class="tk">:</i></span>
+<span id="L114" data-l="114">      <i class="tk">test</i><i class="tk">:</i> [<i class="ts">"CMD"</i>, <i class="ts">"python"</i>, <i class="ts">"-c"</i>, <i class="ts">"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"</i>]</span>
+<span id="L115" data-l="115">      <i class="tk">interval</i><i class="tk">:</i> <i class="ts">5s</i></span>
+<span id="L116" data-l="116">      <i class="tk">timeout</i><i class="tk">:</i> <i class="ts">3s</i></span>
+<span id="L117" data-l="117">      <i class="tk">retries</i><i class="tk">:</i> <i class="tn">10</i></span>
+<span id="L118" data-l="118">      <i class="tk">start_period</i><i class="tk">:</i> <i class="ts">10s</i></span>
+<span id="L119" data-l="119"></span>
+<span id="L120" data-l="120" class="used">  <i class="tc"># Reads files and notes from the `ingest` queue; without it, sources stay "pending"</i></span>
+<span id="L121" data-l="121" class="used">  <i class="tk">worker</i><i class="tk">:</i></span>
+<span id="L122" data-l="122" class="used">    <i class="tk">build</i><i class="tk">:</i></span>
+<span id="L123" data-l="123" class="used">      <i class="tk">context</i><i class="tk">:</i> <i class="ts">./backend</i></span>
+<span id="L124" data-l="124" class="used">    <i class="tk">restart</i><i class="tk">:</i> <i class="ts">unless-stopped</i></span>
+<span id="L125" data-l="125" class="used">    <i class="tk">command</i><i class="tk">:</i> [<i class="ts">"arq"</i>, <i class="ts">"app.worker.IngestWorkerSettings"</i>]</span>
+<span id="L126" data-l="126">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L127" data-l="127">      <i class="tk">APP_ENV</i><i class="tk">:</i> <i class="ts">${APP_ENV:-local}</i></span>
+<span id="L128" data-l="128">      <i class="tk">LOG_LEVEL</i><i class="tk">:</i> <i class="ts">${LOG_LEVEL:-info}</i></span>
+<span id="L129" data-l="129">      <i class="tk">SESSION_SECRET</i><i class="tk">:</i> <i class="ts">${SESSION_SECRET:?set SESSION_SECRET in .env}</i></span>
+<span id="L130" data-l="130">      <i class="tk">DATABASE_URL</i><i class="tk">:</i> <i class="ts">${DATABASE_URL:?set DATABASE_URL in .env}</i></span>
+<span id="L131" data-l="131">      <i class="tk">REDIS_URL</i><i class="tk">:</i> <i class="ts">${REDIS_URL:-redis://redis:6379/0}</i></span>
+<span id="L132" data-l="132">      <i class="tk">S3_ENDPOINT</i><i class="tk">:</i> <i class="ts">${S3_ENDPOINT:-http://seaweedfs:8333}</i></span>
+<span id="L133" data-l="133">      <i class="tk">S3_ACCESS_KEY</i><i class="tk">:</i> <i class="ts">${S3_ACCESS_KEY:?set S3_ACCESS_KEY in .env}</i></span>
+<span id="L134" data-l="134">      <i class="tk">S3_SECRET_KEY</i><i class="tk">:</i> <i class="ts">${S3_SECRET_KEY:?set S3_SECRET_KEY in .env}</i></span>
+<span id="L135" data-l="135">      <i class="tk">S3_BUCKET</i><i class="tk">:</i> <i class="ts">${S3_BUCKET:-app}</i></span>
+<span id="L136" data-l="136">    <i class="tk">depends_on</i><i class="tk">:</i></span>
+<span id="L137" data-l="137">      <i class="tk">db</i><i class="tk">:</i></span>
+<span id="L138" data-l="138">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L139" data-l="139">      <i class="tk">redis</i><i class="tk">:</i></span>
+<span id="L140" data-l="140">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L141" data-l="141">      <i class="tk">seaweedfs</i><i class="tk">:</i></span>
+<span id="L142" data-l="142">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L143" data-l="143">    <i class="tk">healthcheck</i><i class="tk">:</i></span>
+<span id="L144" data-l="144">      <i class="tc"># Each check starts Python, so check often only while starting</i></span>
+<span id="L145" data-l="145">      <i class="tk">test</i><i class="tk">:</i> [<i class="ts">"CMD"</i>, <i class="ts">"arq"</i>, <i class="ts">"--check"</i>, <i class="ts">"app.worker.IngestWorkerSettings"</i>]</span>
+<span id="L146" data-l="146">      <i class="tk">interval</i><i class="tk">:</i> <i class="ts">30s</i></span>
+<span id="L147" data-l="147">      <i class="tk">start_interval</i><i class="tk">:</i> <i class="ts">5s</i></span>
+<span id="L148" data-l="148">      <i class="tk">timeout</i><i class="tk">:</i> <i class="ts">10s</i></span>
+<span id="L149" data-l="149">      <i class="tk">retries</i><i class="tk">:</i> <i class="tn">5</i></span>
+<span id="L150" data-l="150">      <i class="tk">start_period</i><i class="tk">:</i> <i class="ts">15s</i></span>
+<span id="L151" data-l="151"></span>
+<span id="L152" data-l="152">  <i class="tk">frontend</i><i class="tk">:</i></span>
+<span id="L153" data-l="153">    <i class="tk">build</i><i class="tk">:</i></span>
+<span id="L154" data-l="154">      <i class="tk">context</i><i class="tk">:</i> <i class="ts">./frontend</i></span>
+<span id="L155" data-l="155">      <i class="tk">args</i><i class="tk">:</i></span>
+<span id="L156" data-l="156">        <i class="tk">NEXT_PUBLIC_API_URL</i><i class="tk">:</i> <i class="ts">${API_URL:?set API_URL in .env}</i></span>
+<span id="L157" data-l="157">    <i class="tk">restart</i><i class="tk">:</i> <i class="ts">unless-stopped</i></span>
+<span id="L158" data-l="158">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L159" data-l="159">      <i class="tk">NEXT_PUBLIC_API_URL</i><i class="tk">:</i> <i class="ts">${API_URL:?set API_URL in .env}</i></span>
+<span id="L160" data-l="160">    <i class="tk">healthcheck</i><i class="tk">:</i></span>
+<span id="L161" data-l="161">      <i class="tk">test</i><i class="tk">:</i> [<i class="ts">"CMD-SHELL"</i>, <i class="ts">"wget -q -O /dev/null http://127.0.0.1:3000/bn || exit 1"</i>]</span>
+<span id="L162" data-l="162">      <i class="tk">interval</i><i class="tk">:</i> <i class="ts">5s</i></span>
+<span id="L163" data-l="163">      <i class="tk">timeout</i><i class="tk">:</i> <i class="ts">3s</i></span>
+<span id="L164" data-l="164">      <i class="tk">retries</i><i class="tk">:</i> <i class="tn">10</i></span>
+<span id="L165" data-l="165">      <i class="tk">start_period</i><i class="tk">:</i> <i class="ts">15s</i></span>
+<span id="L166" data-l="166"></span>
+<span id="L167" data-l="167"><i class="tk">volumes</i><i class="tk">:</i></span>
+<span id="L168" data-l="168">  <i class="tk">db-data</i><i class="tk">:</i></span>
+<span id="L169" data-l="169">  <i class="tk">redis-data</i><i class="tk">:</i></span>
+<span id="L170" data-l="170">  <i class="tk">seaweedfs-data</i><i class="tk">:</i></span>17:[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$23"}}]}]]
+18:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+19:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+1a:["$","$L24",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+22:true
+9:300
+25:null
+9:C
+b:"$undefined"
+7:"$undefined"
+21:"$undefined"
+1b:"$undefined"

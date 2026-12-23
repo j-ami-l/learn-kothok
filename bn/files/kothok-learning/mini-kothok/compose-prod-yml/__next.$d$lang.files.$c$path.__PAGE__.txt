@@ -1,0 +1,59 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+1a:"ViewportBoundary"
+1b:I[1453,["$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok-learning/mini-kothok/compose.prod.yml"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 154","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"যারা এই ফাইল ব্যবহার করে"}],["$","text",null,{"className":"elabel","x":821,"y":"16","children":"এই ফাইল যাদের ব্যবহার করে"}],[["$","path","kothok-learning/mini-kothok/compose.yml",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 84C304 84 300 84 350 84"}]],[["$","path","kothok-learning/mini-kothok/deploy/Caddyfile",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 84C650 84 646 54 696 54"}],["$","path","kothok-learning/mini-kothok/app/main.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 84C650 84 646 114 696 114"}]],[["$","$L11","kothok-learning/mini-kothok/compose.yml",{"href":"/bn/files/kothok-learning/mini-kothok/compose-yml/","aria-label":"kothok-learning/mini-kothok/compose.yml","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":60,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":89,"className":"mono","children":"mini-kothok/compose.yml"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":60,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":89,"className":"mono","children":"mini-kothok/compose.prod.yml"}]]}],[["$","$L11","kothok-learning/mini-kothok/deploy/Caddyfile",{"href":"/bn/files/kothok-learning/mini-kothok/deploy/Caddyfile/","aria-label":"kothok-learning/mini-kothok/deploy/Caddyfile","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"deploy/Caddyfile"}]]}]}],["$","$L11","kothok-learning/mini-kothok/app/main.py",{"href":"/bn/files/kothok-learning/mini-kothok/app/main-py/","aria-label":"kothok-learning/mini-kothok/app/main.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":119,"className":"mono","children":"app/main.py"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/compose.yml",{"children":[["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/compose-yml/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/compose.yml"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/43-deployment/#pic-w-43","children":["ধাপে ধাপে দেখুন",": ","Deployment: VPS, HTTPS, Vercel"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/deploy/Caddyfile",{"children":[["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/deploy/Caddyfile/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/deploy/Caddyfile"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/43-deployment/#pic-w-43","children":["ধাপে ধাপে দেখুন",": ","Deployment: VPS, HTTPS, Vercel"]}]}]]}],["$","li","kothok-learning/mini-kothok/app/main.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/app/main-py/","children":"$L12"}],"$L13"]}]]}]]}]]}]],"$L14"],"$L15"]}]],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/mini-kothok/compose-prod-yml","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"compose.prod.yml · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/compose.prod.yml"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/compose-prod-yml/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/compose-prod-yml/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok-learning/mini-kothok/compose-prod-yml/"}],["$","meta","5",{"property":"og:title","content":"compose.prod.yml"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/compose.prod.yml"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/compose-prod-yml/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"compose.prod.yml"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/compose.prod.yml"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"lfW25zm14Lmi4-rPI6Xy8"}
+22:I[1453,["$4"],"OutletBoundary"]
+12:["$","code",null,{"children":"kothok-learning/mini-kothok/app/main.py"}]
+13:["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/43-deployment/#pic-w-43","children":["ধাপে ধাপে দেখুন",": ","Deployment: VPS, HTTPS, Vercel"]}]}]
+14:["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","43",{"children":[["$","$L11",null,{"href":"/bn/lessons/43-deployment/","children":"Deployment: VPS, HTTPS, Vercel"}],["$","small",null,{"children":"পর্ব 9: চালু করা"}]]}]]}]]}]}]
+21:T829,<span id="L1" data-l="1"><i class="tc"># Production style: docker compose -p mini-prod -f compose.yml -f compose.prod.yml up -d --build --wait</i></span>
+<span id="L2" data-l="2"><i class="tk">services</i><i class="tk">:</i></span>
+<span id="L3" data-l="3" class="used">  <i class="tk">api</i><i class="tk">:</i></span>
+<span id="L4" data-l="4">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L5" data-l="5">      <i class="tk">PAGE_ORIGIN</i><i class="tk">:</i> <i class="ts">https://localhost:8443</i></span>
+<span id="L6" data-l="6" class="used">      <i class="tk">SECURE_COOKIE</i><i class="tk">:</i> <i class="ts">"1"</i></span>
+<span id="L7" data-l="7"></span>
+<span id="L8" data-l="8">  <i class="tc"># The only door to the outside</i></span>
+<span id="L9" data-l="9">  <i class="tk">caddy</i><i class="tk">:</i></span>
+<span id="L10" data-l="10">    <i class="tk">image</i><i class="tk">:</i> <i class="ts">caddy:2.10-alpine</i></span>
+<span id="L11" data-l="11">    <i class="tk">restart</i><i class="tk">:</i> <i class="ts">unless-stopped</i></span>
+<span id="L12" data-l="12" class="used">    <i class="tk">ports</i><i class="tk">:</i> [<i class="ts">"127.0.0.1:8443:8443"</i>]</span>
+<span id="L13" data-l="13">    <i class="tk">volumes</i><i class="tk">:</i></span>
+<span id="L14" data-l="14">      - <i class="ts">./deploy/Caddyfile:/etc/caddy/Caddyfile:ro</i></span>
+<span id="L15" data-l="15">      - <i class="ts">caddy-data:/data</i></span>
+<span id="L16" data-l="16">    <i class="tk">depends_on</i><i class="tk">:</i></span>
+<span id="L17" data-l="17">      <i class="tk">api</i><i class="tk">:</i></span>
+<span id="L18" data-l="18" class="used">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L19" data-l="19">    <i class="tk">mem_limit</i><i class="tk">:</i> <i class="ts">64m</i></span>
+<span id="L20" data-l="20"></span>
+<span id="L21" data-l="21"><i class="tk">volumes</i><i class="tk">:</i></span>
+<span id="L22" data-l="22">  <i class="tk">caddy-data</i><i class="tk">:</i></span>15:[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$21"}}]}]]
+16:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+17:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+18:["$","$L22",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+20:true
+9:300
+23:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"

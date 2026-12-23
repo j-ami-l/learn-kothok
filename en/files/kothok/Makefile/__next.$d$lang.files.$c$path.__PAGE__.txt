@@ -1,0 +1,86 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T14a5,<span id="L1" data-l="1"><i class="tc"># Run `make help` to list the commands.</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3">.DEFAULT_GOAL <i class="tk">:=</i> help</span>
+<span id="L4" data-l="4"><i class="tf">.PHONY</i><i class="tk">:</i> help up down down-volumes ps logs check-storage migrate seed api-client lint test</span>
+<span id="L5" data-l="5"></span>
+<span id="L6" data-l="6">COMPOSE <i class="tk">:=</i> docker compose</span>
+<span id="L7" data-l="7"></span>
+<span id="L8" data-l="8"><i class="tf">help</i><i class="tk">:</i> <i class="tc">## List the commands</i></span>
+<span id="L9" data-l="9">	<i class="tk">@</i>grep -E '^[a-z-]+:.*## ' <i class="ts">$(MAKEFILE_LIST)</i> | awk 'BEGIN {FS = ":.*## "} {printf "  make %-14s %s\n", $$1, $$2}'</span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11"><i class="tf">.env</i><i class="tk">:</i> .env.example</span>
+<span id="L12" data-l="12">	<i class="tk">@</i>if [ -f .env ]; then \</span>
+<span id="L13" data-l="13">	  echo "! .env.example changed since your .env was made. Copy any new variables into .env."; touch .env; \</span>
+<span id="L14" data-l="14">	else \</span>
+<span id="L15" data-l="15">	  cp .env.example .env; echo "✓ Created .env from .env.example. Fill in real values when a task needs them."; \</span>
+<span id="L16" data-l="16">	fi</span>
+<span id="L17" data-l="17"></span>
+<span id="L18" data-l="18"><i class="tf">up</i><i class="tk">:</i> .env <i class="tc">## Start the core services and wait until they are healthy</i></span>
+<span id="L19" data-l="19" class="used">	<i class="ts">$(COMPOSE)</i> up -d --wait</span>
+<span id="L20" data-l="20"></span>
+<span id="L21" data-l="21"><i class="tf">down</i><i class="tk">:</i> <i class="tc">## Stop the services (your data is kept)</i></span>
+<span id="L22" data-l="22">	<i class="ts">$(COMPOSE)</i> down</span>
+<span id="L23" data-l="23"></span>
+<span id="L24" data-l="24"><i class="tf">down-volumes</i><i class="tk">:</i> <i class="tc">## Stop the services AND delete all local data (db, redis, files)</i></span>
+<span id="L25" data-l="25">	<i class="ts">$(COMPOSE)</i> down --volumes</span>
+<span id="L26" data-l="26"></span>
+<span id="L27" data-l="27"><i class="tf">ps</i><i class="tk">:</i> <i class="tc">## Show each service and its health</i></span>
+<span id="L28" data-l="28">	<i class="ts">$(COMPOSE)</i> ps</span>
+<span id="L29" data-l="29"></span>
+<span id="L30" data-l="30"><i class="tf">logs</i><i class="tk">:</i> <i class="tc">## Follow the logs of all services (Ctrl+C to stop)</i></span>
+<span id="L31" data-l="31">	<i class="ts">$(COMPOSE)</i> logs -f --tail=100</span>
+<span id="L32" data-l="32"></span>
+<span id="L33" data-l="33"><i class="tf">check-storage</i><i class="tk">:</i> .env <i class="tc">## Check that signed file links work and expire (ADR-0017)</i></span>
+<span id="L34" data-l="34">	<i class="tk">@</i>bash scripts/check-storage.sh</span>
+<span id="L35" data-l="35"></span>
+<span id="L36" data-l="36"><i class="tf">migrate</i><i class="tk">:</i> .env <i class="tc">## Apply pending Alembic database migrations in Docker</i></span>
+<span id="L37" data-l="37">	<i class="ts">$(COMPOSE)</i> run --rm backend uv run alembic upgrade head</span>
+<span id="L38" data-l="38"></span>
+<span id="L39" data-l="39"><i class="tf">seed</i><i class="tk">:</i> .env <i class="tc">## Load demo workspaces (shop, bank, Islamic site) in Docker</i></span>
+<span id="L40" data-l="40">	<i class="ts">$(COMPOSE)</i> run --rm backend uv run python -m scripts.seed</span>
+<span id="L41" data-l="41"></span>
+<span id="L42" data-l="42"><i class="tf">api-client</i><i class="tk">:</i> .env <i class="tc">## Regenerate the frontend API client from FastAPI OpenAPI</i></span>
+<span id="L43" data-l="43">	<i class="ts">$(COMPOSE)</i> run --rm --no-deps backend uv run python -c "import json; from app.main import app; print(json.dumps(app.openapi()))" &gt; frontend/openapi.json</span>
+<span id="L44" data-l="44">	<i class="ts">$(COMPOSE)</i> run --rm --no-deps frontend pnpm generate:api</span>
+<span id="L45" data-l="45">	rm -f frontend/openapi.json</span>
+<span id="L46" data-l="46"></span>
+<span id="L47" data-l="47"><i class="tf">lint</i><i class="tk">:</i> .env <i class="tc">## Run linters and type checks in Docker</i></span>
+<span id="L48" data-l="48">	<i class="ts">$(COMPOSE)</i> run --rm --no-deps backend sh -c "uv run ruff check --config pyproject.toml . ../benchmark &amp;&amp; uv run ruff format --check --config pyproject.toml . ../benchmark &amp;&amp; uv run mypy app alembic tests ../benchmark"</span>
+<span id="L49" data-l="49">	<i class="ts">$(COMPOSE)</i> run --rm --no-deps frontend sh -c "pnpm lint &amp;&amp; pnpm typecheck"</span>
+<span id="L50" data-l="50"></span>
+<span id="L51" data-l="51"><i class="tf">test</i><i class="tk">:</i> .env <i class="tc">## Run automated tests in Docker (backend tests use the real database)</i></span>
+<span id="L52" data-l="52">	<i class="ts">$(COMPOSE)</i> run --rm backend sh -c 'uv run alembic upgrade head &amp;&amp; TEST_DATABASE_URL="$$DATABASE_URL" uv run pytest -c pyproject.toml tests ../benchmark --cov=app --cov-report=term-missing'</span>
+<span id="L53" data-l="53">	<i class="ts">$(COMPOSE)</i> run --rm --no-deps frontend pnpm test</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok/Makefile"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],false,["$","text",null,{"className":"elabel","x":821,"y":"16","children":"This file uses"}],[],[["$","path","kothok/docker-compose.yml",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 54C650 54 646 54 696 54"}]],[],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"kothok/Makefile"}]]}],[["$","$L11","kothok/docker-compose.yml",{"href":"/en/files/kothok/docker-compose-yml/","aria-label":"kothok/docker-compose.yml","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"kothok/docker-compose.yml"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","p",null,{"className":"note","children":"nothing in our examples"}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","ul",null,{"children":[["$","li","kothok/docker-compose.yml",{"children":[["$","$L11",null,{"href":"/en/files/kothok/docker-compose-yml/","children":["$","code",null,{"children":"kothok/docker-compose.yml"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/09-kothok-docker-tour/#pic-w-09","children":["see it step by step",": ","Kothok's Docker, line by line"]}]}]]}]]}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","g17",{"children":[["$","$L11",null,{"href":"/en/guides/g17-toolbox/","children":"The rest of the toolbox, and the map of everything"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}],["$","li","09",{"children":[["$","$L11",null,{"href":"/en/lessons/09-kothok-docker-tour/","children":"Kothok's Docker, line by line"}],["$","small",null,{"children":"Part 2: Docker"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/Makefile","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Makefile · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/Makefile"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/Makefile/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/Makefile/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/Makefile/"}],["$","meta","5",{"property":"og:title","content":"Makefile"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/Makefile"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/Makefile/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"Makefile"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/Makefile"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

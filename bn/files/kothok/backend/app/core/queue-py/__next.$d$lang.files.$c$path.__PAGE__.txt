@@ -1,0 +1,117 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T1e93,<span id="L1" data-l="1"><i class="tc">"""Background job queue interface and arq adapter (ADR-0014).</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tc">The interface keeps the request path independent of the queue backend: tests use</i></span>
+<span id="L4" data-l="4"><i class="tc">`FakeQueue`, the app uses `ArqQueue` (arq on Redis).</i></span>
+<span id="L5" data-l="5"><i class="tc">"""</i></span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7"><i class="tk">from</i> <i class="tn">__future__</i> <i class="tk">import</i> annotations</span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9"><i class="tk">from</i> typing <i class="tk">import</i> Protocol, runtime_checkable</span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11"><i class="tk">from</i> arq.connections <i class="tk">import</i> RedisSettings</span>
+<span id="L12" data-l="12"></span>
+<span id="L13" data-l="13"><i class="tk">from</i> app.core.config <i class="tk">import</i> Settings, get_settings</span>
+<span id="L14" data-l="14"><i class="tk">from</i> app.core.logging <i class="tk">import</i> get_logger</span>
+<span id="L15" data-l="15"></span>
+<span id="L16" data-l="16">_logger <i class="tk">=</i> <i class="tf">get_logger</i>(<i class="tn">__name__</i>)</span>
+<span id="L17" data-l="17"></span>
+<span id="L18" data-l="18">INGEST_QUEUE <i class="tk">=</i> <i class="ts">"ingest"</i></span>
+<span id="L19" data-l="19"><i class="tc">"""Queue name for ingestion jobs (ADR-0014)."""</i></span>
+<span id="L20" data-l="20"></span>
+<span id="L21" data-l="21"></span>
+<span id="L22" data-l="22"><i class="tk">class</i> <i class="tf">QueueError</i>(<i class="tn">Exception</i>):</span>
+<span id="L23" data-l="23">    <i class="tc">"""Raised when a job cannot be pushed to the queue."""</i></span>
+<span id="L24" data-l="24"></span>
+<span id="L25" data-l="25"></span>
+<span id="L26" data-l="26"><i class="tf">@runtime_checkable</i></span>
+<span id="L27" data-l="27"><i class="tk">class</i> <i class="tf">JobQueue</i>(<i class="tf">Protocol</i>):</span>
+<span id="L28" data-l="28">    <i class="tc">"""Minimal queue operations the application needs."""</i></span>
+<span id="L29" data-l="29"></span>
+<span id="L30" data-l="30">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">enqueue</i>(</span>
+<span id="L31" data-l="31">        self,</span>
+<span id="L32" data-l="32">        function: <i class="tn">str</i>,</span>
+<span id="L33" data-l="33">        <i class="tk">*</i>args: <i class="tn">object</i>,</span>
+<span id="L34" data-l="34">        job_id: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L35" data-l="35">        queue_name: <i class="tn">str</i> <i class="tk">=</i> INGEST_QUEUE,</span>
+<span id="L36" data-l="36">    ) -&gt; <i class="tn">None</i>:</span>
+<span id="L37" data-l="37">        <i class="tc">"""Push a job onto a queue."""</i></span>
+<span id="L38" data-l="38">        ...</span>
+<span id="L39" data-l="39"></span>
+<span id="L40" data-l="40"></span>
+<span id="L41" data-l="41"><i class="tk">class</i> <i class="tf">ArqQueue</i>:</span>
+<span id="L42" data-l="42">    <i class="tc">"""Job queue backed by arq on Redis (ADR-0014)."""</i></span>
+<span id="L43" data-l="43"></span>
+<span id="L44" data-l="44">    <i class="tk">def</i> <i class="tf">__init__</i>(self, settings: Settings <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>) -&gt; <i class="tn">None</i>:</span>
+<span id="L45" data-l="45">        cfg <i class="tk">=</i> settings <i class="tk">or</i> <i class="tf">get_settings</i>()</span>
+<span id="L46" data-l="46">        self._redis_settings <i class="tk">=</i> RedisSettings.<i class="tf">from_dsn</i>(cfg.redis_url)</span>
+<span id="L47" data-l="47"></span>
+<span id="L48" data-l="48" class="used">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">enqueue</i>(</span>
+<span id="L49" data-l="49">        self,</span>
+<span id="L50" data-l="50">        function: <i class="tn">str</i>,</span>
+<span id="L51" data-l="51">        <i class="tk">*</i>args: <i class="tn">object</i>,</span>
+<span id="L52" data-l="52">        job_id: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L53" data-l="53">        queue_name: <i class="tn">str</i> <i class="tk">=</i> INGEST_QUEUE,</span>
+<span id="L54" data-l="54">    ) -&gt; <i class="tn">None</i>:</span>
+<span id="L55" data-l="55">        <i class="tc">"""Push a job onto a queue, failing loudly when Redis is unreachable."""</i></span>
+<span id="L56" data-l="56">        <i class="tk">from</i> arq <i class="tk">import</i> create_pool</span>
+<span id="L57" data-l="57"></span>
+<span id="L58" data-l="58">        pool <i class="tk">=</i> <i class="tk">await</i> <i class="tf">create_pool</i>(self._redis_settings)</span>
+<span id="L59" data-l="59">        <i class="tk">try</i>:</span>
+<span id="L60" data-l="60" class="used">            <i class="tk">await</i> pool.<i class="tf">enqueue_job</i>(function, <i class="tk">*</i>args, _job_id<i class="tk">=</i>job_id, _queue_name<i class="tk">=</i>queue_name)</span>
+<span id="L61" data-l="61">        <i class="tk">except</i> <i class="tn">Exception</i> <i class="tk">as</i> exc:  <i class="tc"># noqa: BLE001 - re-raised as a domain error</i></span>
+<span id="L62" data-l="62">            <i class="tk">raise</i> <i class="tf">QueueError</i>(<i class="tk">f</i><i class="ts">"Could not enqueue </i><i class="tn">{</i>function<i class="tn">}</i><i class="ts">: </i><i class="tn">{</i>exc<i class="tn">}</i><i class="ts">"</i>) <i class="tk">from</i> exc</span>
+<span id="L63" data-l="63">        <i class="tk">finally</i>:</span>
+<span id="L64" data-l="64">            <i class="tk">await</i> pool.<i class="tf">aclose</i>()</span>
+<span id="L65" data-l="65"></span>
+<span id="L66" data-l="66"></span>
+<span id="L67" data-l="67"><i class="tk">class</i> <i class="tf">FakeQueue</i>:</span>
+<span id="L68" data-l="68">    <i class="tc">"""In-memory queue used by tests (CI has no Redis)."""</i></span>
+<span id="L69" data-l="69"></span>
+<span id="L70" data-l="70">    <i class="tk">def</i> <i class="tf">__init__</i>(self) -&gt; <i class="tn">None</i>:</span>
+<span id="L71" data-l="71">        self.jobs: list[tuple[<i class="tn">str</i>, tuple[<i class="tn">object</i>, ...], <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i>, <i class="tn">str</i>]] <i class="tk">=</i> []</span>
+<span id="L72" data-l="72">        self.fail <i class="tk">=</i> <i class="tn">False</i></span>
+<span id="L73" data-l="73"></span>
+<span id="L74" data-l="74">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">enqueue</i>(</span>
+<span id="L75" data-l="75">        self,</span>
+<span id="L76" data-l="76">        function: <i class="tn">str</i>,</span>
+<span id="L77" data-l="77">        <i class="tk">*</i>args: <i class="tn">object</i>,</span>
+<span id="L78" data-l="78">        job_id: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L79" data-l="79">        queue_name: <i class="tn">str</i> <i class="tk">=</i> INGEST_QUEUE,</span>
+<span id="L80" data-l="80">    ) -&gt; <i class="tn">None</i>:</span>
+<span id="L81" data-l="81">        <i class="tc">"""Record the job, or raise when the fake is set to fail."""</i></span>
+<span id="L82" data-l="82">        <i class="tk">if</i> self.fail:</span>
+<span id="L83" data-l="83">            <i class="tk">raise</i> <i class="tf">QueueError</i>(<i class="ts">"fake queue failure"</i>)</span>
+<span id="L84" data-l="84">        self.jobs.<i class="tf">append</i>((function, args, job_id, queue_name))</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok/backend/app/core/queue.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"যারা এই ফাইল ব্যবহার করে"}],false,[["$","path","kothok/backend/app/modules/sources/service.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 54 350 54"}]],[],[["$","$L11","kothok/backend/app/modules/sources/service.py",{"href":"/bn/files/kothok/backend/app/modules/sources/service-py/","aria-label":"kothok/backend/app/modules/sources/service.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"sources/service.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"core/queue.py"}]]}],[]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/modules/sources/service.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/backend/app/modules/sources/service-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/sources/service.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/guides/g08-redis-arq/#pic-w-g08","children":["ধাপে ধাপে দেখুন",": ","Redis আর arq, শূন্য থেকে গভীর"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","p",null,{"className":"note","children":"আমাদের উদাহরণে কেউ না"}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","16",{"children":[["$","$L11",null,{"href":"/bn/lessons/16-background-jobs/","children":"Background job"}],["$","small",null,{"children":"পর্ব 4: জ্ঞান ভেতরে যায়"}]]}],["$","li","g03",{"children":[["$","$L11",null,{"href":"/bn/guides/g03-fastapi-in-kothok/","children":"Kothok যেভাবে FastAPI ব্যবহার করে"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}],["$","li","g08",{"children":[["$","$L11",null,{"href":"/bn/guides/g08-redis-arq/","children":"Redis আর arq, শূন্য থেকে গভীর"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/app/core/queue-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"queue.py · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/core/queue.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/core/queue-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/core/queue-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/app/core/queue-py/"}],["$","meta","5",{"property":"og:title","content":"queue.py"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/core/queue.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/core/queue-py/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"queue.py"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/core/queue.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

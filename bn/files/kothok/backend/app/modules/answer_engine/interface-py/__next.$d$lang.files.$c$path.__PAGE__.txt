@@ -1,0 +1,97 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T17d7,<span id="L1" data-l="1"><i class="tc">"""Answer Engine interface and stub implementation (F0-9)."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> uuid</span>
+<span id="L4" data-l="4"><i class="tk">from</i> collections.abc <i class="tk">import</i> AsyncIterator, Sequence</span>
+<span id="L5" data-l="5"><i class="tk">from</i> dataclasses <i class="tk">import</i> dataclass</span>
+<span id="L6" data-l="6"><i class="tk">from</i> typing <i class="tk">import</i> Literal, Protocol, runtime_checkable</span>
+<span id="L7" data-l="7"></span>
+<span id="L8" data-l="8"><i class="tk">from</i> app.providers.base <i class="tk">import</i> LLM, ChatMessage</span>
+<span id="L9" data-l="9"><i class="tk">from</i> app.providers.registry <i class="tk">import</i> get_providers</span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11"></span>
+<span id="L12" data-l="12"><i class="tf">@dataclass</i>(frozen<i class="tk">=</i><i class="tn">True</i>, slots<i class="tk">=</i><i class="tn">True</i>)</span>
+<span id="L13" data-l="13"><i class="tk">class</i> <i class="tf">AnswerRequest</i>:</span>
+<span id="L14" data-l="14">    <i class="tc">"""Input to the Answer Engine for a single chat or voice turn."""</i></span>
+<span id="L15" data-l="15"></span>
+<span id="L16" data-l="16">    workspace_id: uuid.UUID</span>
+<span id="L17" data-l="17">    question: <i class="tn">str</i></span>
+<span id="L18" data-l="18">    release_version: <i class="tn">int</i></span>
+<span id="L19" data-l="19" class="used">    channel: Literal[<i class="ts">"chat"</i>, <i class="ts">"voice"</i>] <i class="tk">=</i> <i class="ts">"chat"</i></span>
+<span id="L20" data-l="20">    history: Sequence[ChatMessage] <i class="tk">=</i> ()</span>
+<span id="L21" data-l="21">    vertical: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i></span>
+<span id="L22" data-l="22">    rules: Sequence[<i class="tn">str</i>] <i class="tk">=</i> ()</span>
+<span id="L23" data-l="23">    restricted_topics: Sequence[<i class="tn">str</i>] <i class="tk">=</i> ()</span>
+<span id="L24" data-l="24">    handoff_triggers: Sequence[<i class="tn">str</i>] <i class="tk">=</i> ()</span>
+<span id="L25" data-l="25"></span>
+<span id="L26" data-l="26"></span>
+<span id="L27" data-l="27"><i class="tf">@dataclass</i>(frozen<i class="tk">=</i><i class="tn">True</i>, slots<i class="tk">=</i><i class="tn">True</i>)</span>
+<span id="L28" data-l="28"><i class="tk">class</i> <i class="tf">AnswerChunk</i>:</span>
+<span id="L29" data-l="29">    <i class="tc">"""One streamed chunk of an Answer Engine response."""</i></span>
+<span id="L30" data-l="30"></span>
+<span id="L31" data-l="31">    text: <i class="tn">str</i></span>
+<span id="L32" data-l="32">    is_final: <i class="tn">bool</i> <i class="tk">=</i> <i class="tn">False</i></span>
+<span id="L33" data-l="33">    sources: tuple[<i class="tn">str</i>, ...] <i class="tk">=</i> ()</span>
+<span id="L34" data-l="34"></span>
+<span id="L35" data-l="35"></span>
+<span id="L36" data-l="36"><i class="tf">@runtime_checkable</i></span>
+<span id="L37" data-l="37"><i class="tk">class</i> <i class="tf">AnswerEngine</i>(<i class="tf">Protocol</i>):</span>
+<span id="L38" data-l="38">    <i class="tc">"""Streaming Answer Engine contract used by chat WebSocket and voice-agent."""</i></span>
+<span id="L39" data-l="39"></span>
+<span id="L40" data-l="40" class="used">    <i class="tk">def</i> <i class="tf">stream_answer</i>(self, request: AnswerRequest) -&gt; AsyncIterator[AnswerChunk]: ...</span>
+<span id="L41" data-l="41"></span>
+<span id="L42" data-l="42"></span>
+<span id="L43" data-l="43"><i class="tk">class</i> <i class="tf">StubAnswerEngine</i>:</span>
+<span id="L44" data-l="44">    <i class="tc">"""Stub Answer Engine backed by FakeLLM until real retrieval lands in F4."""</i></span>
+<span id="L45" data-l="45"></span>
+<span id="L46" data-l="46">    <i class="tk">def</i> <i class="tf">__init__</i>(self, llm: LLM <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>) -&gt; <i class="tn">None</i>:</span>
+<span id="L47" data-l="47">        self._llm <i class="tk">=</i> llm <i class="tk">or</i> <i class="tf">get_providers</i>().llm</span>
+<span id="L48" data-l="48"></span>
+<span id="L49" data-l="49">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">stream_answer</i>(self, request: AnswerRequest) -&gt; AsyncIterator[AnswerChunk]:</span>
+<span id="L50" data-l="50">        <i class="tc">"""Stream a fake grounded reply for the thin slice."""</i></span>
+<span id="L51" data-l="51">        messages: list[ChatMessage] <i class="tk">=</i> [</span>
+<span id="L52" data-l="52">            <i class="tf">ChatMessage</i>(</span>
+<span id="L53" data-l="53">                role<i class="tk">=</i><i class="ts">"system"</i>,</span>
+<span id="L54" data-l="54">                content<i class="tk">=</i><i class="tk">f</i><i class="ts">"Stub assistant for workspace </i><i class="tn">{</i>request.workspace_id<i class="tn">}</i><i class="ts">."</i>,</span>
+<span id="L55" data-l="55">            ),</span>
+<span id="L56" data-l="56">            <i class="tk">*</i>request.history,</span>
+<span id="L57" data-l="57">            <i class="tf">ChatMessage</i>(role<i class="tk">=</i><i class="ts">"user"</i>, content<i class="tk">=</i>request.question),</span>
+<span id="L58" data-l="58">        ]</span>
+<span id="L59" data-l="59">        <i class="tk">async</i> <i class="tk">for</i> token <i class="tk">in</i> self._llm.<i class="tf">stream</i>(messages):</span>
+<span id="L60" data-l="60">            <i class="tk">yield</i> <i class="tf">AnswerChunk</i>(</span>
+<span id="L61" data-l="61">                text<i class="tk">=</i>token.text,</span>
+<span id="L62" data-l="62">                is_final<i class="tk">=</i>token.is_final,</span>
+<span id="L63" data-l="63">                sources<i class="tk">=</i>(<i class="ts">"stub"</i>,) <i class="tk">if</i> token.is_final <i class="tk">else</i> (),</span>
+<span id="L64" data-l="64">            )</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok/backend/app/modules/answer_engine/interface.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"যারা এই ফাইল ব্যবহার করে"}],false,[["$","path","kothok/backend/app/modules/conversations/ws.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 54 350 54"}]],[],[["$","$L11","kothok/backend/app/modules/conversations/ws.py",{"href":"/bn/files/kothok/backend/app/modules/conversations/ws-py/","aria-label":"kothok/backend/app/modules/conversations/ws.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"conversations/ws.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"answer_engine/interface.py"}]]}],[]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/modules/conversations/ws.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/backend/app/modules/conversations/ws-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/conversations/ws.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/24-streaming-chat/#pic-w-24","children":["ধাপে ধাপে দেখুন",": ","চ্যাটে streaming"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","p",null,{"className":"note","children":"আমাদের উদাহরণে কেউ না"}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","24",{"children":[["$","$L11",null,{"href":"/bn/lessons/24-streaming-chat/","children":"চ্যাটে streaming"}],["$","small",null,{"children":"পর্ব 5: উত্তর বের হয়"}]]}],["$","li","36",{"children":[["$","$L11",null,{"href":"/bn/lessons/36-voice-pipeline/","children":"Voice: শব্দ থেকে উত্তর, উত্তর থেকে শব্দ"}],["$","small",null,{"children":"পর্ব 8: কাস্টমারের কাছে পৌঁছানো"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/app/modules/answer_engine/interface-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"interface.py · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/modules/answer_engine/interface.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/interface-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/interface-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/app/modules/answer_engine/interface-py/"}],["$","meta","5",{"property":"og:title","content":"interface.py"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/modules/answer_engine/interface.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/interface-py/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"interface.py"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/modules/answer_engine/interface.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

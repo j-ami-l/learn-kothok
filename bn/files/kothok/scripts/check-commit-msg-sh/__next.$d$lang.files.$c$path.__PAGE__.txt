@@ -1,0 +1,111 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T23fc,<span id="L1" data-l="1"><i class="tc">#!/usr/bin/env bash</i></span>
+<span id="L2" data-l="2"><i class="tc"># Validates a commit message (or PR title) against Kothok's Conventional</i></span>
+<span id="L3" data-l="3"><i class="tc"># Commits rules (CONTRIBUTING.md §4).</i></span>
+<span id="L4" data-l="4"><i class="tc"># Usage: scripts/check-commit-msg.sh &lt;file-containing-the-message&gt;</i></span>
+<span id="L5" data-l="5"><i class="tc"># Used by .githooks/commit-msg (locally) and the PR title check (CI).</i></span>
+<span id="L6" data-l="6"><i class="tf">set</i> <i class="ts">-euo</i> <i class="ts">pipefail</i></span>
+<span id="L7" data-l="7"></span>
+<span id="L8" data-l="8" class="used">TYPES<i class="tk">=</i><i class="ts">"feat|fix|docs|test|refactor|perf|chore|build|ci|revert"</i></span>
+<span id="L9" data-l="9" class="used">SCOPES<i class="tk">=</i><i class="ts">"auth|workspaces|sources|facts|agents|answer-engine|verification|conversations|handoffs|widgets|voice|providers|verticals|core|db|frontend|widget|docker|ci|docs|adr|srs|deps|benchmark|deploy"</i></span>
+<span id="L10" data-l="10">MAX_LEN<i class="tk">=</i><i class="ts">72</i></span>
+<span id="L11" data-l="11"></span>
+<span id="L12" data-l="12">msg_file<i class="tk">=</i><i class="ts">"${1</i><i class="tk">:?</i><i class="ts">usage</i><i class="tk">:</i><i class="ts"> check-commit-msg.sh &lt;message-file&gt;}"</i></span>
+<span id="L13" data-l="13"></span>
+<span id="L14" data-l="14"><i class="tc"># First non-comment, non-empty line is the header.</i></span>
+<span id="L15" data-l="15" class="used">header<i class="tk">=</i><i class="ts">"$(</i><i class="tf">grep</i> <i class="ts">-v</i><i class="ts"> '^#' "$msg_file" </i><i class="tk">|</i> <i class="tf">sed</i><i class="ts"> '/^[[:space:]]*$/d' </i><i class="tk">|</i> <i class="tf">head</i> <i class="ts">-n</i> <i class="tn">1</i> <i class="tk">||</i> <i class="tf">true</i><i class="ts">)"</i></span>
+<span id="L16" data-l="16"></span>
+<span id="L17" data-l="17"><i class="tf">fail</i>() {</span>
+<span id="L18" data-l="18">  {</span>
+<span id="L19" data-l="19">    <i class="tf">echo</i> <i class="ts">""</i></span>
+<span id="L20" data-l="20">    <i class="tf">echo</i> <i class="ts">"✗ Commit message rejected: $1"</i></span>
+<span id="L21" data-l="21">    <i class="tf">echo</i> <i class="ts">""</i></span>
+<span id="L22" data-l="22">    <i class="tf">echo</i> <i class="ts">"  Your header: ${header</i><i class="tk">:-</i><i class="ts">&lt;empty&gt;}"</i></span>
+<span id="L23" data-l="23">    <i class="tf">echo</i> <i class="ts">""</i></span>
+<span id="L24" data-l="24">    <i class="tf">echo</i> <i class="ts">"  Expected:    &lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;"</i></span>
+<span id="L25" data-l="25">    <i class="tf">echo</i> <i class="ts">"  Example:     feat(sources): parse Bangla PDFs with PyMuPDF"</i></span>
+<span id="L26" data-l="26">    <i class="tf">echo</i> <i class="ts">""</i></span>
+<span id="L27" data-l="27">    <i class="tf">echo</i> <i class="ts">"  Types:  ${TYPES</i><i class="tk">//</i><i class="ts">|</i><i class="tk">/</i><i class="ts">, }"</i></span>
+<span id="L28" data-l="28">    <i class="tf">echo</i> <i class="ts">"  Scopes: ${SCOPES</i><i class="tk">//</i><i class="ts">|</i><i class="tk">/</i><i class="ts">, }"</i></span>
+<span id="L29" data-l="29">    <i class="tf">echo</i> <i class="ts">"  Rules:  CONTRIBUTING.md §4"</i></span>
+<span id="L30" data-l="30">    <i class="tf">echo</i> <i class="ts">""</i></span>
+<span id="L31" data-l="31">  } <i class="tk">&gt;&amp;2</i></span>
+<span id="L32" data-l="32">  <i class="tf">exit</i> <i class="tn">1</i></span>
+<span id="L33" data-l="33">}</span>
+<span id="L34" data-l="34"></span>
+<span id="L35" data-l="35">[[ <i class="tk">-n</i> <i class="ts">"$header"</i> ]] <i class="tk">||</i> <i class="tf">fail</i> <i class="ts">"the message is empty"</i></span>
+<span id="L36" data-l="36"></span>
+<span id="L37" data-l="37"><i class="tc"># No AI attribution anywhere in the message (AGENTS.md §3 rule 17).</i></span>
+<span id="L38" data-l="38"><i class="tc"># The member who commits is the only author.</i></span>
+<span id="L39" data-l="39">ai_line<i class="tk">=</i><i class="ts">"$(</i><i class="tf">grep</i> <i class="ts">-v</i><i class="ts"> '^#' "$msg_file" </i><i class="tk">|</i> <i class="tf">grep</i> <i class="ts">-iE</i><i class="ts"> \</i></span>
+<span id="L40" data-l="40"><i class="ts">  '^[[:space:]]*co-authored-by:.*(claude|anthropic|copilot|openai|chatgpt|gpt|gemini|cursor|codeium|\[bot\]|noreply@anthropic)|generated (with|by) .*(claude|copilot|chatgpt|gpt|gemini|cursor)|generated (with|by)(.*[^a-z])?ai([^a-z]|$)|🤖' \</i></span>
+<span id="L41" data-l="41">  <i class="tk">|</i> <i class="tf">head</i> <i class="ts">-n</i> <i class="tn">1</i> <i class="tk">||</i> <i class="tf">true</i><i class="ts">)"</i></span>
+<span id="L42" data-l="42"><i class="tk">if</i> [[ <i class="tk">-n</i> <i class="ts">"$ai_line"</i> ]]; <i class="tk">then</i></span>
+<span id="L43" data-l="43">  {</span>
+<span id="L44" data-l="44">    <i class="tf">echo</i> <i class="ts">""</i></span>
+<span id="L45" data-l="45">    <i class="tf">echo</i> <i class="ts">"✗ Commit message rejected: it credits an AI assistant."</i></span>
+<span id="L46" data-l="46">    <i class="tf">echo</i> <i class="ts">""</i></span>
+<span id="L47" data-l="47">    <i class="tf">echo</i> <i class="ts">"  Found: $ai_line"</i></span>
+<span id="L48" data-l="48">    <i class="tf">echo</i> <i class="ts">""</i></span>
+<span id="L49" data-l="49">    <i class="tf">echo</i> <i class="ts">"  Delete that line. You are the author of this commit."</i></span>
+<span id="L50" data-l="50">    <i class="tf">echo</i> <i class="ts">"  Rules: AGENTS.md §3 rule 17, CONTRIBUTING.md §12"</i></span>
+<span id="L51" data-l="51">    <i class="tf">echo</i> <i class="ts">""</i></span>
+<span id="L52" data-l="52">  } <i class="tk">&gt;&amp;2</i></span>
+<span id="L53" data-l="53">  <i class="tf">exit</i> <i class="tn">1</i></span>
+<span id="L54" data-l="54"><i class="tk">fi</i></span>
+<span id="L55" data-l="55"></span>
+<span id="L56" data-l="56"><i class="tc"># Messages Git creates itself are allowed.</i></span>
+<span id="L57" data-l="57"><i class="tk">if</i> [[ <i class="ts">"$header"</i> <i class="tk">=~</i> ^(Merge\ <i class="tk">|</i>Revert\ \"<i class="tk">|</i>fixup<i class="tk">!</i>\ <i class="tk">|</i>squash<i class="tk">!</i>\ <i class="tk">|</i>amend<i class="tk">!</i>\ ) ]]; <i class="tk">then</i></span>
+<span id="L58" data-l="58">  <i class="tf">exit</i> <i class="tn">0</i></span>
+<span id="L59" data-l="59"><i class="tk">fi</i></span>
+<span id="L60" data-l="60"></span>
+<span id="L61" data-l="61">(( ${<i class="tk">#</i>header} <i class="tk">&lt;=</i> MAX_LEN )) <i class="tk">||</i> <i class="tf">fail</i> <i class="ts">"the first line is ${</i><i class="tk">#</i><i class="ts">header} characters (max $MAX_LEN)"</i></span>
+<span id="L62" data-l="62"></span>
+<span id="L63" data-l="63" class="used">pattern<i class="tk">=</i><i class="ts">"^($TYPES)(\(([a-z0-9-]+)\))?(!)?: (.+)$"</i></span>
+<span id="L64" data-l="64" class="used">[[ <i class="ts">"$header"</i> <i class="tk">=~</i> $pattern ]] <i class="tk">||</i> <i class="tf">fail</i> <i class="ts">"the first line does not match &lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;"</i></span>
+<span id="L65" data-l="65"></span>
+<span id="L66" data-l="66">scope<i class="tk">=</i><i class="ts">"${BASH_REMATCH[3]}"</i></span>
+<span id="L67" data-l="67">subject<i class="tk">=</i><i class="ts">"${BASH_REMATCH[5]}"</i></span>
+<span id="L68" data-l="68"></span>
+<span id="L69" data-l="69"><i class="tk">if</i> [[ <i class="tk">-n</i> <i class="ts">"$scope"</i> <i class="tk">&amp;&amp;</i> <i class="tk">!</i> <i class="ts">"$scope"</i> <i class="tk">=~</i> ^($SCOPES)$ ]]; <i class="tk">then</i></span>
+<span id="L70" data-l="70">  <i class="tf">fail</i> <i class="ts">"unknown scope '$scope'"</i></span>
+<span id="L71" data-l="71"><i class="tk">fi</i></span>
+<span id="L72" data-l="72"></span>
+<span id="L73" data-l="73">[[ <i class="ts">"$subject"</i> <i class="tk">=~</i> ^[a-z0-9] ]] <i class="tk">||</i> <i class="tf">fail</i> <i class="ts">"the subject must start with a lowercase letter or digit"</i></span>
+<span id="L74" data-l="74">[[ <i class="ts">"$subject"</i> <i class="tk">!=</i> <i class="tk">*</i>. ]] <i class="tk">||</i> <i class="tf">fail</i> <i class="ts">"the subject must not end with a period"</i></span>
+<span id="L75" data-l="75">[[ <i class="tk">!</i> <i class="ts">"$subject"</i> <i class="tk">=~</i> ^(added<i class="tk">|</i>adds<i class="tk">|</i>adding<i class="tk">|</i>fixed<i class="tk">|</i>fixes<i class="tk">|</i>fixing<i class="tk">|</i>updated<i class="tk">|</i>updates<i class="tk">|</i>updating<i class="tk">|</i>removed<i class="tk">|</i>removes<i class="tk">|</i>changed<i class="tk">|</i>changes)\  ]] \</span>
+<span id="L76" data-l="76">  <i class="tk">||</i> <i class="tf">fail</i> <i class="ts">"use the imperative mood: 'add', 'fix', 'update', not 'added'/'adds'"</i></span>
+<span id="L77" data-l="77"></span>
+<span id="L78" data-l="78"><i class="tf">exit</i> <i class="tn">0</i></span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok/scripts/check-commit-msg.sh"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 154","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"যারা এই ফাইল ব্যবহার করে"}],false,[["$","path","kothok/.githooks/commit-msg",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 84 350 84"}],["$","path","kothok/.github/workflows/pr-title.yml",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 114C304 114 300 84 350 84"}]],[],[["$","$L11","kothok/.githooks/commit-msg",{"href":"/bn/files/kothok/-githooks/commit-msg/","aria-label":"kothok/.githooks/commit-msg","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":".githooks/commit-msg"}]]}]}],["$","$L11","kothok/.github/workflows/pr-title.yml",{"href":"/bn/files/kothok/-github/workflows/pr-title-yml/","aria-label":"kothok/.github/workflows/pr-title.yml","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":119,"className":"mono","children":"workflows/pr-title.yml"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":60,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":89,"className":"mono","children":"scripts/check-commit-msg.sh"}]]}],[]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok/.githooks/commit-msg",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/-githooks/commit-msg/","children":["$","code",null,{"children":"kothok/.githooks/commit-msg"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/06-git/#pic-w-06","children":["ধাপে ধাপে দেখুন",": ","Git, ধাপে ধাপে"]}]}]]}],["$","li","kothok/.github/workflows/pr-title.yml",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/-github/workflows/pr-title-yml/","children":["$","code",null,{"children":"kothok/.github/workflows/pr-title.yml"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/06-git/#pic-w-06","children":["ধাপে ধাপে দেখুন",": ","Git, ধাপে ধাপে"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","p",null,{"className":"note","children":"আমাদের উদাহরণে কেউ না"}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","06",{"children":[["$","$L11",null,{"href":"/bn/lessons/06-git/","children":"Git, ধাপে ধাপে"}],["$","small",null,{"children":"পর্ব 1: পরিকল্পনা আর Git"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/scripts/check-commit-msg-sh","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"check-commit-msg.sh · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/scripts/check-commit-msg.sh"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/scripts/check-commit-msg-sh/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/scripts/check-commit-msg-sh/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/scripts/check-commit-msg-sh/"}],["$","meta","5",{"property":"og:title","content":"check-commit-msg.sh"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/scripts/check-commit-msg.sh"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/scripts/check-commit-msg-sh/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"check-commit-msg.sh"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/scripts/check-commit-msg.sh"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

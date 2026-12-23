@@ -1,0 +1,364 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T9b70,<span id="L1" data-l="1"><i class="tc">"""Structured fact-intent lookup and e-commerce product filtering (F4-5, FR-4.03, VR-E-02)."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">from</i> <i class="tn">__future__</i> <i class="tk">import</i> annotations</span>
+<span id="L4" data-l="4"></span>
+<span id="L5" data-l="5"><i class="tk">import</i> re</span>
+<span id="L6" data-l="6"><i class="tk">import</i> unicodedata</span>
+<span id="L7" data-l="7"><i class="tk">import</i> uuid</span>
+<span id="L8" data-l="8"><i class="tk">from</i> collections.abc <i class="tk">import</i> Sequence</span>
+<span id="L9" data-l="9"><i class="tk">from</i> dataclasses <i class="tk">import</i> dataclass</span>
+<span id="L10" data-l="10"><i class="tk">from</i> typing <i class="tk">import</i> Literal, Protocol, runtime_checkable</span>
+<span id="L11" data-l="11"></span>
+<span id="L12" data-l="12">FactKind <i class="tk">=</i> Literal[<i class="ts">"price"</i>, <i class="ts">"charge"</i>, <i class="ts">"hours"</i>, <i class="ts">"branch"</i>, <i class="ts">"stock"</i>, <i class="ts">"product"</i>]</span>
+<span id="L13" data-l="13"></span>
+<span id="L14" data-l="14">_BANGLA_RE <i class="tk">=</i> re.<i class="tf">compile</i>(<i class="tk">r</i><i class="ts">"[\u0980-\u09ff]"</i>)</span>
+<span id="L15" data-l="15">_BANGLA_DIGITS <i class="tk">=</i> <i class="tn">str</i>.<i class="tf">maketrans</i>(<i class="ts">"০১২৩৪৫৬৭৮৯"</i>, <i class="ts">"0123456789"</i>)</span>
+<span id="L16" data-l="16">_THOUSANDS_COMMA_RE <i class="tk">=</i> re.<i class="tf">compile</i>(<i class="tk">r</i><i class="ts">"</i><i class="tk">(?&lt;=</i><i class="tn">\d</i><i class="tk">)</i><i class="ts">,</i><i class="tk">(?=</i><i class="tn">\d</i><i class="tk">)</i><i class="ts">"</i>)</span>
+<span id="L17" data-l="17">_RANGE_RE <i class="tk">=</i> re.<i class="tf">compile</i>(<i class="tk">r</i><i class="ts">"</i><i class="tn">(\d</i><i class="tk">+</i><i class="tn">)\s</i><i class="tk">*</i><i class="tn">(?:</i><i class="ts">-</i><i class="tk">|</i><i class="ts">to</i><i class="tk">|</i><i class="ts">থেকে</i><i class="tn">)\s</i><i class="tk">*</i><i class="tn">(\d</i><i class="tk">+</i><i class="tn">)</i><i class="ts">"</i>, re.IGNORECASE)</span>
+<span id="L18" data-l="18">_MAX_PRICE_RE <i class="tk">=</i> re.<i class="tf">compile</i>(<i class="tk">r</i><i class="ts">"</i><i class="tn">(?:</i><i class="ts">under</i><i class="tk">|</i><i class="ts">below</i><i class="tk">|</i><i class="ts">max</i><i class="tk">|</i><i class="ts">&lt;=</i><i class="tk">?</i><i class="tn">)\s</i><i class="tk">*</i><i class="tn">(\d</i><i class="tk">+</i><i class="tn">)</i><i class="tk">|</i><i class="tn">(\d</i><i class="tk">+</i><i class="tn">)\s</i><i class="tk">*</i><i class="tn">(?:</i><i class="ts">টাকার</i><i class="tn">)</i><i class="tk">?</i><i class="tn">\s</i><i class="tk">*</i><i class="tn">(?:</i><i class="ts">নিচে</i><i class="tk">|</i><i class="ts">কম</i><i class="tn">)</i><i class="ts">"</i>, re.I)</span>
+<span id="L19" data-l="19">_MIN_PRICE_RE <i class="tk">=</i> re.<i class="tf">compile</i>(<i class="tk">r</i><i class="ts">"</i><i class="tn">(?:</i><i class="ts">above</i><i class="tk">|</i><i class="ts">over</i><i class="tk">|</i><i class="ts">min</i><i class="tk">|</i><i class="ts">&gt;=</i><i class="tk">?</i><i class="tn">)\s</i><i class="tk">*</i><i class="tn">(\d</i><i class="tk">+</i><i class="tn">)</i><i class="tk">|</i><i class="tn">(\d</i><i class="tk">+</i><i class="tn">)\s</i><i class="tk">*</i><i class="tn">(?:</i><i class="ts">টাকার</i><i class="tn">)</i><i class="tk">?</i><i class="tn">\s</i><i class="tk">*</i><i class="tn">(?:</i><i class="ts">উপরে</i><i class="tk">|</i><i class="ts">বেশি</i><i class="tn">)</i><i class="ts">"</i>, re.I)</span>
+<span id="L20" data-l="20">_PRICE_WORD_RE <i class="tk">=</i> re.<i class="tf">compile</i>(</span>
+<span id="L21" data-l="21">    <i class="tk">r</i><i class="ts">"</i><i class="tn">(?:\b(?:</i><i class="ts">bdt</i><i class="tk">|</i><i class="ts">tk</i><i class="tk">|</i><i class="ts">taka</i><i class="tk">|</i><i class="ts">price</i><i class="tk">|</i><i class="ts">prices</i><i class="tk">|</i><i class="ts">cost</i><i class="tk">|</i><i class="ts">budget</i><i class="tk">|</i><i class="ts">dam</i><i class="tn">)\b</i><i class="tk">|</i><i class="ts">৳</i><i class="tk">|</i><i class="ts">টাকা</i><i class="tk">|</i><i class="ts">টাকার</i><i class="tk">|</i><i class="ts">দাম</i><i class="tn">)</i><i class="ts">"</i>,</span>
+<span id="L22" data-l="22">    re.IGNORECASE,</span>
+<span id="L23" data-l="23">)</span>
+<span id="L24" data-l="24">_NON_PRICE_UNIT_AFTER_RE <i class="tk">=</i> re.<i class="tf">compile</i>(</span>
+<span id="L25" data-l="25">    <i class="tk">r</i><i class="ts">"</i><i class="tn">^\s</i><i class="tk">*</i><i class="tn">(?:(?:</i><i class="ts">days</i><i class="tk">?|</i><i class="ts">weeks</i><i class="tk">?|</i><i class="ts">months</i><i class="tk">?|</i><i class="ts">years</i><i class="tk">?|</i><i class="ts">hours</i><i class="tk">?|</i><i class="ts">minutes</i><i class="tk">?|</i><i class="ts">mins</i><i class="tk">?|</i><i class="ts">sizes</i><i class="tk">?|</i><i class="ts">inch</i><i class="tn">(?:</i><i class="ts">es</i><i class="tn">)</i><i class="tk">?|</i><i class="ts">cm</i><i class="tk">|</i><i class="ts">mm</i><i class="tk">|</i><i class="ts">kg</i><i class="tk">|</i><i class="ts">gm</i><i class="tk">|</i><i class="ts">g</i><i class="tk">|</i><i class="ts">ml</i><i class="tk">|</i><i class="ts">l</i><i class="tk">|</i><i class="ts">liters</i><i class="tk">?|</i><i class="ts">litres</i><i class="tk">?|</i><i class="ts">pcs</i><i class="tk">?|</i><i class="ts">pieces</i><i class="tk">?|</i><i class="ts">packs</i><i class="tk">?</i><i class="tn">)\b</i><i class="tk">|</i><i class="ts">"</i></span>
+<span id="L26" data-l="26">    <i class="tk">r</i><i class="ts">"দিন</i><i class="tk">|</i><i class="ts">সপ্তাহ</i><i class="tk">|</i><i class="ts">মাস</i><i class="tk">|</i><i class="ts">বছর</i><i class="tk">|</i><i class="ts">ঘণ্টা</i><i class="tk">|</i><i class="ts">মিনিট</i><i class="tk">|</i><i class="ts">সাইজ</i><i class="tk">|</i><i class="ts">ইঞ্চি</i><i class="tk">|</i><i class="ts">কেজি</i><i class="tk">|</i><i class="ts">গ্রাম</i><i class="tk">|</i><i class="ts">পিস)"</i>,</span>
+<span id="L27" data-l="27">    re.IGNORECASE,</span>
+<span id="L28" data-l="28">)</span>
+<span id="L29" data-l="29">_NON_PRICE_CONTEXT_BEFORE_RE <i class="tk">=</i> re.<i class="tf">compile</i>(</span>
+<span id="L30" data-l="30">    <i class="tk">r</i><i class="ts">"</i><i class="tn">(?:\b(?:</i><i class="ts">size</i><i class="tk">|</i><i class="ts">sizes</i><i class="tn">)\b</i><i class="tk">|</i><i class="ts">সাইজ</i><i class="tn">)\s</i><i class="tk">*</i><i class="tn">(?:</i><i class="ts">is</i><i class="tk">|</i><i class="ts">=</i><i class="tk">|</i><i class="ts">:</i><i class="tn">)</i><i class="tk">?</i><i class="tn">\s</i><i class="tk">*</i><i class="tn">$</i><i class="ts">"</i>,</span>
+<span id="L31" data-l="31">    re.IGNORECASE,</span>
+<span id="L32" data-l="32">)</span>
+<span id="L33" data-l="33"></span>
+<span id="L34" data-l="34">_DISPUTE_TERMS: tuple[<i class="tn">str</i>, ...] <i class="tk">=</i> (</span>
+<span id="L35" data-l="35">    <i class="ts">"damaged"</i>,</span>
+<span id="L36" data-l="36">    <i class="ts">"broken"</i>,</span>
+<span id="L37" data-l="37">    <i class="ts">"defective"</i>,</span>
+<span id="L38" data-l="38">    <i class="ts">"refund"</i>,</span>
+<span id="L39" data-l="39">    <i class="ts">"return"</i>,</span>
+<span id="L40" data-l="40">    <i class="ts">"missing"</i>,</span>
+<span id="L41" data-l="41">    <i class="ts">"wrong item"</i>,</span>
+<span id="L42" data-l="42">    <i class="ts">"নষ্ট"</i>,</span>
+<span id="L43" data-l="43">    <i class="ts">"ভাঙা"</i>,</span>
+<span id="L44" data-l="44">    <i class="ts">"রিফান্ড"</i>,</span>
+<span id="L45" data-l="45">    <i class="ts">"ফেরত"</i>,</span>
+<span id="L46" data-l="46">)</span>
+<span id="L47" data-l="47"></span>
+<span id="L48" data-l="48">_EXCLUSION_TERMS: tuple[<i class="tn">str</i>, ...] <i class="tk">=</i> (</span>
+<span id="L49" data-l="49">    <i class="ts">"outside"</i>,</span>
+<span id="L50" data-l="50">    <i class="ts">"except"</i>,</span>
+<span id="L51" data-l="51">    <i class="ts">"excluding"</i>,</span>
+<span id="L52" data-l="52">    <i class="ts">"baire"</i>,</span>
+<span id="L53" data-l="53">    <i class="ts">"bairer"</i>,</span>
+<span id="L54" data-l="54">    <i class="ts">"chara"</i>,</span>
+<span id="L55" data-l="55">    <i class="ts">"বাইরে"</i>,</span>
+<span id="L56" data-l="56">    <i class="ts">"ছাড়া"</i>,</span>
+<span id="L57" data-l="57">    <i class="ts">"ব্যতীত"</i>,</span>
+<span id="L58" data-l="58">)</span>
+<span id="L59" data-l="59"></span>
+<span id="L60" data-l="60">_GENERIC_PRODUCT_TERMS: tuple[<i class="tn">str</i>, ...] <i class="tk">=</i> (</span>
+<span id="L61" data-l="61">    <i class="ts">"product"</i>,</span>
+<span id="L62" data-l="62">    <i class="ts">"products"</i>,</span>
+<span id="L63" data-l="63">    <i class="ts">"item"</i>,</span>
+<span id="L64" data-l="64">    <i class="ts">"items"</i>,</span>
+<span id="L65" data-l="65">    <i class="ts">"পণ্য"</i>,</span>
+<span id="L66" data-l="66">)</span>
+<span id="L67" data-l="67"></span>
+<span id="L68" data-l="68">_INTENT_KEYWORDS: tuple[tuple[FactKind, tuple[<i class="tn">str</i>, ...]], ...] <i class="tk">=</i> (</span>
+<span id="L69" data-l="69">    (<i class="ts">"charge"</i>, (<i class="ts">"ডেলিভারি চার্জ"</i>, <i class="ts">"delivery charge"</i>, <i class="ts">"shipping fee"</i>, <i class="ts">"delivery fee"</i>, <i class="ts">"চার্জ"</i>)),</span>
+<span id="L70" data-l="70">    (</span>
+<span id="L71" data-l="71">        <i class="ts">"hours"</i>,</span>
+<span id="L72" data-l="72">        (</span>
+<span id="L73" data-l="73">            <i class="ts">"opening hours"</i>,</span>
+<span id="L74" data-l="74">            <i class="ts">"business hours"</i>,</span>
+<span id="L75" data-l="75">            <i class="ts">"shop hours"</i>,</span>
+<span id="L76" data-l="76">            <i class="ts">"open time"</i>,</span>
+<span id="L77" data-l="77">            <i class="ts">"closing time"</i>,</span>
+<span id="L78" data-l="78">            <i class="ts">"hours"</i>,</span>
+<span id="L79" data-l="79">            <i class="ts">"timing"</i>,</span>
+<span id="L80" data-l="80">            <i class="ts">"কখন খোলা"</i>,</span>
+<span id="L81" data-l="81">            <i class="ts">"খোলার সময়"</i>,</span>
+<span id="L82" data-l="82">            <i class="ts">"বন্ধ কখন"</i>,</span>
+<span id="L83" data-l="83">        ),</span>
+<span id="L84" data-l="84">    ),</span>
+<span id="L85" data-l="85">    (<i class="ts">"branch"</i>, (<i class="ts">"শাখা"</i>, <i class="ts">"branch"</i>, <i class="ts">"ঠিকানা"</i>, <i class="ts">"address"</i>, <i class="ts">"location"</i>, <i class="ts">"শোরুম"</i>)),</span>
+<span id="L86" data-l="86">    (<i class="ts">"stock"</i>, (<i class="ts">"স্টক"</i>, <i class="ts">"stock"</i>, <i class="ts">"available"</i>, <i class="ts">"আছে কি"</i>)),</span>
+<span id="L87" data-l="87">    (<i class="ts">"product"</i>, (<i class="ts">"category"</i>, <i class="ts">"ক্যাটাগরি"</i>, <i class="ts">"product"</i>, <i class="ts">"products"</i>, <i class="ts">"পণ্য"</i>, <i class="ts">"under"</i>, <i class="ts">"below"</i>, <i class="ts">"নিচে"</i>)),</span>
+<span id="L88" data-l="88">    (<i class="ts">"price"</i>, (<i class="ts">"দাম"</i>, <i class="ts">"price"</i>, <i class="ts">"dam"</i>, <i class="ts">"cost"</i>, <i class="ts">"কত টাকা"</i>)),</span>
+<span id="L89" data-l="89">)</span>
+<span id="L90" data-l="90"></span>
+<span id="L91" data-l="91"></span>
+<span id="L92" data-l="92"><i class="tf">@dataclass</i>(frozen<i class="tk">=</i><i class="tn">True</i>, slots<i class="tk">=</i><i class="tn">True</i>)</span>
+<span id="L93" data-l="93"><i class="tk">class</i> <i class="tf">ApprovedFact</i>:</span>
+<span id="L94" data-l="94">    <i class="tc">"""One approved structured fact or product entry pinned to a knowledge release."""</i></span>
+<span id="L95" data-l="95"></span>
+<span id="L96" data-l="96">    <i class="tf">id</i>: <i class="tn">str</i></span>
+<span id="L97" data-l="97">    workspace_id: uuid.UUID</span>
+<span id="L98" data-l="98">    kind: FactKind</span>
+<span id="L99" data-l="99">    name: <i class="tn">str</i></span>
+<span id="L100" data-l="100">    value: <i class="tn">str</i></span>
+<span id="L101" data-l="101">    source_id: <i class="tn">str</i></span>
+<span id="L102" data-l="102">    name_bn: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i></span>
+<span id="L103" data-l="103">    value_bn: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i></span>
+<span id="L104" data-l="104">    category: <i class="tn">str</i> <i class="tk">=</i> <i class="ts">""</i></span>
+<span id="L105" data-l="105">    price_bdt: <i class="tn">int</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i></span>
+<span id="L106" data-l="106">    keywords: tuple[<i class="tn">str</i>, ...] <i class="tk">=</i> ()</span>
+<span id="L107" data-l="107">    review_status: Literal[<i class="ts">"approved"</i>, <i class="ts">"pending"</i>, <i class="ts">"rejected"</i>] <i class="tk">=</i> <i class="ts">"approved"</i></span>
+<span id="L108" data-l="108">    release_from: <i class="tn">int</i> <i class="tk">=</i> <i class="tn">1</i></span>
+<span id="L109" data-l="109">    release_to: <i class="tn">int</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i></span>
+<span id="L110" data-l="110"></span>
+<span id="L111" data-l="111">    <i class="tk">def</i> <i class="tf">is_eligible</i>(self, workspace_id: uuid.UUID, release_version: <i class="tn">int</i>) -&gt; <i class="tn">bool</i>:</span>
+<span id="L112" data-l="112">        <i class="tk">return</i> (</span>
+<span id="L113" data-l="113">            self.workspace_id <i class="tk">==</i> workspace_id</span>
+<span id="L114" data-l="114">            <i class="tk">and</i> self.review_status <i class="tk">==</i> <i class="ts">"approved"</i></span>
+<span id="L115" data-l="115">            <i class="tk">and</i> self.release_from <i class="tk">&lt;=</i> release_version</span>
+<span id="L116" data-l="116">            <i class="tk">and</i> (self.release_to <i class="tk">is</i> <i class="tn">None</i> <i class="tk">or</i> self.release_to <i class="tk">&gt;</i> release_version)</span>
+<span id="L117" data-l="117">        )</span>
+<span id="L118" data-l="118"></span>
+<span id="L119" data-l="119">    <i class="tk">def</i> <i class="tf">format_for_question</i>(self, <i class="tk">*</i>, is_bangla: <i class="tn">bool</i>) -&gt; <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i>:</span>
+<span id="L120" data-l="120">        <i class="tc">"""Return localized text, or None if a Bangla question only has English text."""</i></span>
+<span id="L121" data-l="121">        <i class="tk">if</i> is_bangla:</span>
+<span id="L122" data-l="122">            <i class="tk">if</i> self.name_bn <i class="tk">and</i> self.value_bn:</span>
+<span id="L123" data-l="123">                <i class="tk">return</i> <i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>self.name_bn<i class="tn">}</i><i class="ts">: </i><i class="tn">{</i>self.value_bn<i class="tn">}</i><i class="ts">"</i></span>
+<span id="L124" data-l="124">            <i class="tk">if</i> _BANGLA_RE.<i class="tf">search</i>(self.name) <i class="tk">or</i> _BANGLA_RE.<i class="tf">search</i>(self.value):</span>
+<span id="L125" data-l="125">                <i class="tk">return</i> <i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>self.name<i class="tn">}</i><i class="ts">: </i><i class="tn">{</i>self.value<i class="tn">}</i><i class="ts">"</i></span>
+<span id="L126" data-l="126">            <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L127" data-l="127">        <i class="tk">return</i> <i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>self.name<i class="tn">}</i><i class="ts">: </i><i class="tn">{</i>self.value<i class="tn">}</i><i class="ts">"</i></span>
+<span id="L128" data-l="128"></span>
+<span id="L129" data-l="129"></span>
+<span id="L130" data-l="130"><i class="tf">@dataclass</i>(frozen<i class="tk">=</i><i class="tn">True</i>, slots<i class="tk">=</i><i class="tn">True</i>)</span>
+<span id="L131" data-l="131"><i class="tk">class</i> <i class="tf">FactMatch</i>:</span>
+<span id="L132" data-l="132">    <i class="tc">"""Formatted answer produced directly from approved facts."""</i></span>
+<span id="L133" data-l="133"></span>
+<span id="L134" data-l="134">    answer_text: <i class="tn">str</i></span>
+<span id="L135" data-l="135">    sources: tuple[<i class="tn">str</i>, ...]</span>
+<span id="L136" data-l="136">    fact_ids: tuple[<i class="tn">str</i>, ...]</span>
+<span id="L137" data-l="137"></span>
+<span id="L138" data-l="138"></span>
+<span id="L139" data-l="139"><i class="tf">@runtime_checkable</i></span>
+<span id="L140" data-l="140"><i class="tk">class</i> <i class="tf">FactLookup</i>(<i class="tf">Protocol</i>):</span>
+<span id="L141" data-l="141">    <i class="tc">"""Structured fact lookup interface for the Answer Engine hot path."""</i></span>
+<span id="L142" data-l="142"></span>
+<span id="L143" data-l="143">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">lookup</i>(</span>
+<span id="L144" data-l="144">        self,</span>
+<span id="L145" data-l="145">        workspace_id: uuid.UUID,</span>
+<span id="L146" data-l="146">        question: <i class="tn">str</i>,</span>
+<span id="L147" data-l="147">        release_version: <i class="tn">int</i>,</span>
+<span id="L148" data-l="148">    ) -&gt; FactMatch <i class="tk">|</i> <i class="tn">None</i>: ...</span>
+<span id="L149" data-l="149"></span>
+<span id="L150" data-l="150"></span>
+<span id="L151" data-l="151"><i class="tk">def</i> <i class="tf">_normalize_text</i>(value: <i class="tn">str</i>) -&gt; <i class="tn">str</i>:</span>
+<span id="L152" data-l="152">    <i class="tc">"""Normalize Unicode to NFC and casefold for consistent Bangla/English matching."""</i></span>
+<span id="L153" data-l="153">    <i class="tk">return</i> unicodedata.<i class="tf">normalize</i>(<i class="ts">"NFC"</i>, value).<i class="tf">casefold</i>()</span>
+<span id="L154" data-l="154"></span>
+<span id="L155" data-l="155"></span>
+<span id="L156" data-l="156"><i class="tk">def</i> <i class="tf">_term_matches</i>(question_lower: <i class="tn">str</i>, term: <i class="tn">str</i>) -&gt; <i class="tn">bool</i>:</span>
+<span id="L157" data-l="157">    <i class="tc">"""Use whole-word matching for Latin terms and substring matching for Bangla."""</i></span>
+<span id="L158" data-l="158">    cleaned <i class="tk">=</i> <i class="tf">_normalize_text</i>(term.<i class="tf">strip</i>())</span>
+<span id="L159" data-l="159">    <i class="tk">if</i> <i class="tk">not</i> cleaned:</span>
+<span id="L160" data-l="160">        <i class="tk">return</i> <i class="tn">False</i></span>
+<span id="L161" data-l="161">    <i class="tk">if</i> cleaned.<i class="tf">isascii</i>():</span>
+<span id="L162" data-l="162">        <i class="tk">return</i> re.<i class="tf">search</i>(<i class="tk">rf</i><i class="ts">"\b</i><i class="tn">{</i>re.<i class="tf">escape</i>(cleaned)<i class="tn">}</i><i class="ts">\b"</i>, question_lower) <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i></span>
+<span id="L163" data-l="163">    <i class="tk">return</i> cleaned <i class="tk">in</i> question_lower</span>
+<span id="L164" data-l="164"></span>
+<span id="L165" data-l="165"></span>
+<span id="L166" data-l="166" class="used"><i class="tk">def</i> <i class="tf">detect_fact_intent</i>(question: <i class="tn">str</i>) -&gt; FactKind <i class="tk">|</i> <i class="tn">None</i>:</span>
+<span id="L167" data-l="167">    <i class="tc">"""Detect whether a Bangla, English, or Banglish question asks for a structured fact."""</i></span>
+<span id="L168" data-l="168">    lower <i class="tk">=</i> <i class="tf">_normalize_text</i>(question)</span>
+<span id="L169" data-l="169">    <i class="tk">if</i> <i class="tf">any</i>(<i class="tf">_term_matches</i>(lower, term) <i class="tk">for</i> term <i class="tk">in</i> _DISPUTE_TERMS):</span>
+<span id="L170" data-l="170">        <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L171" data-l="171">    <i class="tk">for</i> kind, terms <i class="tk">in</i> _INTENT_KEYWORDS:</span>
+<span id="L172" data-l="172">        <i class="tk">if</i> <i class="tf">any</i>(<i class="tf">_term_matches</i>(lower, term) <i class="tk">for</i> term <i class="tk">in</i> terms):</span>
+<span id="L173" data-l="173">            <i class="tk">return</i> kind</span>
+<span id="L174" data-l="174">    <i class="tk">if</i> <i class="tf">extract_price_range</i>(question) <i class="tk">!=</i> (<i class="tn">None</i>, <i class="tn">None</i>):</span>
+<span id="L175" data-l="175">        <i class="tk">return</i> <i class="ts">"product"</i></span>
+<span id="L176" data-l="176">    <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L177" data-l="177"></span>
+<span id="L178" data-l="178"></span>
+<span id="L179" data-l="179"><i class="tk">def</i> <i class="tf">_is_price_match</i>(normalized: <i class="tn">str</i>, match: re.Match[<i class="tn">str</i>], <i class="tk">*</i>, has_price_word: <i class="tn">bool</i>) -&gt; <i class="tn">bool</i>:</span>
+<span id="L180" data-l="180">    <i class="tc">"""Reject numeric matches that refer to durations, sizes, or other non-price units."""</i></span>
+<span id="L181" data-l="181">    <i class="tk">if</i> _NON_PRICE_UNIT_AFTER_RE.<i class="tf">match</i>(normalized[match.<i class="tf">end</i>() :]):</span>
+<span id="L182" data-l="182">        <i class="tk">return</i> <i class="tn">False</i></span>
+<span id="L183" data-l="183">    <i class="tk">return</i> has_price_word <i class="tk">or</i> <i class="tk">not</i> _NON_PRICE_CONTEXT_BEFORE_RE.<i class="tf">search</i>(normalized[: match.<i class="tf">start</i>()])</span>
+<span id="L184" data-l="184"></span>
+<span id="L185" data-l="185"></span>
+<span id="L186" data-l="186"><i class="tk">def</i> <i class="tf">extract_price_range</i>(question: <i class="tn">str</i>) -&gt; tuple[<i class="tn">int</i> <i class="tk">|</i> <i class="tn">None</i>, <i class="tn">int</i> <i class="tk">|</i> <i class="tn">None</i>]:</span>
+<span id="L187" data-l="187">    <i class="tc">"""Extract optional (min_price, max_price) BDT bounds from a question."""</i></span>
+<span id="L188" data-l="188">    normalized <i class="tk">=</i> _THOUSANDS_COMMA_RE.<i class="tf">sub</i>(<i class="ts">""</i>, <i class="tf">_normalize_text</i>(question).<i class="tf">translate</i>(_BANGLA_DIGITS))</span>
+<span id="L189" data-l="189">    has_price_word <i class="tk">=</i> _PRICE_WORD_RE.<i class="tf">search</i>(normalized) <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i></span>
+<span id="L190" data-l="190"></span>
+<span id="L191" data-l="191">    range_match <i class="tk">=</i> _RANGE_RE.<i class="tf">search</i>(normalized)</span>
+<span id="L192" data-l="192">    <i class="tk">if</i> range_match <i class="tk">and</i> <i class="tf">_is_price_match</i>(normalized, range_match, has_price_word<i class="tk">=</i>has_price_word):</span>
+<span id="L193" data-l="193">        low, high <i class="tk">=</i> <i class="tn">int</i>(range_match.<i class="tf">group</i>(<i class="tn">1</i>)), <i class="tn">int</i>(range_match.<i class="tf">group</i>(<i class="tn">2</i>))</span>
+<span id="L194" data-l="194">        <i class="tk">return</i> (<i class="tf">min</i>(low, high), <i class="tf">max</i>(low, high))</span>
+<span id="L195" data-l="195"></span>
+<span id="L196" data-l="196">    max_price: <i class="tn">int</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i></span>
+<span id="L197" data-l="197">    min_price: <i class="tn">int</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i></span>
+<span id="L198" data-l="198">    max_match <i class="tk">=</i> _MAX_PRICE_RE.<i class="tf">search</i>(normalized)</span>
+<span id="L199" data-l="199">    <i class="tk">if</i> max_match <i class="tk">and</i> <i class="tf">_is_price_match</i>(normalized, max_match, has_price_word<i class="tk">=</i>has_price_word):</span>
+<span id="L200" data-l="200">        max_price <i class="tk">=</i> <i class="tn">int</i>(max_match.<i class="tf">group</i>(<i class="tn">1</i>) <i class="tk">or</i> max_match.<i class="tf">group</i>(<i class="tn">2</i>))</span>
+<span id="L201" data-l="201">    min_match <i class="tk">=</i> _MIN_PRICE_RE.<i class="tf">search</i>(normalized)</span>
+<span id="L202" data-l="202">    <i class="tk">if</i> min_match <i class="tk">and</i> <i class="tf">_is_price_match</i>(normalized, min_match, has_price_word<i class="tk">=</i>has_price_word):</span>
+<span id="L203" data-l="203">        min_price <i class="tk">=</i> <i class="tn">int</i>(min_match.<i class="tf">group</i>(<i class="tn">1</i>) <i class="tk">or</i> min_match.<i class="tf">group</i>(<i class="tn">2</i>))</span>
+<span id="L204" data-l="204">    <i class="tk">return</i> (min_price, max_price)</span>
+<span id="L205" data-l="205"></span>
+<span id="L206" data-l="206"></span>
+<span id="L207" data-l="207"><i class="tk">def</i> <i class="tf">_matches_text</i>(question_lower: <i class="tn">str</i>, fact: ApprovedFact) -&gt; <i class="tn">bool</i>:</span>
+<span id="L208" data-l="208">    candidates <i class="tk">=</i> (fact.name, fact.name_bn <i class="tk">or</i> <i class="ts">""</i>, fact.category, <i class="tk">*</i>fact.keywords)</span>
+<span id="L209" data-l="209">    <i class="tk">return</i> <i class="tf">any</i>(<i class="tf">_term_matches</i>(question_lower, term) <i class="tk">for</i> term <i class="tk">in</i> candidates <i class="tk">if</i> term)</span>
+<span id="L210" data-l="210"></span>
+<span id="L211" data-l="211"></span>
+<span id="L212" data-l="212"><i class="tk">def</i> <i class="tf">_fact_contains_term</i>(fact: ApprovedFact, term: <i class="tn">str</i>) -&gt; <i class="tn">bool</i>:</span>
+<span id="L213" data-l="213">    fields <i class="tk">=</i> <i class="tf">_normalize_text</i>(<i class="ts">" "</i>.<i class="tf">join</i>((fact.name, fact.name_bn <i class="tk">or</i> <i class="ts">""</i>, <i class="tk">*</i>fact.keywords)))</span>
+<span id="L214" data-l="214">    <i class="tk">return</i> <i class="tf">_term_matches</i>(fields, term)</span>
+<span id="L215" data-l="215"></span>
+<span id="L216" data-l="216"></span>
+<span id="L217" data-l="217"><i class="tk">class</i> <i class="tf">NoOpFactLookup</i>:</span>
+<span id="L218" data-l="218">    <i class="tc">"""Default fact lookup when no facts store is configured."""</i></span>
+<span id="L219" data-l="219"></span>
+<span id="L220" data-l="220">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">lookup</i>(</span>
+<span id="L221" data-l="221">        self,</span>
+<span id="L222" data-l="222">        workspace_id: uuid.UUID,</span>
+<span id="L223" data-l="223">        question: <i class="tn">str</i>,</span>
+<span id="L224" data-l="224">        release_version: <i class="tn">int</i>,</span>
+<span id="L225" data-l="225">    ) -&gt; FactMatch <i class="tk">|</i> <i class="tn">None</i>:</span>
+<span id="L226" data-l="226">        _ <i class="tk">=</i> (workspace_id, question, release_version)</span>
+<span id="L227" data-l="227">        <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L228" data-l="228"></span>
+<span id="L229" data-l="229"></span>
+<span id="L230" data-l="230"><i class="tk">class</i> <i class="tf">InMemoryFactLookup</i>:</span>
+<span id="L231" data-l="231">    <i class="tc">"""Approved-fact and product lookup backed by an in-memory list (seed facts until F3-4)."""</i></span>
+<span id="L232" data-l="232"></span>
+<span id="L233" data-l="233">    <i class="tk">def</i> <i class="tf">__init__</i>(self, facts: Sequence[ApprovedFact] <i class="tk">=</i> ()) -&gt; <i class="tn">None</i>:</span>
+<span id="L234" data-l="234">        self._facts <i class="tk">=</i> <i class="tn">list</i>(facts)</span>
+<span id="L235" data-l="235"></span>
+<span id="L236" data-l="236">    <i class="tk">def</i> <i class="tf">add</i>(self, fact: ApprovedFact) -&gt; <i class="tn">None</i>:</span>
+<span id="L237" data-l="237">        self._facts.<i class="tf">append</i>(fact)</span>
+<span id="L238" data-l="238"></span>
+<span id="L239" data-l="239">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">lookup</i>(</span>
+<span id="L240" data-l="240">        self,</span>
+<span id="L241" data-l="241">        workspace_id: uuid.UUID,</span>
+<span id="L242" data-l="242">        question: <i class="tn">str</i>,</span>
+<span id="L243" data-l="243">        release_version: <i class="tn">int</i>,</span>
+<span id="L244" data-l="244">    ) -&gt; FactMatch <i class="tk">|</i> <i class="tn">None</i>:</span>
+<span id="L245" data-l="245">        intent <i class="tk">=</i> <i class="tf">detect_fact_intent</i>(question)</span>
+<span id="L246" data-l="246">        <i class="tk">if</i> intent <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L247" data-l="247">            <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L248" data-l="248"></span>
+<span id="L249" data-l="249">        question_lower <i class="tk">=</i> <i class="tf">_normalize_text</i>(question)</span>
+<span id="L250" data-l="250">        is_bangla <i class="tk">=</i> <i class="tn">bool</i>(_BANGLA_RE.<i class="tf">search</i>(question))</span>
+<span id="L251" data-l="251">        eligible <i class="tk">=</i> [f <i class="tk">for</i> f <i class="tk">in</i> self._facts <i class="tk">if</i> f.<i class="tf">is_eligible</i>(workspace_id, release_version)]</span>
+<span id="L252" data-l="252">        <i class="tk">if</i> <i class="tk">not</i> eligible:</span>
+<span id="L253" data-l="253">            <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L254" data-l="254"></span>
+<span id="L255" data-l="255">        <i class="tk">if</i> intent <i class="tk">==</i> <i class="ts">"product"</i>:</span>
+<span id="L256" data-l="256">            <i class="tk">return</i> self.<i class="tf">_lookup_products</i>(eligible, question, question_lower, is_bangla<i class="tk">=</i>is_bangla)</span>
+<span id="L257" data-l="257"></span>
+<span id="L258" data-l="258">        <i class="tc"># Require an explicit keyword/name match; never return an unrelated single fact.</i></span>
+<span id="L259" data-l="259">        by_kind <i class="tk">=</i> [f <i class="tk">for</i> f <i class="tk">in</i> eligible <i class="tk">if</i> f.kind <i class="tk">==</i> intent]</span>
+<span id="L260" data-l="260">        matches <i class="tk">=</i> [f <i class="tk">for</i> f <i class="tk">in</i> by_kind <i class="tk">if</i> <i class="tf">_matches_text</i>(question_lower, f)]</span>
+<span id="L261" data-l="261"></span>
+<span id="L262" data-l="262">        <i class="tc"># If the question has an exclusion word ("outside", "বাইরে"), the fact must also have it.</i></span>
+<span id="L263" data-l="263">        exclusions <i class="tk">=</i> [term <i class="tk">for</i> term <i class="tk">in</i> _EXCLUSION_TERMS <i class="tk">if</i> <i class="tf">_term_matches</i>(question_lower, term)]</span>
+<span id="L264" data-l="264">        <i class="tk">if</i> exclusions:</span>
+<span id="L265" data-l="265">            matches <i class="tk">=</i> [f <i class="tk">for</i> f <i class="tk">in</i> matches <i class="tk">if</i> <i class="tf">all</i>(<i class="tf">_fact_contains_term</i>(f, ex) <i class="tk">for</i> ex <i class="tk">in</i> exclusions)]</span>
+<span id="L266" data-l="266"></span>
+<span id="L267" data-l="267">        <i class="tk">if</i> <i class="tk">not</i> matches:</span>
+<span id="L268" data-l="268">            <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L269" data-l="269"></span>
+<span id="L270" data-l="270">        lines: list[<i class="tn">str</i>] <i class="tk">=</i> []</span>
+<span id="L271" data-l="271">        <i class="tk">for</i> fact <i class="tk">in</i> matches:</span>
+<span id="L272" data-l="272">            rendered <i class="tk">=</i> fact.<i class="tf">format_for_question</i>(is_bangla<i class="tk">=</i>is_bangla)</span>
+<span id="L273" data-l="273">            <i class="tk">if</i> rendered <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L274" data-l="274">                <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L275" data-l="275">            lines.<i class="tf">append</i>(rendered)</span>
+<span id="L276" data-l="276"></span>
+<span id="L277" data-l="277">        sources <i class="tk">=</i> <i class="tn">tuple</i>(<i class="tn">dict</i>.<i class="tf">fromkeys</i>(f.source_id <i class="tk">for</i> f <i class="tk">in</i> matches))</span>
+<span id="L278" data-l="278">        fact_ids <i class="tk">=</i> <i class="tn">tuple</i>(f.id <i class="tk">for</i> f <i class="tk">in</i> matches)</span>
+<span id="L279" data-l="279">        <i class="tk">return</i> <i class="tf">FactMatch</i>(answer_text<i class="tk">=</i><i class="ts">"\n"</i>.<i class="tf">join</i>(lines), sources<i class="tk">=</i>sources, fact_ids<i class="tk">=</i>fact_ids)</span>
+<span id="L280" data-l="280"></span>
+<span id="L281" data-l="281">    <i class="tk">def</i> <i class="tf">_lookup_products</i>(</span>
+<span id="L282" data-l="282">        self,</span>
+<span id="L283" data-l="283">        eligible: Sequence[ApprovedFact],</span>
+<span id="L284" data-l="284">        question: <i class="tn">str</i>,</span>
+<span id="L285" data-l="285">        question_lower: <i class="tn">str</i>,</span>
+<span id="L286" data-l="286">        <i class="tk">*</i>,</span>
+<span id="L287" data-l="287">        is_bangla: <i class="tn">bool</i>,</span>
+<span id="L288" data-l="288">    ) -&gt; FactMatch <i class="tk">|</i> <i class="tn">None</i>:</span>
+<span id="L289" data-l="289">        products <i class="tk">=</i> [f <i class="tk">for</i> f <i class="tk">in</i> eligible <i class="tk">if</i> f.kind <i class="tk">==</i> <i class="ts">"product"</i>]</span>
+<span id="L290" data-l="290">        <i class="tk">if</i> <i class="tk">not</i> products:</span>
+<span id="L291" data-l="291">            <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L292" data-l="292"></span>
+<span id="L293" data-l="293">        <i class="tk">if</i> <i class="tf">any</i>(<i class="tf">_term_matches</i>(question_lower, term) <i class="tk">for</i> term <i class="tk">in</i> _EXCLUSION_TERMS):</span>
+<span id="L294" data-l="294">            <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L295" data-l="295"></span>
+<span id="L296" data-l="296">        min_price, max_price <i class="tk">=</i> <i class="tf">extract_price_range</i>(question)</span>
+<span id="L297" data-l="297">        has_named_product <i class="tk">=</i> <i class="tf">any</i>(<i class="tf">_matches_text</i>(question_lower, p) <i class="tk">for</i> p <i class="tk">in</i> products)</span>
+<span id="L298" data-l="298">        has_generic_word <i class="tk">=</i> <i class="tf">any</i>(<i class="tf">_term_matches</i>(question_lower, g) <i class="tk">for</i> g <i class="tk">in</i> _GENERIC_PRODUCT_TERMS)</span>
+<span id="L299" data-l="299"></span>
+<span id="L300" data-l="300">        <i class="tk">if</i> <i class="tk">not</i> has_named_product <i class="tk">and</i> <i class="tk">not</i> has_generic_word:</span>
+<span id="L301" data-l="301">            <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L302" data-l="302"></span>
+<span id="L303" data-l="303">        filtered: list[ApprovedFact] <i class="tk">=</i> []</span>
+<span id="L304" data-l="304">        <i class="tk">for</i> product <i class="tk">in</i> products:</span>
+<span id="L305" data-l="305">            <i class="tk">if</i> min_price <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i> <i class="tk">and</i> (</span>
+<span id="L306" data-l="306">                product.price_bdt <i class="tk">is</i> <i class="tn">None</i> <i class="tk">or</i> product.price_bdt <i class="tk">&lt;</i> min_price</span>
+<span id="L307" data-l="307">            ):</span>
+<span id="L308" data-l="308">                <i class="tk">continue</i></span>
+<span id="L309" data-l="309">            <i class="tk">if</i> max_price <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i> <i class="tk">and</i> (</span>
+<span id="L310" data-l="310">                product.price_bdt <i class="tk">is</i> <i class="tn">None</i> <i class="tk">or</i> product.price_bdt <i class="tk">&gt;</i> max_price</span>
+<span id="L311" data-l="311">            ):</span>
+<span id="L312" data-l="312">                <i class="tk">continue</i></span>
+<span id="L313" data-l="313">            <i class="tk">if</i> has_named_product:</span>
+<span id="L314" data-l="314">                <i class="tk">if</i> <i class="tf">_matches_text</i>(question_lower, product):</span>
+<span id="L315" data-l="315">                    filtered.<i class="tf">append</i>(product)</span>
+<span id="L316" data-l="316">            <i class="tk">elif</i> min_price <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i> <i class="tk">or</i> max_price <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L317" data-l="317">                filtered.<i class="tf">append</i>(product)</span>
+<span id="L318" data-l="318"></span>
+<span id="L319" data-l="319">        <i class="tk">if</i> <i class="tk">not</i> filtered:</span>
+<span id="L320" data-l="320">            <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L321" data-l="321"></span>
+<span id="L322" data-l="322">        lines: list[<i class="tn">str</i>] <i class="tk">=</i> []</span>
+<span id="L323" data-l="323">        <i class="tk">for</i> product <i class="tk">in</i> filtered:</span>
+<span id="L324" data-l="324">            rendered <i class="tk">=</i> product.<i class="tf">format_for_question</i>(is_bangla<i class="tk">=</i>is_bangla)</span>
+<span id="L325" data-l="325">            <i class="tk">if</i> rendered <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L326" data-l="326">                <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L327" data-l="327">            lines.<i class="tf">append</i>(rendered)</span>
+<span id="L328" data-l="328"></span>
+<span id="L329" data-l="329">        sources <i class="tk">=</i> <i class="tn">tuple</i>(<i class="tn">dict</i>.<i class="tf">fromkeys</i>(p.source_id <i class="tk">for</i> p <i class="tk">in</i> filtered))</span>
+<span id="L330" data-l="330">        fact_ids <i class="tk">=</i> <i class="tn">tuple</i>(p.id <i class="tk">for</i> p <i class="tk">in</i> filtered)</span>
+<span id="L331" data-l="331">        <i class="tk">return</i> <i class="tf">FactMatch</i>(answer_text<i class="tk">=</i><i class="ts">"\n"</i>.<i class="tf">join</i>(lines), sources<i class="tk">=</i>sources, fact_ids<i class="tk">=</i>fact_ids)</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok/backend/app/modules/answer_engine/facts_lookup.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"Used by"}],false,[["$","path","kothok/backend/app/modules/answer_engine/engine.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 54 350 54"}]],[],[["$","$L11","kothok/backend/app/modules/answer_engine/engine.py",{"href":"/en/files/kothok/backend/app/modules/answer_engine/engine-py/","aria-label":"kothok/backend/app/modules/answer_engine/engine.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"answer_engine/engine.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"…swer_engine/facts_lookup.py"}]]}],[]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/modules/answer_engine/engine.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/answer_engine/engine-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/answer_engine/engine.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/28-cache-facts-rerank/#pic-w-28","children":["see it step by step",": ","Cache, fact lookup, reranker"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","p",null,{"className":"note","children":"nothing in our examples"}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","28",{"children":[["$","$L11",null,{"href":"/en/lessons/28-cache-facts-rerank/","children":"Cache, fact lookup, reranker"}],["$","small",null,{"children":"Part 6: Latency"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/app/modules/answer_engine/facts_lookup-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"facts_lookup.py · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/answer_engine/facts_lookup.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/facts_lookup-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/facts_lookup-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/app/modules/answer_engine/facts_lookup-py/"}],["$","meta","5",{"property":"og:title","content":"facts_lookup.py"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/answer_engine/facts_lookup.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/facts_lookup-py/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"facts_lookup.py"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/answer_engine/facts_lookup.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

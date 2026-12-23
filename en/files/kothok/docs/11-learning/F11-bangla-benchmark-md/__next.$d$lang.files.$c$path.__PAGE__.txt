@@ -1,0 +1,101 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[64565,["$d","$e","$f"],"DocumentView"]
+1a:"ViewportBoundary"
+1b:I[1453,["$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T116b,<span id="L1" data-l="1"># F11: Bangla Benchmark, Walkthrough</span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3">**Version:** 0.1 · **Date:** 2026-12-22 · **Owner:** Muhammad Rahatul Islam · **Status:** Draft</span>
+<span id="L4" data-l="4"></span>
+<span id="L5" data-l="5">**Design:** [F11-bangla-benchmark.md](../04-design/F11-bangla-benchmark.md) · **Level:** Deep</span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7">## Progress</span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9">- [ ] Stage 1: Map</span>
+<span id="L10" data-l="10">- [ ] Stage 2: Skeleton</span>
+<span id="L11" data-l="11">- [ ] Stage 3: Build</span>
+<span id="L12" data-l="12">- [ ] Stage 4: Debrief</span>
+<span id="L13" data-l="13"></span>
+<span id="L14" data-l="14">## 1. The big picture</span>
+<span id="L15" data-l="15"></span>
+<span id="L16" data-l="16">Many AI models are good in English but weak in Bangla. We ask all candidates the same questions, compare the scores, and then choose.</span>
+<span id="L17" data-l="17"></span>
+<span id="L18" data-l="18">*Figure 1: One question from the set.*</span>
+<span id="L19" data-l="19"></span>
+<span id="L20" data-l="20">```mermaid</span>
+<span id="L21" data-l="21">flowchart TB</span>
+<span id="L22" data-l="22">    A["Question: ঢাকার ভিতরে ডেলিভারি চার্জ কত?"] --&gt; C[Candidate model]</span>
+<span id="L23" data-l="23">    B["Text: ঢাকার ভিতরে ৬০ টাকা, বাইরে ১২০ টাকা"] --&gt; C</span>
+<span id="L24" data-l="24">    C --&gt; D["Answer"]</span>
+<span id="L25" data-l="25">    D --&gt; E["Expected: ৬০ টাকা"]</span>
+<span id="L26" data-l="26">```</span>
+<span id="L27" data-l="27"></span>
+<span id="L28" data-l="28">*The model gets the question and the text; we compare its answer with the expected one.*</span>
+<span id="L29" data-l="29"></span>
+<span id="L30" data-l="30">## 3. Build log</span>
+<span id="L31" data-l="31"></span>
+<span id="L32" data-l="32">### F11-1: Test set</span>
+<span id="L33" data-l="33"></span>
+<span id="L34" data-l="34">- **What changed:** Expanded the set to 90 made-up questions (10 for each language and vertical) and 32 made-up texts, covering answers, "not sure", handoffs, and refusals. Each question says what a good agent should do: answer, say "not sure", hand off, or refuse.</span>
+<span id="L35" data-l="35">- **Why this way:** A question without a correct answer cannot be scored. The "not sure" questions catch models that invent prices or hadith, and 10 questions per group make group scores meaningful.</span>
+<span id="L36" data-l="36">- **Rejected:** Only checking the topic of a question (`expected_intent`): a model can understand the topic and still give a wrong price.</span>
+<span id="L37" data-l="37">- **Still needed:** A person with the right knowledge must check the Islamic texts, and a second Bangla speaker must check that the questions sound natural before the live run.</span>
+<span id="L38" data-l="38">- **Read this file:** [benchmark/README.md](../../benchmark/README.md)</span>
+<span id="L39" data-l="39"></span>
+<span id="L40" data-l="40">### F11-2: Benchmark script (LLM part)</span>
+<span id="L41" data-l="41"></span>
+<span id="L42" data-l="42">- **What changed:** `benchmark/run.py` asks the LLM every question 3 times, measures the first token and the total time, and saves every answer in a report.</span>
+<span id="L43" data-l="43">- **Why this way:** It uses the same prompt as our real agent, so we test our product and not only the model. One failed question does not stop the run.</span>
+<span id="L44" data-l="44">- **Rejected:** Showing only the average time: one very slow answer hides in an average, but p95 shows it.</span>
+<span id="L45" data-l="45">- **Not built yet:** Choosing a real candidate, and the STT, TTS, and retrieval parts. Only the fake LLM runs today.</span>
+<span id="L46" data-l="46">- **Read this file:** `benchmark/run.py`, starting at `run_llm`</span>
+<span id="L47" data-l="47"></span>
+<span id="L48" data-l="48">## 4. Debrief</span>
+<span id="L49" data-l="49"></span>
+<span id="L50" data-l="50">### Worth revisiting</span>
+<span id="L51" data-l="51"></span>
+<span id="L52" data-l="52">- Why the benchmark includes `not_sure`, `handoff`, and `refuse` questions: they catch models that invent answers or agree to unsafe requests, not only models that answer well.</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","div",null,{"className":"reading","children":[["$","article",null,{"children":[["$","p",null,{"className":"where path","children":"kothok/docs/11-learning/F11-bangla-benchmark.md"}],["$","$L11",null,{"read":"Read","raw":"Raw text","source":[false,["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]],"children":"$L13"}],"$L14"]}],"$L15"]}]],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/docs/11-learning/F11-bangla-benchmark-md","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"F11-bangla-benchmark.md · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/docs/11-learning/F11-bangla-benchmark.md"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/11-learning/F11-bangla-benchmark-md/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/11-learning/F11-bangla-benchmark-md/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/docs/11-learning/F11-bangla-benchmark-md/"}],["$","meta","5",{"property":"og:title","content":"F11-bangla-benchmark.md"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/docs/11-learning/F11-bangla-benchmark.md"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/11-learning/F11-bangla-benchmark-md/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"F11-bangla-benchmark.md"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/docs/11-learning/F11-bangla-benchmark.md"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"lfW25zm14Lmi4-rPI6Xy8"}
+21:I[36607,["$d","$e","$f"],"CourseLink"]
+22:I[81954,["$d","$e","$f"],"Mermaid"]
+2c:I[82157,["$d","$e","$f"],"SiteLink"]
+2d:I[71746,["$d","$e","$f"],"OnThisPage"]
+2e:I[1453,["$4"],"OutletBoundary"]
+13:["$","div",null,{"className":"doc","lang":"en","children":[false,"$undefined",["$","details",null,{"className":"toc","children":[["$","summary",null,{"children":"On this page"}],["$","ul",null,{"children":[["$","li","progress",{"children":["$","a",null,{"href":"#progress","children":"Progress"}]}],["$","li","1-the-big-picture",{"children":["$","a",null,{"href":"#1-the-big-picture","children":"1. The big picture"}]}],["$","li","3-build-log",{"children":["$","a",null,{"href":"#3-build-log","children":"3. Build log"}]}],["$","li","4-debrief",{"children":["$","a",null,{"href":"#4-debrief","children":"4. Debrief"}]}]]}]]}],[["$","$3","0",{"children":[["$","$3","0",{"children":["$","h1",null,{"id":"f11-bangla-benchmark-walkthrough","children":[["$","$3","0",{"children":"F11: Bangla Benchmark, Walkthrough"}]]}]}],["$","$3","1",{"children":["$","p",null,{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Version:"}]]}],["$","$3","1",{"children":" 0.1 · "}],["$","strong","2",{"children":[["$","$3","0",{"children":"Date:"}]]}],["$","$3","3",{"children":" 2026-12-22 · "}],["$","strong","4",{"children":[["$","$3","0",{"children":"Owner:"}]]}],["$","$3","5",{"children":" Muhammad Rahatul Islam · "}],["$","strong","6",{"children":[["$","$3","0",{"children":"Status:"}]]}],["$","$3","7",{"children":" Draft"}]]}]}],["$","$3","2",{"children":["$","p",null,{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Design:"}]]}],["$","$3","1",{"children":" "}],["$","$3","2",{"children":["$","$L21",null,{"href":"/en/files/kothok/docs/04-design/F11-bangla-benchmark-md/","children":[["$","$3","0",{"children":"F11-bangla-benchmark.md"}]]}]}],["$","$3","3",{"children":" · "}],["$","strong","4",{"children":[["$","$3","0",{"children":"Level:"}]]}],["$","$3","5",{"children":" Deep"}]]}]}],["$","$3","3",{"children":["$","h2",null,{"id":"progress","children":[["$","$3","0",{"children":"Progress"}]]}]}],["$","$3","4",{"children":["$","ul",null,{"children":[["$","li","0",{"className":"box","children":[[["$","$3","0",{"children":"Stage 1: Map"}]],[]]}],["$","li","1",{"className":"box","children":[[["$","$3","0",{"children":"Stage 2: Skeleton"}]],[]]}],["$","li","2",{"className":"box","children":[[["$","$3","0",{"children":"Stage 3: Build"}]],[]]}],["$","li","3",{"className":"box","children":[[["$","$3","0",{"children":"Stage 4: Debrief"}]],[]]}]]}]}],["$","$3","5",{"children":["$","h2",null,{"id":"1-the-big-picture","children":[["$","$3","0",{"children":"1. The big picture"}]]}]}],["$","$3","6",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"Many AI models are good in English but weak in Bangla. We ask all candidates the same questions, compare the scores, and then choose."}]]}]}],["$","$3","7",{"children":["$","p",null,{"children":[["$","em","0",{"children":[["$","$3","0",{"children":"Figure 1: One question from the set."}]]}]]}]}],["$","$3","8",{"children":["$","$L22",null,{"source":"flowchart TB\n    A[\"Question: ঢাকার ভিতরে ডেলিভারি চার্জ কত?\"] --> C[Candidate model]\n    B[\"Text: ঢাকার ভিতরে ৬০ টাকা, বাইরে ১২০ টাকা\"] --> C\n    C --> D[\"Answer\"]\n    D --> E[\"Expected: ৬০ টাকা\"]","x":{"site":"Learn Kothok","tagline":"How a verified AI voice and chat agent is built, from zero to deep.","skip":"Skip to the lesson","menu":"Lessons","menuLabel":"All lessons","search":"Search","searchLabel":"Search all lessons","searchHint":"Try: cache, RLS, bundle","searchNone":"Nothing found. Try one shorter word, for example “cache”.","searchFail":"The search could not be loaded. Check your connection and open it again.","loading":"Loading…","theme":"Light / dark","themeLabel":"Change light or dark colours","otherLang":"বাংলা","start":"Start","lessons":"Lessons","guides":"Tool guides: zero to deep","deep-dives":"Deep dives","reference":"Reference","road":"The beginner's road","startHere":"Start here","labs":"Do the labs","nextOnRoad":"Next on the beginner's road","sameTopic":"In the same topic","pictures":"All pictures","files":"Map of the files","part":"Part","lessonOf":"Lesson {n} of {all}, {group}","onlyEnglish":"","onPage":"On this page","done":"Mark this lesson as finished","doneYes":"✓ Finished (click to undo)","of":"{a} of {b}","pager":"Next and previous","stageNo":"Stage {n}","plain":"The same picture as text","scroll":"Diagram, can be scrolled","play":"Play","pause":"Pause","again":"Play again","back":"Back","next":"Next","step":"Step {a} of {b}","steps":"{a} steps","oneStep":"1 step","press":"Press Play to watch it, or Next to go step by step.","speed":"Speed","copy":"Copy","copied":"Copied","selected":"Selected","openLesson":"Open its lesson","openFile":"Open the full file","example":"example file","valuesNow":"The values now","onlyFile":"All the code of this file that the walk uses. Click the box again to go on.","fileMap":"Map of the files","backTo":"← Back to: ","allFiles":"← All files","fileNote":"A file of the project, copied when this website was built","explainedIn":"Explained in","calls":"This file uses","calledBy":"Used by","nobody":"nothing in our examples","seeWalk":"see it step by step","readView":"Read","rawView":"Raw text","drawing":"Drawing the diagram…","linesUsed":"Yellow lines are explained in a lesson.","continue":"Continue:","kinds":{"knowledge":"knowledge","people":"people","program":"our programs","ai":"AI models","good":"✓ checked, good","stop":"✕ stop or warning"},"levels":{"basic":"basic","medium":"medium","deep":"deep"}}}]}],"$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b"]}]]]}]
+14:[null,["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","29",{"children":[["$","$L2c",null,{"href":"/en/lessons/29-benchmark/","children":"The Bangla benchmark: choosing models"}],["$","small",null,{"children":"Part 7: Verification"}]]}]]}]]}]}]]
+15:["$","$L2d",null,{"heads":[{"id":"progress","text":"Progress"},{"id":"1-the-big-picture","text":"1. The big picture"},{"id":"3-build-log","text":"3. Build log"},{"id":"4-debrief","text":"4. Debrief"}],"label":"On this page"}]
+16:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+17:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+18:["$","$L2e",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
+20:true
+9:300
+23:["$","$3","9",{"children":["$","p",null,{"children":[["$","em","0",{"children":[["$","$3","0",{"children":"The model gets the question and the text; we compare its answer with the expected one."}]]}]]}]}]
+24:["$","$3","10",{"children":["$","h2",null,{"id":"3-build-log","children":[["$","$3","0",{"children":"3. Build log"}]]}]}]
+25:["$","$3","11",{"children":["$","h3",null,{"id":"f11-1-test-set","children":[["$","$3","0",{"children":"F11-1: Test set"}]]}]}]
+26:["$","$3","12",{"children":["$","ul",null,{"children":[["$","li","0",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"What changed:"}]]}],["$","$3","1",{"children":" Expanded the set to 90 made-up questions (10 for each language and vertical) and 32 made-up texts, covering answers, \"not sure\", handoffs, and refusals. Each question says what a good agent should do: answer, say \"not sure\", hand off, or refuse."}]],[]]}],["$","li","1",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Why this way:"}]]}],["$","$3","1",{"children":" A question without a correct answer cannot be scored. The \"not sure\" questions catch models that invent prices or hadith, and 10 questions per group make group scores meaningful."}]],[]]}],["$","li","2",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Rejected:"}]]}],["$","$3","1",{"children":" Only checking the topic of a question ("}],["$","code","2",{"children":"expected_intent"}],["$","$3","3",{"children":"): a model can understand the topic and still give a wrong price."}]],[]]}],["$","li","3",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Still needed:"}]]}],["$","$3","1",{"children":" A person with the right knowledge must check the Islamic texts, and a second Bangla speaker must check that the questions sound natural before the live run."}]],[]]}],["$","li","4",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Read this file:"}]]}],["$","$3","1",{"children":" "}],["$","$3","2",{"children":["$","$L21",null,{"href":"/en/files/kothok/benchmark/README-md/","children":[["$","$3","0",{"children":"benchmark/README.md"}]]}]}]],[]]}]]}]}]
+27:["$","$3","13",{"children":["$","h3",null,{"id":"f11-2-benchmark-script-llm-part","children":[["$","$3","0",{"children":"F11-2: Benchmark script (LLM part)"}]]}]}]
+28:["$","$3","14",{"children":["$","ul",null,{"children":[["$","li","0",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"What changed:"}]]}],["$","$3","1",{"children":" "}],["$","code","2",{"children":"benchmark/run.py"}],["$","$3","3",{"children":" asks the LLM every question 3 times, measures the first token and the total time, and saves every answer in a report."}]],[]]}],["$","li","1",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Why this way:"}]]}],["$","$3","1",{"children":" It uses the same prompt as our real agent, so we test our product and not only the model. One failed question does not stop the run."}]],[]]}],["$","li","2",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Rejected:"}]]}],["$","$3","1",{"children":" Showing only the average time: one very slow answer hides in an average, but p95 shows it."}]],[]]}],["$","li","3",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Not built yet:"}]]}],["$","$3","1",{"children":" Choosing a real candidate, and the STT, TTS, and retrieval parts. Only the fake LLM runs today."}]],[]]}],["$","li","4",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Read this file:"}]]}],["$","$3","1",{"children":" "}],["$","code","2",{"children":"benchmark/run.py"}],["$","$3","3",{"children":", starting at "}],["$","code","4",{"children":"run_llm"}]],[]]}]]}]}]
+29:["$","$3","15",{"children":["$","h2",null,{"id":"4-debrief","children":[["$","$3","0",{"children":"4. Debrief"}]]}]}]
+2a:["$","$3","16",{"children":["$","h3",null,{"id":"worth-revisiting","children":[["$","$3","0",{"children":"Worth revisiting"}]]}]}]
+2b:["$","$3","17",{"children":["$","ul",null,{"children":[["$","li","0",{"children":[[["$","$3","0",{"children":"Why the benchmark includes "}],["$","code","1",{"children":"not_sure"}],["$","$3","2",{"children":", "}],["$","code","3",{"children":"handoff"}],["$","$3","4",{"children":", and "}],["$","code","5",{"children":"refuse"}],["$","$3","6",{"children":" questions: they catch models that invent answers or agree to unsafe requests, not only models that answer well."}]],[]]}]]}]}]
+2f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"

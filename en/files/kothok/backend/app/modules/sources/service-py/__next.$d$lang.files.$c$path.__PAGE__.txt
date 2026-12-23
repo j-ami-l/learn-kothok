@@ -1,0 +1,367 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+1a:"ViewportBoundary"
+1b:I[1453,["$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok/backend/app/modules/sources/service.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 334","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"Used by"}],["$","text",null,{"className":"elabel","x":821,"y":"16","children":"This file uses"}],[["$","path","kothok/backend/app/modules/sources/router.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 174C304 174 300 174 350 174"}]],[["$","path","kothok/backend/app/modules/sources/models.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 174C650 174 646 54 696 54"}],["$","path","kothok/backend/app/core/db.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 174C650 174 646 114 696 114"}],["$","path","kothok/backend/app/modules/sources/upload.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 174C650 174 646 174 696 174"}],["$","path","kothok/backend/app/core/storage.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 174C650 174 646 234 696 234"}],["$","path","kothok/backend/app/core/queue.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 174C650 174 646 294 696 294"}]],[["$","$L11","kothok/backend/app/modules/sources/router.py",{"href":"/en/files/kothok/backend/app/modules/sources/router-py/","aria-label":"kothok/backend/app/modules/sources/router.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":179,"className":"mono","children":"sources/router.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":179,"className":"mono","children":"sources/service.py"}]]}],[["$","$L11","kothok/backend/app/modules/sources/models.py",{"href":"/en/files/kothok/backend/app/modules/sources/models-py/","aria-label":"kothok/backend/app/modules/sources/models.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"sources/models.py"}]]}]}],["$","$L11","kothok/backend/app/core/db.py",{"href":"/en/files/kothok/backend/app/core/db-py/","aria-label":"kothok/backend/app/core/db.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":119,"className":"mono","children":"core/db.py"}]]}]}],["$","$L11","kothok/backend/app/modules/sources/upload.py",{"href":"/en/files/kothok/backend/app/modules/sources/upload-py/","aria-label":"kothok/backend/app/modules/sources/upload.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":179,"className":"mono","children":"sources/upload.py"}]]}]}],["$","$L11","kothok/backend/app/core/storage.py",{"href":"/en/files/kothok/backend/app/core/storage-py/","aria-label":"kothok/backend/app/core/storage.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":210,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":239,"className":"mono","children":"core/storage.py"}]]}]}],["$","$L11","kothok/backend/app/core/queue.py",{"href":"/en/files/kothok/backend/app/core/queue-py/","aria-label":"kothok/backend/app/core/queue.py","children":"$L12"}]]]}]}]]}],"$L13"],"$L14"],"$L15"]}]],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/app/modules/sources/service-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"service.py · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/sources/service.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/sources/service-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/sources/service-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/app/modules/sources/service-py/"}],["$","meta","5",{"property":"og:title","content":"service.py"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/sources/service.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/sources/service-py/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"service.py"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/sources/service.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"lfW25zm14Lmi4-rPI6Xy8"}
+22:I[1453,["$4"],"OutletBoundary"]
+12:["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":270,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":299,"className":"mono","children":"core/queue.py"}]]}]
+13:["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/modules/sources/router.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/sources/router-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/sources/router.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/11-request-path/#pic-w-11","children":["see it step by step",": ","The path of one request"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/modules/sources/models.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/sources/models-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/sources/models.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/11-request-path/#pic-w-11","children":["see it step by step",": ","The path of one request"]}]}]]}],["$","li","kothok/backend/app/core/db.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/core/db-py/","children":["$","code",null,{"children":"kothok/backend/app/core/db.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/13-tenant-isolation/#pic-w-13","children":["see it step by step",": ","Tenant isolation with RLS"]}]}]]}],["$","li","kothok/backend/app/modules/sources/upload.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/sources/upload-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/sources/upload.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/15-uploads-storage/#pic-w-15","children":["see it step by step",": ","Uploads and file storage"]}]}]]}],["$","li","kothok/backend/app/core/storage.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/core/storage-py/","children":["$","code",null,{"children":"kothok/backend/app/core/storage.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/15-uploads-storage/#pic-w-15","children":["see it step by step",": ","Uploads and file storage"]}]}]]}],["$","li","kothok/backend/app/core/queue.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/core/queue-py/","children":["$","code",null,{"children":"kothok/backend/app/core/queue.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/guides/g08-redis-arq/#pic-w-g08","children":["see it step by step",": ","Redis and arq, zero to deep"]}]}]]}]]}]]}]]}]
+14:["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","11",{"children":[["$","$L11",null,{"href":"/en/lessons/11-request-path/","children":"The path of one request"}],["$","small",null,{"children":"Part 3: Backend"}]]}],["$","li","15",{"children":[["$","$L11",null,{"href":"/en/lessons/15-uploads-storage/","children":"Uploads and file storage"}],["$","small",null,{"children":"Part 4: Knowledge in"}]]}],["$","li","g07",{"children":[["$","$L11",null,{"href":"/en/guides/g07-sqlalchemy/","children":"SQLAlchemy, asyncpg and Alembic"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}],["$","li","13",{"children":[["$","$L11",null,{"href":"/en/lessons/13-tenant-isolation/","children":"Tenant isolation with RLS"}],["$","small",null,{"children":"Part 3: Backend"}]]}],["$","li","g03",{"children":[["$","$L11",null,{"href":"/en/guides/g03-fastapi-in-kothok/","children":"FastAPI the way Kothok uses it"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}],["$","li","g06",{"children":[["$","$L11",null,{"href":"/en/guides/g06-postgresql/","children":"PostgreSQL and SQL, zero to deep"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}],["$","li","g08",{"children":[["$","$L11",null,{"href":"/en/guides/g08-redis-arq/","children":"Redis and arq, zero to deep"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}]]}]]}]}]
+21:T8099,<span id="L1" data-l="1"><i class="tc">"""Sources and vocabulary service: URLs, uploads, manual notes, and terms (F2)."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> hashlib</span>
+<span id="L4" data-l="4"><i class="tk">import</i> uuid</span>
+<span id="L5" data-l="5"><i class="tk">from</i> functools <i class="tk">import</i> lru_cache</span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7"><i class="tk">from</i> sqlalchemy <i class="tk">import</i> delete, func, select</span>
+<span id="L8" data-l="8"><i class="tk">from</i> sqlalchemy.exc <i class="tk">import</i> IntegrityError</span>
+<span id="L9" data-l="9"><i class="tk">from</i> sqlalchemy.ext.asyncio <i class="tk">import</i> AsyncSession, async_sessionmaker</span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11"><i class="tk">from</i> app.core.db <i class="tk">import</i> create_engine, tenant_session, uuid7</span>
+<span id="L12" data-l="12"><i class="tk">from</i> app.core.errors <i class="tk">import</i> ConflictError, NotFoundError</span>
+<span id="L13" data-l="13"><i class="tk">from</i> app.core.logging <i class="tk">import</i> get_logger</span>
+<span id="L14" data-l="14"><i class="tk">from</i> app.core.queue <i class="tk">import</i> INGEST_QUEUE, JobQueue</span>
+<span id="L15" data-l="15"><i class="tk">from</i> app.core.storage <i class="tk">import</i> FileStorage</span>
+<span id="L16" data-l="16"><i class="tk">from</i> app.modules.sources.models <i class="tk">import</i> Source, SourcePage, VocabularyTerm</span>
+<span id="L17" data-l="17"><i class="tk">from</i> app.modules.sources.parsers <i class="tk">import</i> detect_legacy_bangla</span>
+<span id="L18" data-l="18"><i class="tk">from</i> app.modules.sources.schemas <i class="tk">import</i> (</span>
+<span id="L19" data-l="19">    SourceKind,</span>
+<span id="L20" data-l="20">    SourceListResponse,</span>
+<span id="L21" data-l="21">    SourceManualCreate,</span>
+<span id="L22" data-l="22">    SourceRead,</span>
+<span id="L23" data-l="23">    SourceStatus,</span>
+<span id="L24" data-l="24">    SourceUrlCreate,</span>
+<span id="L25" data-l="25">    VocabularyCreate,</span>
+<span id="L26" data-l="26">    VocabularyListResponse,</span>
+<span id="L27" data-l="27">    VocabularyRead,</span>
+<span id="L28" data-l="28">)</span>
+<span id="L29" data-l="29"><i class="tk">from</i> app.modules.sources.upload <i class="tk">import</i> build_object_key, validate_upload</span>
+<span id="L30" data-l="30"></span>
+<span id="L31" data-l="31">_logger <i class="tk">=</i> <i class="tf">get_logger</i>(<i class="tn">__name__</i>)</span>
+<span id="L32" data-l="32"></span>
+<span id="L33" data-l="33">INGEST_FILE_JOB <i class="tk">=</i> <i class="ts">"ingest_file_job"</i></span>
+<span id="L34" data-l="34"><i class="tc">"""arq function name for the file ingestion job."""</i></span>
+<span id="L35" data-l="35"></span>
+<span id="L36" data-l="36">CHUNK_SOURCE_JOB <i class="tk">=</i> <i class="ts">"chunk_source_job"</i></span>
+<span id="L37" data-l="37"><i class="tc">"""arq function name for the job that chunks already saved pages."""</i></span>
+<span id="L38" data-l="38"></span>
+<span id="L39" data-l="39">QUEUE_FAILURE_REASON <i class="tk">=</i> <i class="ts">"Could not start processing, please try again"</i></span>
+<span id="L40" data-l="40"><i class="tc">"""Shown to the user when the job could not be queued (FR-2.08)."""</i></span>
+<span id="L41" data-l="41"></span>
+<span id="L42" data-l="42"></span>
+<span id="L43" data-l="43"><i class="tc"># </i><i class="tk">TODO</i><i class="tc">(#25): switch to a shared session-factory dependency in core/db.py (agree with Samidul).</i></span>
+<span id="L44" data-l="44"><i class="tf">@lru_cache</i>(maxsize<i class="tk">=</i><i class="tn">4</i>)</span>
+<span id="L45" data-l="45"><i class="tk">def</i> <i class="tf">_session_factory_for_url</i>(database_url: <i class="tn">str</i>) -&gt; async_sessionmaker[AsyncSession]:</span>
+<span id="L46" data-l="46">    <i class="tk">return</i> <i class="tf">async_sessionmaker</i>(<i class="tf">create_engine</i>(database_url), expire_on_commit<i class="tk">=</i><i class="tn">False</i>)</span>
+<span id="L47" data-l="47"></span>
+<span id="L48" data-l="48"></span>
+<span id="L49" data-l="49"><i class="tk">def</i> <i class="tf">_to_read</i>(row: Source) -&gt; SourceRead:</span>
+<span id="L50" data-l="50">    <i class="tk">return</i> <i class="tf">SourceRead</i>(</span>
+<span id="L51" data-l="51">        id<i class="tk">=</i>row.id,</span>
+<span id="L52" data-l="52">        workspace_id<i class="tk">=</i>row.workspace_id,</span>
+<span id="L53" data-l="53">        kind<i class="tk">=</i>row.kind,  <i class="tc"># type: ignore[arg-type]</i></span>
+<span id="L54" data-l="54">        title<i class="tk">=</i>row.title,</span>
+<span id="L55" data-l="55">        url<i class="tk">=</i>row.url,</span>
+<span id="L56" data-l="56">        s3_key<i class="tk">=</i>row.s3_key,</span>
+<span id="L57" data-l="57">        status<i class="tk">=</i>row.status,  <i class="tc"># type: ignore[arg-type]</i></span>
+<span id="L58" data-l="58">        error_reason<i class="tk">=</i>row.error_reason,</span>
+<span id="L59" data-l="59">        page_count<i class="tk">=</i>row.page_count,</span>
+<span id="L60" data-l="60">        created_at<i class="tk">=</i>row.created_at,</span>
+<span id="L61" data-l="61">        updated_at<i class="tk">=</i>row.updated_at,</span>
+<span id="L62" data-l="62">    )</span>
+<span id="L63" data-l="63"></span>
+<span id="L64" data-l="64"></span>
+<span id="L65" data-l="65"><i class="tk">def</i> <i class="tf">_to_vocabulary_read</i>(row: VocabularyTerm) -&gt; VocabularyRead:</span>
+<span id="L66" data-l="66">    <i class="tk">return</i> VocabularyRead.<i class="tf">model_validate</i>(row, from_attributes<i class="tk">=</i><i class="tn">True</i>)</span>
+<span id="L67" data-l="67"></span>
+<span id="L68" data-l="68"></span>
+<span id="L69" data-l="69" class="used"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">create_url_source</i>(</span>
+<span id="L70" data-l="70">    workspace_id: uuid.UUID,</span>
+<span id="L71" data-l="71">    body: SourceUrlCreate,</span>
+<span id="L72" data-l="72">    <i class="tk">*</i>,</span>
+<span id="L73" data-l="73">    database_url: <i class="tn">str</i>,</span>
+<span id="L74" data-l="74">) -&gt; SourceRead:</span>
+<span id="L75" data-l="75">    <i class="tc">"""Persist a website URL source with status 'pending'."""</i></span>
+<span id="L76" data-l="76">    factory <i class="tk">=</i> <i class="tf">_session_factory_for_url</i>(database_url)</span>
+<span id="L77" data-l="77">    url_str <i class="tk">=</i> <i class="tn">str</i>(body.url)</span>
+<span id="L78" data-l="78">    title <i class="tk">=</i> (body.title <i class="tk">or</i> url_str)[:<i class="tn">200</i>]</span>
+<span id="L79" data-l="79" class="used">    row <i class="tk">=</i> <i class="tf">Source</i>(</span>
+<span id="L80" data-l="80" class="used">        workspace_id<i class="tk">=</i>workspace_id,</span>
+<span id="L81" data-l="81" class="used">        kind<i class="tk">=</i><i class="ts">"url"</i>,</span>
+<span id="L82" data-l="82" class="used">        title<i class="tk">=</i>title,</span>
+<span id="L83" data-l="83" class="used">        url<i class="tk">=</i>url_str,</span>
+<span id="L84" data-l="84" class="used">        status<i class="tk">=</i><i class="ts">"pending"</i>,</span>
+<span id="L85" data-l="85" class="used">    )</span>
+<span id="L86" data-l="86" class="used">    <i class="tk">async</i> <i class="tk">with</i> <i class="tf">tenant_session</i>(workspace_id, session_factory<i class="tk">=</i>factory) <i class="tk">as</i> session:</span>
+<span id="L87" data-l="87" class="used">        session.<i class="tf">add</i>(row)</span>
+<span id="L88" data-l="88" class="used">        <i class="tk">await</i> session.<i class="tf">flush</i>()</span>
+<span id="L89" data-l="89">        <i class="tk">await</i> session.<i class="tf">refresh</i>(row)</span>
+<span id="L90" data-l="90" class="used">        <i class="tc"># </i><i class="tk">TODO</i><i class="tc">(#27): enqueue crawl_site_job once SSRF guard and crawler land in F2-4.</i></span>
+<span id="L91" data-l="91" class="used">        <i class="tk">return</i> <i class="tf">_to_read</i>(row)</span>
+<span id="L92" data-l="92"></span>
+<span id="L93" data-l="93"></span>
+<span id="L94" data-l="94" class="used"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">create_upload_source</i>(</span>
+<span id="L95" data-l="95">    workspace_id: uuid.UUID,</span>
+<span id="L96" data-l="96">    <i class="tk">*</i>,</span>
+<span id="L97" data-l="97">    filename: <i class="tn">str</i>,</span>
+<span id="L98" data-l="98">    title: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i>,</span>
+<span id="L99" data-l="99">    data: <i class="tn">bytes</i>,</span>
+<span id="L100" data-l="100">    database_url: <i class="tn">str</i>,</span>
+<span id="L101" data-l="101">    storage: FileStorage,</span>
+<span id="L102" data-l="102">    queue: JobQueue,</span>
+<span id="L103" data-l="103">) -&gt; SourceRead:</span>
+<span id="L104" data-l="104">    <i class="tc">"""Validate a file upload, store it in S3, create the source, and queue the job."""</i></span>
+<span id="L105" data-l="105" class="used">    upload <i class="tk">=</i> <i class="tf">validate_upload</i>(filename, data)</span>
+<span id="L106" data-l="106" class="used">    source_id <i class="tk">=</i> <i class="tf">uuid7</i>()</span>
+<span id="L107" data-l="107" class="used">    s3_key <i class="tk">=</i> <i class="tf">build_object_key</i>(workspace_id, source_id, upload.filename)</span>
+<span id="L108" data-l="108" class="used"></span>
+<span id="L109" data-l="109" class="used">    <i class="tk">await</i> storage.<i class="tf">put</i>(s3_key, upload.data)</span>
+<span id="L110" data-l="110"></span>
+<span id="L111" data-l="111">    factory <i class="tk">=</i> <i class="tf">_session_factory_for_url</i>(database_url)</span>
+<span id="L112" data-l="112">    <i class="tk">try</i>:</span>
+<span id="L113" data-l="113">        <i class="tk">async</i> <i class="tk">with</i> <i class="tf">tenant_session</i>(workspace_id, session_factory<i class="tk">=</i>factory) <i class="tk">as</i> session:</span>
+<span id="L114" data-l="114">            row <i class="tk">=</i> <i class="tf">Source</i>(</span>
+<span id="L115" data-l="115">                id<i class="tk">=</i>source_id,</span>
+<span id="L116" data-l="116">                workspace_id<i class="tk">=</i>workspace_id,</span>
+<span id="L117" data-l="117">                kind<i class="tk">=</i><i class="ts">"file"</i>,</span>
+<span id="L118" data-l="118">                title<i class="tk">=</i>title <i class="tk">or</i> upload.filename,</span>
+<span id="L119" data-l="119">                url<i class="tk">=</i><i class="tn">None</i>,</span>
+<span id="L120" data-l="120">                s3_key<i class="tk">=</i>s3_key,</span>
+<span id="L121" data-l="121">                status<i class="tk">=</i><i class="ts">"pending"</i>,</span>
+<span id="L122" data-l="122">                error_reason<i class="tk">=</i><i class="tn">None</i>,</span>
+<span id="L123" data-l="123">                page_count<i class="tk">=</i><i class="tn">0</i>,</span>
+<span id="L124" data-l="124">            )</span>
+<span id="L125" data-l="125">            session.<i class="tf">add</i>(row)</span>
+<span id="L126" data-l="126">            <i class="tk">await</i> session.<i class="tf">flush</i>()</span>
+<span id="L127" data-l="127">            <i class="tk">await</i> session.<i class="tf">refresh</i>(row)</span>
+<span id="L128" data-l="128">            read <i class="tk">=</i> <i class="tf">_to_read</i>(row)</span>
+<span id="L129" data-l="129">    <i class="tk">except</i> <i class="tn">Exception</i> <i class="tk">as</i> exc:</span>
+<span id="L130" data-l="130">        <i class="tc"># The row is missing, so the stored file would be an orphan.</i></span>
+<span id="L131" data-l="131">        <i class="tk">try</i>:</span>
+<span id="L132" data-l="132" class="used">            <i class="tk">await</i> storage.<i class="tf">delete</i>(s3_key)</span>
+<span id="L133" data-l="133">        <i class="tk">except</i> <i class="tn">Exception</i> <i class="tk">as</i> cleanup_exc:  <i class="tc"># noqa: BLE001 - keep the original error</i></span>
+<span id="L134" data-l="134">            _logger.<i class="tf">error</i>(</span>
+<span id="L135" data-l="135">                <i class="ts">"orphan_file_delete_failed"</i>,</span>
+<span id="L136" data-l="136">                s3_key<i class="tk">=</i>s3_key,</span>
+<span id="L137" data-l="137">                error<i class="tk">=</i><i class="tn">str</i>(cleanup_exc),</span>
+<span id="L138" data-l="138">            )</span>
+<span id="L139" data-l="139">        <i class="tk">raise</i> exc</span>
+<span id="L140" data-l="140"></span>
+<span id="L141" data-l="141">    <i class="tk">return</i> <i class="tk">await</i> <i class="tf">_enqueue_or_fail</i>(INGEST_FILE_JOB, read, database_url<i class="tk">=</i>database_url, queue<i class="tk">=</i>queue)</span>
+<span id="L142" data-l="142"></span>
+<span id="L143" data-l="143"></span>
+<span id="L144" data-l="144"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">_enqueue_or_fail</i>(</span>
+<span id="L145" data-l="145">    job_name: <i class="tn">str</i>,</span>
+<span id="L146" data-l="146">    source: SourceRead,</span>
+<span id="L147" data-l="147">    <i class="tk">*</i>,</span>
+<span id="L148" data-l="148">    database_url: <i class="tn">str</i>,</span>
+<span id="L149" data-l="149">    queue: JobQueue,</span>
+<span id="L150" data-l="150">) -&gt; SourceRead:</span>
+<span id="L151" data-l="151">    <i class="tc">"""Queue the job for a saved source, or mark the source failed if the queue is down."""</i></span>
+<span id="L152" data-l="152">    <i class="tk">try</i>:</span>
+<span id="L153" data-l="153" class="used">        <i class="tk">await</i> queue.<i class="tf">enqueue</i>(</span>
+<span id="L154" data-l="154" class="used">            job_name,</span>
+<span id="L155" data-l="155" class="used">            <i class="tn">str</i>(source.workspace_id),</span>
+<span id="L156" data-l="156" class="used">            <i class="tn">str</i>(source.id),</span>
+<span id="L157" data-l="157" class="used">            job_id<i class="tk">=</i><i class="tn">str</i>(source.id),</span>
+<span id="L158" data-l="158" class="used">            queue_name<i class="tk">=</i>INGEST_QUEUE,</span>
+<span id="L159" data-l="159" class="used">        )</span>
+<span id="L160" data-l="160">    <i class="tk">except</i> <i class="tn">Exception</i> <i class="tk">as</i> exc:  <i class="tc"># noqa: BLE001 - the source must not stay pending forever</i></span>
+<span id="L161" data-l="161">        _logger.<i class="tf">error</i>(<i class="ts">"ingest_enqueue_failed"</i>, source_id<i class="tk">=</i><i class="tn">str</i>(source.id), error<i class="tk">=</i><i class="tn">str</i>(exc))</span>
+<span id="L162" data-l="162">        <i class="tk">await</i> <i class="tf">_mark_source_failed</i>(</span>
+<span id="L163" data-l="163">            source.workspace_id,</span>
+<span id="L164" data-l="164">            source.id,</span>
+<span id="L165" data-l="165">            QUEUE_FAILURE_REASON,</span>
+<span id="L166" data-l="166">            database_url<i class="tk">=</i>database_url,</span>
+<span id="L167" data-l="167">        )</span>
+<span id="L168" data-l="168">        <i class="tk">return</i> <i class="tk">await</i> <i class="tf">get_source</i>(source.workspace_id, source.id, database_url<i class="tk">=</i>database_url)</span>
+<span id="L169" data-l="169">    <i class="tk">return</i> source</span>
+<span id="L170" data-l="170"></span>
+<span id="L171" data-l="171"></span>
+<span id="L172" data-l="172"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">_mark_source_failed</i>(</span>
+<span id="L173" data-l="173">    workspace_id: uuid.UUID,</span>
+<span id="L174" data-l="174">    source_id: uuid.UUID,</span>
+<span id="L175" data-l="175">    reason: <i class="tn">str</i>,</span>
+<span id="L176" data-l="176">    <i class="tk">*</i>,</span>
+<span id="L177" data-l="177">    database_url: <i class="tn">str</i>,</span>
+<span id="L178" data-l="178">) -&gt; <i class="tn">None</i>:</span>
+<span id="L179" data-l="179">    <i class="tc">"""Set a source to `failed` with a short reason the user can understand."""</i></span>
+<span id="L180" data-l="180">    factory <i class="tk">=</i> <i class="tf">_session_factory_for_url</i>(database_url)</span>
+<span id="L181" data-l="181">    <i class="tk">async</i> <i class="tk">with</i> <i class="tf">tenant_session</i>(workspace_id, session_factory<i class="tk">=</i>factory) <i class="tk">as</i> session:</span>
+<span id="L182" data-l="182">        row <i class="tk">=</i> (</span>
+<span id="L183" data-l="183">            <i class="tk">await</i> session.<i class="tf">execute</i>(<i class="tf">select</i>(Source).<i class="tf">where</i>(Source.id <i class="tk">==</i> source_id))</span>
+<span id="L184" data-l="184">        ).<i class="tf">scalar_one_or_none</i>()</span>
+<span id="L185" data-l="185">        <i class="tk">if</i> row <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L186" data-l="186">            <i class="tk">return</i></span>
+<span id="L187" data-l="187">        row.status <i class="tk">=</i> <i class="ts">"failed"</i></span>
+<span id="L188" data-l="188">        row.error_reason <i class="tk">=</i> reason</span>
+<span id="L189" data-l="189"></span>
+<span id="L190" data-l="190"></span>
+<span id="L191" data-l="191"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">create_manual_source</i>(</span>
+<span id="L192" data-l="192">    workspace_id: uuid.UUID,</span>
+<span id="L193" data-l="193">    body: SourceManualCreate,</span>
+<span id="L194" data-l="194">    <i class="tk">*</i>,</span>
+<span id="L195" data-l="195">    database_url: <i class="tn">str</i>,</span>
+<span id="L196" data-l="196">    queue: JobQueue,</span>
+<span id="L197" data-l="197">) -&gt; SourceRead:</span>
+<span id="L198" data-l="198">    <i class="tc">"""Save a typed note as a source with one page, and queue the chunking job (FR-2.06)."""</i></span>
+<span id="L199" data-l="199">    factory <i class="tk">=</i> <i class="tf">_session_factory_for_url</i>(database_url)</span>
+<span id="L200" data-l="200">    <i class="tk">async</i> <i class="tk">with</i> <i class="tf">tenant_session</i>(workspace_id, session_factory<i class="tk">=</i>factory) <i class="tk">as</i> session:</span>
+<span id="L201" data-l="201">        row <i class="tk">=</i> <i class="tf">Source</i>(</span>
+<span id="L202" data-l="202">            workspace_id<i class="tk">=</i>workspace_id,</span>
+<span id="L203" data-l="203">            kind<i class="tk">=</i><i class="ts">"manual"</i>,</span>
+<span id="L204" data-l="204">            title<i class="tk">=</i>body.title,</span>
+<span id="L205" data-l="205">            status<i class="tk">=</i><i class="ts">"pending"</i>,</span>
+<span id="L206" data-l="206">            page_count<i class="tk">=</i><i class="tn">1</i>,</span>
+<span id="L207" data-l="207">        )</span>
+<span id="L208" data-l="208">        session.<i class="tf">add</i>(row)</span>
+<span id="L209" data-l="209">        <i class="tk">await</i> session.<i class="tf">flush</i>()</span>
+<span id="L210" data-l="210">        session.<i class="tf">add</i>(</span>
+<span id="L211" data-l="211">            <i class="tf">SourcePage</i>(</span>
+<span id="L212" data-l="212">                workspace_id<i class="tk">=</i>workspace_id,</span>
+<span id="L213" data-l="213">                source_id<i class="tk">=</i>row.id,</span>
+<span id="L214" data-l="214">                content_hash<i class="tk">=</i>hashlib.<i class="tf">sha256</i>(body.content.<i class="tf">encode</i>(<i class="ts">"utf-8"</i>)).<i class="tf">hexdigest</i>(),</span>
+<span id="L215" data-l="215">                title<i class="tk">=</i>body.title,</span>
+<span id="L216" data-l="216">                raw_text<i class="tk">=</i>body.content,</span>
+<span id="L217" data-l="217">                is_legacy_bangla<i class="tk">=</i><i class="tf">detect_legacy_bangla</i>(body.content),</span>
+<span id="L218" data-l="218">            )</span>
+<span id="L219" data-l="219">        )</span>
+<span id="L220" data-l="220">        <i class="tk">await</i> session.<i class="tf">refresh</i>(row)</span>
+<span id="L221" data-l="221">        read <i class="tk">=</i> <i class="tf">_to_read</i>(row)</span>
+<span id="L222" data-l="222"></span>
+<span id="L223" data-l="223">    <i class="tk">return</i> <i class="tk">await</i> <i class="tf">_enqueue_or_fail</i>(CHUNK_SOURCE_JOB, read, database_url<i class="tk">=</i>database_url, queue<i class="tk">=</i>queue)</span>
+<span id="L224" data-l="224"></span>
+<span id="L225" data-l="225"></span>
+<span id="L226" data-l="226" class="used"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">list_sources</i>(</span>
+<span id="L227" data-l="227">    workspace_id: uuid.UUID,</span>
+<span id="L228" data-l="228">    <i class="tk">*</i>,</span>
+<span id="L229" data-l="229">    database_url: <i class="tn">str</i>,</span>
+<span id="L230" data-l="230">    status: SourceStatus <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L231" data-l="231">    kind: SourceKind <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L232" data-l="232">) -&gt; SourceListResponse:</span>
+<span id="L233" data-l="233">    <i class="tc">"""List sources in the current workspace, newest first."""</i></span>
+<span id="L234" data-l="234">    factory <i class="tk">=</i> <i class="tf">_session_factory_for_url</i>(database_url)</span>
+<span id="L235" data-l="235">    stmt <i class="tk">=</i> <i class="tf">select</i>(Source).<i class="tf">order_by</i>(Source.created_at.<i class="tf">desc</i>())</span>
+<span id="L236" data-l="236">    <i class="tk">if</i> status <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L237" data-l="237">        stmt <i class="tk">=</i> stmt.<i class="tf">where</i>(Source.status <i class="tk">==</i> status)</span>
+<span id="L238" data-l="238">    <i class="tk">if</i> kind <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L239" data-l="239">        stmt <i class="tk">=</i> stmt.<i class="tf">where</i>(Source.kind <i class="tk">==</i> kind)</span>
+<span id="L240" data-l="240"></span>
+<span id="L241" data-l="241" class="used">    <i class="tk">async</i> <i class="tk">with</i> <i class="tf">tenant_session</i>(workspace_id, session_factory<i class="tk">=</i>factory) <i class="tk">as</i> session:</span>
+<span id="L242" data-l="242">        rows <i class="tk">=</i> (<i class="tk">await</i> session.<i class="tf">execute</i>(stmt)).<i class="tf">scalars</i>().<i class="tf">all</i>()</span>
+<span id="L243" data-l="243">        <i class="tk">return</i> <i class="tf">SourceListResponse</i>(items<i class="tk">=</i>[<i class="tf">_to_read</i>(r) <i class="tk">for</i> r <i class="tk">in</i> rows])</span>
+<span id="L244" data-l="244"></span>
+<span id="L245" data-l="245"></span>
+<span id="L246" data-l="246"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">get_source</i>(</span>
+<span id="L247" data-l="247">    workspace_id: uuid.UUID,</span>
+<span id="L248" data-l="248">    source_id: uuid.UUID,</span>
+<span id="L249" data-l="249">    <i class="tk">*</i>,</span>
+<span id="L250" data-l="250">    database_url: <i class="tn">str</i>,</span>
+<span id="L251" data-l="251">) -&gt; SourceRead:</span>
+<span id="L252" data-l="252">    <i class="tc">"""Return a single source in the current workspace or raise NotFoundError."""</i></span>
+<span id="L253" data-l="253">    factory <i class="tk">=</i> <i class="tf">_session_factory_for_url</i>(database_url)</span>
+<span id="L254" data-l="254">    <i class="tk">async</i> <i class="tk">with</i> <i class="tf">tenant_session</i>(workspace_id, session_factory<i class="tk">=</i>factory) <i class="tk">as</i> session:</span>
+<span id="L255" data-l="255">        row <i class="tk">=</i> (</span>
+<span id="L256" data-l="256">            <i class="tk">await</i> session.<i class="tf">execute</i>(<i class="tf">select</i>(Source).<i class="tf">where</i>(Source.id <i class="tk">==</i> source_id))</span>
+<span id="L257" data-l="257">        ).<i class="tf">scalar_one_or_none</i>()</span>
+<span id="L258" data-l="258">        <i class="tk">if</i> row <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L259" data-l="259">            <i class="tk">raise</i> <i class="tf">NotFoundError</i>(<i class="ts">"Source not found"</i>)</span>
+<span id="L260" data-l="260">        <i class="tk">return</i> <i class="tf">_to_read</i>(row)</span>
+<span id="L261" data-l="261"></span>
+<span id="L262" data-l="262"></span>
+<span id="L263" data-l="263"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">delete_source</i>(</span>
+<span id="L264" data-l="264">    workspace_id: uuid.UUID,</span>
+<span id="L265" data-l="265">    source_id: uuid.UUID,</span>
+<span id="L266" data-l="266">    <i class="tk">*</i>,</span>
+<span id="L267" data-l="267">    database_url: <i class="tn">str</i>,</span>
+<span id="L268" data-l="268">    storage: FileStorage,</span>
+<span id="L269" data-l="269">) -&gt; <i class="tn">None</i>:</span>
+<span id="L270" data-l="270">    <i class="tc">"""Delete a source in the current workspace (allowed even while processing)."""</i></span>
+<span id="L271" data-l="271">    factory <i class="tk">=</i> <i class="tf">_session_factory_for_url</i>(database_url)</span>
+<span id="L272" data-l="272">    s3_key: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i></span>
+<span id="L273" data-l="273">    <i class="tk">async</i> <i class="tk">with</i> <i class="tf">tenant_session</i>(workspace_id, session_factory<i class="tk">=</i>factory) <i class="tk">as</i> session:</span>
+<span id="L274" data-l="274">        row <i class="tk">=</i> (</span>
+<span id="L275" data-l="275">            <i class="tk">await</i> session.<i class="tf">execute</i>(<i class="tf">select</i>(Source).<i class="tf">where</i>(Source.id <i class="tk">==</i> source_id))</span>
+<span id="L276" data-l="276">        ).<i class="tf">scalar_one_or_none</i>()</span>
+<span id="L277" data-l="277">        <i class="tk">if</i> row <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L278" data-l="278">            <i class="tk">raise</i> <i class="tf">NotFoundError</i>(<i class="ts">"Source not found"</i>)</span>
+<span id="L279" data-l="279">        s3_key <i class="tk">=</i> row.s3_key</span>
+<span id="L280" data-l="280">        <i class="tc"># </i><i class="tk">TODO</i><i class="tc">(#27): the crawl job must stop if its source was deleted.</i></span>
+<span id="L281" data-l="281">        <i class="tk">await</i> session.<i class="tf">delete</i>(row)</span>
+<span id="L282" data-l="282"></span>
+<span id="L283" data-l="283">    <i class="tk">if</i> s3_key:</span>
+<span id="L284" data-l="284">        <i class="tk">try</i>:</span>
+<span id="L285" data-l="285">            <i class="tk">await</i> storage.<i class="tf">delete</i>(s3_key)</span>
+<span id="L286" data-l="286">        <i class="tk">except</i> <i class="tn">Exception</i> <i class="tk">as</i> exc:  <i class="tc"># noqa: BLE001 - the row is already deleted</i></span>
+<span id="L287" data-l="287">            _logger.<i class="tf">error</i>(<i class="ts">"source_file_delete_failed"</i>, s3_key<i class="tk">=</i>s3_key, error<i class="tk">=</i><i class="tn">str</i>(exc))</span>
+<span id="L288" data-l="288"></span>
+<span id="L289" data-l="289"></span>
+<span id="L290" data-l="290"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">list_vocabulary</i>(workspace_id: uuid.UUID, <i class="tk">*</i>, database_url: <i class="tn">str</i>) -&gt; VocabularyListResponse:</span>
+<span id="L291" data-l="291">    <i class="tc">"""List vocabulary terms in the current workspace, in alphabetical order."""</i></span>
+<span id="L292" data-l="292">    factory <i class="tk">=</i> <i class="tf">_session_factory_for_url</i>(database_url)</span>
+<span id="L293" data-l="293">    stmt <i class="tk">=</i> <i class="tf">select</i>(VocabularyTerm).<i class="tf">order_by</i>(func.<i class="tf">lower</i>(VocabularyTerm.term))</span>
+<span id="L294" data-l="294">    <i class="tk">async</i> <i class="tk">with</i> <i class="tf">tenant_session</i>(workspace_id, session_factory<i class="tk">=</i>factory) <i class="tk">as</i> session:</span>
+<span id="L295" data-l="295">        rows <i class="tk">=</i> (<i class="tk">await</i> session.<i class="tf">scalars</i>(stmt)).<i class="tf">all</i>()</span>
+<span id="L296" data-l="296">        <i class="tk">return</i> <i class="tf">VocabularyListResponse</i>(items<i class="tk">=</i>[<i class="tf">_to_vocabulary_read</i>(r) <i class="tk">for</i> r <i class="tk">in</i> rows])</span>
+<span id="L297" data-l="297"></span>
+<span id="L298" data-l="298"></span>
+<span id="L299" data-l="299"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">create_vocabulary_term</i>(</span>
+<span id="L300" data-l="300">    workspace_id: uuid.UUID,</span>
+<span id="L301" data-l="301">    body: VocabularyCreate,</span>
+<span id="L302" data-l="302">    <i class="tk">*</i>,</span>
+<span id="L303" data-l="303">    database_url: <i class="tn">str</i>,</span>
+<span id="L304" data-l="304">) -&gt; VocabularyRead:</span>
+<span id="L305" data-l="305">    <i class="tc">"""Add a term to the current workspace; the same term twice is a conflict (FR-2.07)."""</i></span>
+<span id="L306" data-l="306">    factory <i class="tk">=</i> <i class="tf">_session_factory_for_url</i>(database_url)</span>
+<span id="L307" data-l="307">    <i class="tk">try</i>:</span>
+<span id="L308" data-l="308">        <i class="tk">async</i> <i class="tk">with</i> <i class="tf">tenant_session</i>(workspace_id, session_factory<i class="tk">=</i>factory) <i class="tk">as</i> session:</span>
+<span id="L309" data-l="309">            row <i class="tk">=</i> <i class="tf">VocabularyTerm</i>(workspace_id<i class="tk">=</i>workspace_id, <i class="tk">**</i>body.<i class="tf">model_dump</i>())</span>
+<span id="L310" data-l="310">            session.<i class="tf">add</i>(row)</span>
+<span id="L311" data-l="311">            <i class="tk">await</i> session.<i class="tf">flush</i>()</span>
+<span id="L312" data-l="312">            <i class="tk">await</i> session.<i class="tf">refresh</i>(row)</span>
+<span id="L313" data-l="313">            <i class="tk">return</i> <i class="tf">_to_vocabulary_read</i>(row)</span>
+<span id="L314" data-l="314">    <i class="tk">except</i> IntegrityError <i class="tk">as</i> exc:</span>
+<span id="L315" data-l="315">        <i class="tk">if</i> <i class="ts">"uq_vocabulary_term_ws_term"</i> <i class="tk">not</i> <i class="tk">in</i> <i class="tn">str</i>(exc.orig):</span>
+<span id="L316" data-l="316">            <i class="tk">raise</i></span>
+<span id="L317" data-l="317">        <i class="tk">raise</i> <i class="tf">ConflictError</i>(</span>
+<span id="L318" data-l="318">            <i class="ts">"This term is already in your vocabulary"</i>, code<i class="tk">=</i><i class="ts">"vocabulary_term_exists"</i></span>
+<span id="L319" data-l="319">        ) <i class="tk">from</i> exc</span>
+<span id="L320" data-l="320"></span>
+<span id="L321" data-l="321"></span>
+<span id="L322" data-l="322"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">delete_vocabulary_term</i>(</span>
+<span id="L323" data-l="323">    workspace_id: uuid.UUID, term_id: uuid.UUID, <i class="tk">*</i>, database_url: <i class="tn">str</i></span>
+<span id="L324" data-l="324">) -&gt; <i class="tn">None</i>:</span>
+<span id="L325" data-l="325">    <i class="tc">"""Delete a vocabulary term from the current workspace or raise NotFoundError."""</i></span>
+<span id="L326" data-l="326">    factory <i class="tk">=</i> <i class="tf">_session_factory_for_url</i>(database_url)</span>
+<span id="L327" data-l="327">    stmt <i class="tk">=</i> <i class="tf">delete</i>(VocabularyTerm).<i class="tf">where</i>(VocabularyTerm.id <i class="tk">==</i> term_id).<i class="tf">returning</i>(VocabularyTerm.id)</span>
+<span id="L328" data-l="328">    <i class="tk">async</i> <i class="tk">with</i> <i class="tf">tenant_session</i>(workspace_id, session_factory<i class="tk">=</i>factory) <i class="tk">as</i> session:</span>
+<span id="L329" data-l="329">        <i class="tk">if</i> <i class="tk">await</i> session.<i class="tf">scalar</i>(stmt) <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L330" data-l="330">            <i class="tk">raise</i> <i class="tf">NotFoundError</i>(<i class="ts">"Vocabulary term not found"</i>)</span>15:[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$21"}}]}]]
+16:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+17:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+18:["$","$L22",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+20:true
+9:300
+23:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"

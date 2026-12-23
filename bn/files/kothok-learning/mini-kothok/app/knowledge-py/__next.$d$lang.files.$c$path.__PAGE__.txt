@@ -1,0 +1,182 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+1a:"ViewportBoundary"
+1b:I[1453,["$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok-learning/mini-kothok/app/knowledge.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 154","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"যারা এই ফাইল ব্যবহার করে"}],["$","text",null,{"className":"elabel","x":821,"y":"16","children":"এই ফাইল যাদের ব্যবহার করে"}],[["$","path","kothok-learning/mini-kothok/app/testing.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 84 350 84"}],["$","path","kothok-learning/mini-kothok/app/main.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 114C304 114 300 84 350 84"}]],[["$","path","kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 84C650 84 646 84 696 84"}]],[["$","$L11","kothok-learning/mini-kothok/app/testing.py",{"href":"/bn/files/kothok-learning/mini-kothok/app/testing-py/","aria-label":"kothok-learning/mini-kothok/app/testing.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"app/testing.py"}]]}]}],["$","$L11","kothok-learning/mini-kothok/app/main.py",{"href":"/bn/files/kothok-learning/mini-kothok/app/main-py/","aria-label":"kothok-learning/mini-kothok/app/main.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":119,"className":"mono","children":"app/main.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":60,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":89,"className":"mono","children":"app/knowledge.py"}]]}],[["$","$L11","kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql",{"href":"/bn/files/kothok-learning/mini-kothok/migrations/0003_fact_release_version-sql/","aria-label":"kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":60,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":89,"className":"mono","children":"…03_fact_release_version.sql"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/app/testing.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/app/testing-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/testing.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/31-grading/#pic-w-31","children":["ধাপে ধাপে দেখুন",": ","উত্তরে নম্বর দেওয়া"]}]}]]}],["$","li","kothok-learning/mini-kothok/app/main.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/app/main-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/main.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/39-change-monitoring/#pic-w-39","children":["ধাপে ধাপে দেখুন",": ","বদলের নজরদারি আর আবার পরীক্ষা"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql",{"children":["$L12","$L13"]}]]}]]}]]}]],"$L14"],"$L15"]}]],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/mini-kothok/app/knowledge-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"knowledge.py · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/app/knowledge.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/app/knowledge-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/app/knowledge-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok-learning/mini-kothok/app/knowledge-py/"}],["$","meta","5",{"property":"og:title","content":"knowledge.py"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/app/knowledge.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/app/knowledge-py/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"knowledge.py"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/app/knowledge.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"lfW25zm14Lmi4-rPI6Xy8"}
+22:I[1453,["$4"],"OutletBoundary"]
+12:["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/migrations/0003_fact_release_version-sql/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql"}]}]
+13:["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/21-approval-releases/#pic-w-21","children":["ধাপে ধাপে দেখুন",": ","অনুমোদন আর knowledge release"]}]}]
+14:["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","20",{"children":[["$","$L11",null,{"href":"/bn/lessons/20-facts/","children":"Fact: বের করা, কী নেই, কোথায় বিরোধ"}],["$","small",null,{"children":"পর্ব 4: জ্ঞান ভেতরে যায়"}]]}],["$","li","21",{"children":[["$","$L11",null,{"href":"/bn/lessons/21-approval-releases/","children":"অনুমোদন আর knowledge release"}],["$","small",null,{"children":"পর্ব 4: জ্ঞান ভেতরে যায়"}]]}],["$","li","32",{"children":[["$","$L11",null,{"href":"/bn/lessons/32-readiness-score/","children":"Readiness Score, gate, রিপোর্ট"}],["$","small",null,{"children":"পর্ব 7: যাচাই"}]]}],["$","li","01",{"children":[["$","$L11",null,{"href":"/bn/lessons/01-what-is-kothok/","children":"Kothok কী?"}],["$","small",null,{"children":"পর্ব 0: পুরো ছবিটা"}]]}],["$","li","31",{"children":[["$","$L11",null,{"href":"/bn/lessons/31-grading/","children":"উত্তরে নম্বর দেওয়া"}],["$","small",null,{"children":"পর্ব 7: যাচাই"}]]}],["$","li","39",{"children":[["$","$L11",null,{"href":"/bn/lessons/39-change-monitoring/","children":"বদলের নজরদারি আর আবার পরীক্ষা"}],["$","small",null,{"children":"পর্ব 8: কাস্টমারের কাছে পৌঁছানো"}]]}],["$","li","41",{"children":[["$","$L11",null,{"href":"/bn/lessons/41-security/","children":"এক ছবিতে নিরাপত্তা"}],["$","small",null,{"children":"পর্ব 9: চালু করা"}]]}]]}]]}]}]
+21:T4d32,<span id="L1" data-l="1"><i class="tc">"""Facts, approval, knowledge releases and agent versions (F3 and F5 in Kothok)."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> re</span>
+<span id="L4" data-l="4"><i class="tk">from</i> uuid <i class="tk">import</i> UUID</span>
+<span id="L5" data-l="5"></span>
+<span id="L6" data-l="6"><i class="tk">import</i> asyncpg</span>
+<span id="L7" data-l="7"><i class="tk">from</i> fastapi <i class="tk">import</i> HTTPException</span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9"><i class="tk">from</i> app <i class="tk">import</i> db, packs, text</span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11"><i class="tc"># What each kind of business is expected to publish</i></span>
+<span id="L12" data-l="12" class="used">EXPECTED <i class="tk">=</i> {</span>
+<span id="L13" data-l="13">    <i class="ts">"ecommerce"</i>: {<i class="ts">"delivery"</i>: (<i class="ts">"delivery"</i>, <i class="ts">"ডেলিভারি"</i>), <i class="ts">"return"</i>: (<i class="ts">"return"</i>, <i class="ts">"ফেরত"</i>)},</span>
+<span id="L14" data-l="14">    <i class="ts">"bank"</i>: {<i class="ts">"hotline"</i>: (<i class="ts">"hotline"</i>, <i class="ts">"হটলাইন"</i>), <i class="ts">"account"</i>: (<i class="ts">"account"</i>, <i class="ts">"একাউন্ট"</i>)},</span>
+<span id="L15" data-l="15">    <i class="ts">"islamic"</i>: {<i class="ts">"contact"</i>: (<i class="ts">"contact"</i>, <i class="ts">"যোগাযোগ"</i>)},</span>
+<span id="L16" data-l="16">}</span>
+<span id="L17" data-l="17">_FACT_LINE <i class="tk">=</i> re.<i class="tf">compile</i>(<i class="tk">r</i><i class="ts">"</i><i class="tn">^\s</i><i class="tk">*</i><i class="tn">(</i><i class="ts">[</i><i class="tk">^</i><i class="ts">:\n]</i><i class="tk">{2,80}</i><i class="tn">)</i><i class="ts">:</i><i class="tn">\s</i><i class="tk">*</i><i class="tn">(\S.</i><i class="tk">{0,200}</i><i class="tn">)$</i><i class="ts">"</i>, re.MULTILINE)</span>
+<span id="L18" data-l="18"></span>
+<span id="L19" data-l="19"></span>
+<span id="L20" data-l="20" class="used"><i class="tk">def</i> <i class="tf">extract</i>(body: <i class="tn">str</i>) -&gt; list[tuple[<i class="tn">str</i>, <i class="tn">str</i>, <i class="tn">str</i>]]:</span>
+<span id="L21" data-l="21">    <i class="tc">"""Find 'name: value' lines. The real product asks a model, then checks the result."""</i></span>
+<span id="L22" data-l="22">    <i class="tk">return</i> [(m[<i class="tn">1</i>].<i class="tf">strip</i>(), m[<i class="tn">2</i>].<i class="tf">strip</i>(), m[<i class="tn">0</i>].<i class="tf">strip</i>()) <i class="tk">for</i> m <i class="tk">in</i> _FACT_LINE.<i class="tf">finditer</i>(text.<i class="tf">clean</i>(body))]</span>
+<span id="L23" data-l="23"></span>
+<span id="L24" data-l="24"></span>
+<span id="L25" data-l="25"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">review</i>(workspace_id: UUID) -&gt; dict[<i class="tn">str</i>, <i class="tn">object</i>]:</span>
+<span id="L26" data-l="26">    <i class="tc">"""Everything a person must look at before approving."""</i></span>
+<span id="L27" data-l="27">    <i class="tk">async</i> <i class="tk">with</i> db.<i class="tf">tenant_session</i>(workspace_id) <i class="tk">as</i> conn:</span>
+<span id="L28" data-l="28">        rows <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetch</i>(</span>
+<span id="L29" data-l="29">            <i class="ts">"SELECT f.id, f.source_id, f.name, f.value, f.snippet, f.review_status, s.title"</i></span>
+<span id="L30" data-l="30">            <i class="ts">" FROM fact f JOIN source s ON s.id = f.source_id"</i></span>
+<span id="L31" data-l="31">            <i class="ts">" WHERE f.review_status = 'pending'"</i></span>
+<span id="L32" data-l="32">            <i class="ts">" OR (f.review_status = 'approved' AND f.release_to IS NULL) ORDER BY f.name"</i></span>
+<span id="L33" data-l="33">        )</span>
+<span id="L34" data-l="34">        vertical <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetchval</i>(<i class="ts">"SELECT vertical FROM workspace"</i>)</span>
+<span id="L35" data-l="35">    facts <i class="tk">=</i> [<i class="tn">dict</i>(row) <i class="tk">for</i> row <i class="tk">in</i> rows]</span>
+<span id="L36" data-l="36">    by_name: dict[<i class="tn">str</i>, list[dict[<i class="tn">str</i>, <i class="tn">object</i>]]] <i class="tk">=</i> {}</span>
+<span id="L37" data-l="37">    <i class="tk">for</i> fact <i class="tk">in</i> facts:</span>
+<span id="L38" data-l="38">        by_name.<i class="tf">setdefault</i>(<i class="tn">str</i>(fact[<i class="ts">"name"</i>]).<i class="tf">casefold</i>(), []).<i class="tf">append</i>(fact)</span>
+<span id="L39" data-l="39">    changes, conflicts <i class="tk">=</i> [], []</span>
+<span id="L40" data-l="40">    <i class="tk">for</i> same <i class="tk">in</i> by_name.<i class="tf">values</i>():</span>
+<span id="L41" data-l="41">        <i class="tk">for</i> source_id <i class="tk">in</i> {f[<i class="ts">"source_id"</i>] <i class="tk">for</i> f <i class="tk">in</i> same}:</span>
+<span id="L42" data-l="42">            mine <i class="tk">=</i> [f <i class="tk">for</i> f <i class="tk">in</i> same <i class="tk">if</i> f[<i class="ts">"source_id"</i>] <i class="tk">==</i> source_id]</span>
+<span id="L43" data-l="43">            old <i class="tk">=</i> [f[<i class="ts">"value"</i>] <i class="tk">for</i> f <i class="tk">in</i> mine <i class="tk">if</i> f[<i class="ts">"review_status"</i>] <i class="tk">==</i> <i class="ts">"approved"</i>]</span>
+<span id="L44" data-l="44">            new <i class="tk">=</i> [f[<i class="ts">"value"</i>] <i class="tk">for</i> f <i class="tk">in</i> mine <i class="tk">if</i> f[<i class="ts">"review_status"</i>] <i class="tk">==</i> <i class="ts">"pending"</i>]</span>
+<span id="L45" data-l="45">            <i class="tk">if</i> old <i class="tk">and</i> new <i class="tk">and</i> old <i class="tk">!=</i> new:</span>
+<span id="L46" data-l="46" class="used">                changes.<i class="tf">append</i>({<i class="ts">"name"</i>: mine[<i class="tn">0</i>][<i class="ts">"name"</i>], <i class="ts">"old"</i>: old[<i class="tn">0</i>], <i class="ts">"new"</i>: new[<i class="tn">0</i>]})</span>
+<span id="L47" data-l="47">        <i class="tc"># Compare the newest value of each source</i></span>
+<span id="L48" data-l="48" class="used">        newest <i class="tk">=</i> {f[<i class="ts">"source_id"</i>]: f <i class="tk">for</i> f <i class="tk">in</i> <i class="tf">sorted</i>(same, key<i class="tk">=lambda</i> f: f[<i class="ts">"review_status"</i>] <i class="tk">==</i> <i class="ts">"pending"</i>)}</span>
+<span id="L49" data-l="49" class="used">        <i class="tk">if</i> <i class="tf">len</i>({f[<i class="ts">"value"</i>] <i class="tk">for</i> f <i class="tk">in</i> newest.<i class="tf">values</i>()}) <i class="tk">&gt;</i> <i class="tn">1</i>:</span>
+<span id="L50" data-l="50" class="used">            conflicts.<i class="tf">append</i>([{<i class="ts">"title"</i>: f[<i class="ts">"title"</i>], <i class="ts">"value"</i>: f[<i class="ts">"value"</i>]} <i class="tk">for</i> f <i class="tk">in</i> newest.<i class="tf">values</i>()])</span>
+<span id="L51" data-l="51">    names <i class="tk">=</i> <i class="ts">" "</i>.<i class="tf">join</i>(by_name)</span>
+<span id="L52" data-l="52" class="used">    missing <i class="tk">=</i> [key <i class="tk">for</i> key, words <i class="tk">in</i> EXPECTED[vertical].<i class="tf">items</i>() <i class="tk">if</i> <i class="tk">not</i> <i class="tf">any</i>(w <i class="tk">in</i> names <i class="tk">for</i> w <i class="tk">in</i> words)]</span>
+<span id="L53" data-l="53">    <i class="tk">return</i> {<i class="ts">"facts"</i>: facts, <i class="ts">"changes"</i>: changes, <i class="ts">"conflicts"</i>: conflicts, <i class="ts">"missing"</i>: missing}</span>
+<span id="L54" data-l="54"></span>
+<span id="L55" data-l="55"></span>
+<span id="L56" data-l="56"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">approve</i>(workspace_id: UUID, source_id: UUID) -&gt; dict[<i class="tn">str</i>, <i class="tn">int</i>]:</span>
+<span id="L57" data-l="57">    <i class="tc">"""Approve one source: new release, old rows end, new draft version."""</i></span>
+<span id="L58" data-l="58">    <i class="tk">async</i> <i class="tk">with</i> db.<i class="tf">tenant_session</i>(workspace_id) <i class="tk">as</i> conn:</span>
+<span id="L59" data-l="59">        <i class="tc"># Updating this row first makes approvals in one workspace take turns</i></span>
+<span id="L60" data-l="60" class="used">        release <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetchval</i>(<i class="ts">"UPDATE workspace SET release = release + 1 RETURNING release"</i>)</span>
+<span id="L61" data-l="61">        ready <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetchval</i>(<i class="ts">"SELECT status = 'done' FROM source WHERE id = $1"</i>, source_id)</span>
+<span id="L62" data-l="62">        waiting <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetchval</i>(</span>
+<span id="L63" data-l="63">            <i class="ts">"SELECT count(*) FROM chunk WHERE source_id = $1 AND review_status = 'pending'"</i>, source_id</span>
+<span id="L64" data-l="64">        )</span>
+<span id="L65" data-l="65">        <i class="tk">if</i> <i class="tk">not</i> ready <i class="tk">or</i> <i class="tk">not</i> waiting:</span>
+<span id="L66" data-l="66">            <i class="tk">raise</i> <i class="tf">HTTPException</i>(<i class="tn">404</i>, <i class="ts">"No text to approve yet"</i>)</span>
+<span id="L67" data-l="67">        clash <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetchrow</i>(</span>
+<span id="L68" data-l="68">            <i class="ts">"SELECT new.name, new.value, old.value AS other, s.title FROM fact new"</i></span>
+<span id="L69" data-l="69">            <i class="ts">" JOIN fact old ON lower(old.name) = lower(new.name) AND old.value &lt;&gt; new.value"</i></span>
+<span id="L70" data-l="70">            <i class="ts">"  AND old.source_id &lt;&gt; new.source_id"</i></span>
+<span id="L71" data-l="71">            <i class="ts">"  AND old.review_status = 'approved' AND old.release_to IS NULL"</i></span>
+<span id="L72" data-l="72">            <i class="ts">" JOIN source s ON s.id = old.source_id"</i></span>
+<span id="L73" data-l="73">            <i class="ts">" WHERE new.source_id = $1 AND new.review_status = 'pending' LIMIT 1"</i>,</span>
+<span id="L74" data-l="74">            source_id,</span>
+<span id="L75" data-l="75">        )</span>
+<span id="L76" data-l="76" class="used">        <i class="tk">if</i> clash <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L77" data-l="77" class="used">            <i class="tk">raise</i> <i class="tf">HTTPException</i>(</span>
+<span id="L78" data-l="78" class="used">                <i class="tn">409</i>, <i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>clash[<i class="ts">'name'</i>]<i class="tn">}</i><i class="ts">: </i><i class="tn">{</i>clash[<i class="ts">'value'</i>]<i class="tn">}</i><i class="ts"> here, but </i><i class="tn">{</i>clash[<i class="ts">'other'</i>]<i class="tn">}</i><i class="ts"> in </i><i class="tn">{</i>clash[<i class="ts">'title'</i>]<i class="tn">}</i><i class="ts">"</i></span>
+<span id="L79" data-l="79" class="used">            )</span>
+<span id="L80" data-l="80" class="used">        <i class="tk">for</i> table <i class="tk">in</i> (<i class="ts">"chunk"</i>, <i class="ts">"fact"</i>):</span>
+<span id="L81" data-l="81">            <i class="tk">await</i> conn.<i class="tf">execute</i>(</span>
+<span id="L82" data-l="82" class="used">                <i class="tk">f</i><i class="ts">"UPDATE </i><i class="tn">{</i>table<i class="tn">}</i><i class="ts"> SET release_to = $1"</i></span>
+<span id="L83" data-l="83">                <i class="ts">" WHERE source_id = $2 AND review_status = 'approved' AND release_to IS NULL"</i>,</span>
+<span id="L84" data-l="84">                release, source_id,</span>
+<span id="L85" data-l="85">            )</span>
+<span id="L86" data-l="86">            <i class="tk">await</i> conn.<i class="tf">execute</i>(</span>
+<span id="L87" data-l="87" class="used">                <i class="tk">f</i><i class="ts">"UPDATE </i><i class="tn">{</i>table<i class="tn">}</i><i class="ts"> SET review_status = 'approved', release_from = $1"</i></span>
+<span id="L88" data-l="88">                <i class="ts">" WHERE source_id = $2 AND review_status = 'pending'"</i>,</span>
+<span id="L89" data-l="89">                release, source_id,</span>
+<span id="L90" data-l="90">            )</span>
+<span id="L91" data-l="91" class="used">        number <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetchval</i>(</span>
+<span id="L92" data-l="92">            <i class="ts">"INSERT INTO agent_version (workspace_id, number, release)"</i></span>
+<span id="L93" data-l="93">            <i class="ts">" SELECT $1, coalesce(max(number), 0) + 1, $2 FROM agent_version RETURNING number"</i>,</span>
+<span id="L94" data-l="94">            workspace_id, release,</span>
+<span id="L95" data-l="95">        )</span>
+<span id="L96" data-l="96">    <i class="tk">return</i> {<i class="ts">"release"</i>: release, <i class="ts">"version"</i>: number}</span>
+<span id="L97" data-l="97"></span>
+<span id="L98" data-l="98"></span>
+<span id="L99" data-l="99"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">versions</i>(workspace_id: UUID) -&gt; list[dict[<i class="tn">str</i>, <i class="tn">object</i>]]:</span>
+<span id="L100" data-l="100">    <i class="tk">async</i> <i class="tk">with</i> db.<i class="tf">tenant_session</i>(workspace_id) <i class="tk">as</i> conn:</span>
+<span id="L101" data-l="101">        rows <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetch</i>(<i class="ts">"SELECT number, release, status, reviewer_approved FROM agent_version ORDER BY number DESC"</i>)</span>
+<span id="L102" data-l="102">    <i class="tk">return</i> [<i class="tn">dict</i>(row) <i class="tk">for</i> row <i class="tk">in</i> rows]</span>
+<span id="L103" data-l="103"></span>
+<span id="L104" data-l="104"></span>
+<span id="L105" data-l="105"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">make_live</i>(workspace_id: UUID, number: <i class="tn">int</i>) -&gt; dict[<i class="tn">str</i>, <i class="tn">int</i>]:</span>
+<span id="L106" data-l="106">    <i class="tc">"""Publish a new version, or restore an old one. Both are one small status change."""</i></span>
+<span id="L107" data-l="107">    <i class="tk">try</i>:</span>
+<span id="L108" data-l="108">        <i class="tk">async</i> <i class="tk">with</i> db.<i class="tf">tenant_session</i>(workspace_id) <i class="tk">as</i> conn:</span>
+<span id="L109" data-l="109">            vertical <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetchval</i>(<i class="ts">"SELECT vertical FROM workspace"</i>)</span>
+<span id="L110" data-l="110">            approved <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetchval</i>(</span>
+<span id="L111" data-l="111">                <i class="ts">"SELECT reviewer_approved FROM agent_version WHERE number = $1"</i>, number</span>
+<span id="L112" data-l="112">            )</span>
+<span id="L113" data-l="113">            <i class="tk">if</i> vertical <i class="tk">in</i> packs.NEEDS_REVIEWER <i class="tk">and</i> <i class="tk">not</i> approved:</span>
+<span id="L114" data-l="114">                <i class="tk">raise</i> <i class="tf">HTTPException</i>(<i class="tn">409</i>, <i class="ts">"A reviewer must approve this version first"</i>)</span>
+<span id="L115" data-l="115">            <i class="tk">await</i> conn.<i class="tf">execute</i>(</span>
+<span id="L116" data-l="116">                <i class="ts">"UPDATE agent_version SET status = 'retired' WHERE status = 'live' AND number &lt;&gt; $1"</i>, number</span>
+<span id="L117" data-l="117">            )</span>
+<span id="L118" data-l="118">            done <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetchval</i>(</span>
+<span id="L119" data-l="119" class="used">                <i class="ts">"UPDATE agent_version SET status = 'live'"</i></span>
+<span id="L120" data-l="120" class="used">                <i class="ts">" WHERE number = $1 AND status IN ('ready', 'retired') RETURNING number"</i>,</span>
+<span id="L121" data-l="121">                number,</span>
+<span id="L122" data-l="122">            )</span>
+<span id="L123" data-l="123">            <i class="tk">if</i> done <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L124" data-l="124">                <i class="tk">raise</i> <i class="tf">HTTPException</i>(<i class="tn">409</i>, <i class="ts">"Only a ready or an older live version can go live"</i>)</span>
+<span id="L125" data-l="125">    <i class="tk">except</i> asyncpg.UniqueViolationError <i class="tk">as</i> exc:</span>
+<span id="L126" data-l="126">        <i class="tk">raise</i> <i class="tf">HTTPException</i>(<i class="tn">409</i>, <i class="ts">"Another version went live at the same time"</i>) <i class="tk">from</i> exc</span>
+<span id="L127" data-l="127">    <i class="tk">return</i> {<i class="ts">"live_version"</i>: number}</span>
+<span id="L128" data-l="128"></span>
+<span id="L129" data-l="129"></span>
+<span id="L130" data-l="130"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">reviewer_approve</i>(workspace_id: UUID, number: <i class="tn">int</i>) -&gt; dict[<i class="tn">str</i>, <i class="tn">int</i>]:</span>
+<span id="L131" data-l="131">    <i class="tk">async</i> <i class="tk">with</i> db.<i class="tf">tenant_session</i>(workspace_id) <i class="tk">as</i> conn:</span>
+<span id="L132" data-l="132">        done <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetchval</i>(</span>
+<span id="L133" data-l="133">            <i class="ts">"UPDATE agent_version SET reviewer_approved = true"</i></span>
+<span id="L134" data-l="134">            <i class="ts">" WHERE number = $1 AND status = 'ready' RETURNING number"</i>, number,</span>
+<span id="L135" data-l="135">        )</span>
+<span id="L136" data-l="136">    <i class="tk">if</i> done <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L137" data-l="137">        <i class="tk">raise</i> <i class="tf">HTTPException</i>(<i class="tn">409</i>, <i class="ts">"Only a ready version can be approved"</i>)</span>
+<span id="L138" data-l="138">    <i class="tk">return</i> {<i class="ts">"approved_version"</i>: number}</span>
+<span id="L139" data-l="139"></span>
+<span id="L140" data-l="140"></span>
+<span id="L141" data-l="141" class="used"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">live_policy</i>(workspace_id: UUID) -&gt; tuple[<i class="tn">int</i>, <i class="tn">str</i>]:</span>
+<span id="L142" data-l="142">    <i class="tc">"""Release and business type. Release 0 means nothing is live, and no row is valid in it."""</i></span>
+<span id="L143" data-l="143">    <i class="tk">async</i> <i class="tk">with</i> db.<i class="tf">tenant_session</i>(workspace_id) <i class="tk">as</i> conn:</span>
+<span id="L144" data-l="144">        release <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetchval</i>(<i class="ts">"SELECT release FROM agent_version WHERE status = 'live'"</i>)</span>
+<span id="L145" data-l="145">        <i class="tk">return</i> release <i class="tk">or</i> <i class="tn">0</i>, <i class="tk">await</i> conn.<i class="tf">fetchval</i>(<i class="ts">"SELECT vertical FROM workspace"</i>)</span>15:[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$21"}}]}]]
+16:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+17:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+18:["$","$L22",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+20:true
+9:300
+23:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"

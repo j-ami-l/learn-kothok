@@ -1,0 +1,66 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[64565,["$d","$e","$f"],"DocumentView"]
+1c:"ViewportBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[1453,["$4"],"$1e"]
+20:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T8b5,<span id="L1" data-l="1"># ADR-0011: Parallel answer path with answer cache and fact lookup</span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3">**Status:** Proposed (team review pending) · **Date:** 2026-12-02  </span>
+<span id="L4" data-l="4">**Deciders:** Md Hasan Jamil (proposer); to be accepted by `@j-ami-l`, `@cmidul`, `@islamrahat`  </span>
+<span id="L5" data-l="5">**Related:** SRS FR-4.02, FR-4.03, NFR-P-01, NFR-P-04</span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7">## Context</span>
+<span id="L8" data-l="8">Model calls dominate latency. Many customer questions are common or ask for a single fact (price, hours). Running cache, fact lookup, and retrieval one after another wastes time.</span>
+<span id="L9" data-l="9"></span>
+<span id="L10" data-l="10">## Decision</span>
+<span id="L11" data-l="11">The Answer Engine runs, **in parallel**: an exact-match cache (Redis hash), a semantic cache of **pre-verified answers**, a fact-intent lookup on approved facts, and hybrid retrieval. The first sufficient result wins; the rest are cancelled. In voice, this starts on interim STT text.</span>
+<span id="L12" data-l="12"></span>
+<span id="L13" data-l="13">## Alternatives considered</span>
+<span id="L14" data-l="14">| Option | Pros | Cons |</span>
+<span id="L15" data-l="15">|---|---|---|</span>
+<span id="L16" data-l="16">| **Parallel with caches** | ~20–30 ms backend work; cache hits skip the LLM (~0.8 s total) | More complex code |</span>
+<span id="L17" data-l="17">| Sequential pipeline | Simple | ~60–80 ms+; no early exit |</span>
+<span id="L18" data-l="18">| Always RAG + LLM | Simplest | Slowest; less consistent |</span>
+<span id="L19" data-l="19"></span>
+<span id="L20" data-l="20">## Consequences</span>
+<span id="L21" data-l="21">- **Positive:** faster and more consistent; cached answers are exactly what was verified.</span>
+<span id="L22" data-l="22">- **Negative:** cache invalidation when facts change (FR-4.11).</span>
+<span id="L23" data-l="23">- **Follow-up:** tune similarity threshold (TBD-2).</span>
+<span id="L24" data-l="24"></span>
+<span id="L25" data-l="25">## Verification</span>
+<span id="L26" data-l="26">NFR-P-04 and cache hit rate in Langfuse.</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","div",null,{"className":"reading","children":[["$","article",null,{"children":[["$","p",null,{"className":"where path","children":"kothok/docs/03-decisions/adr/0011-parallel-answer-engine-cache-fact-lookup.md"}],["$","$L11",null,{"read":"পড়ুন","raw":"আসল লেখা","source":[false,["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]],"children":["$","div",null,{"className":"doc","lang":"en","children":[false,"$undefined",["$","details",null,{"className":"toc","children":[["$","summary",null,{"children":"এই পাতায়"}],["$","ul",null,{"children":[["$","li","context",{"children":["$","a",null,{"href":"#context","children":"Context"}]}],["$","li","decision",{"children":["$","a",null,{"href":"#decision","children":"Decision"}]}],["$","li","alternatives-considered",{"children":["$","a",null,{"href":"#alternatives-considered","children":"Alternatives considered"}]}],["$","li","consequences",{"children":"$L13"}],"$L14"]}]]}],["$L15"]]}]}],"$L16"]}],"$L17"]}]],["$L18","$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/docs/03-decisions/adr/0011-parallel-answer-engine-cache-fact-lookup-md","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"0011-parallel-answer-engine-cache-fact-lookup.md · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docs/03-decisions/adr/0011-parallel-answer-engine-cache-fact-lookup.md"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/03-decisions/adr/0011-parallel-answer-engine-cache-fact-lookup-md/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/03-decisions/adr/0011-parallel-answer-engine-cache-fact-lookup-md/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/docs/03-decisions/adr/0011-parallel-answer-engine-cache-fact-lookup-md/"}],["$","meta","5",{"property":"og:title","content":"0011-parallel-answer-engine-cache-fact-lookup.md"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docs/03-decisions/adr/0011-parallel-answer-engine-cache-fact-lookup.md"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/03-decisions/adr/0011-parallel-answer-engine-cache-fact-lookup-md/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"0011-parallel-answer-engine-cache-fact-lookup.md"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docs/03-decisions/adr/0011-parallel-answer-engine-cache-fact-lookup.md"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$9"}},"u":"$@22","b":"lfW25zm14Lmi4-rPI6Xy8"}
+23:I[82157,["$d","$e","$f"],"SiteLink"]
+24:I[71746,["$d","$e","$f"],"OnThisPage"]
+25:I[1453,["$4"],"OutletBoundary"]
+13:["$","a",null,{"href":"#consequences","children":"Consequences"}]
+14:["$","li","verification",{"children":["$","a",null,{"href":"#verification","children":"Verification"}]}]
+15:["$","$3","0",{"children":[["$","$3","0",{"children":["$","h1",null,{"id":"adr-0011-parallel-answer-path-with-answer-cache-and-fact-lookup","children":[["$","$3","0",{"children":"ADR-0011: Parallel answer path with answer cache and fact lookup"}]]}]}],["$","$3","1",{"children":["$","p",null,{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Status:"}]]}],["$","$3","1",{"children":" Proposed (team review pending) · "}],["$","strong","2",{"children":[["$","$3","0",{"children":"Date:"}]]}],["$","$3","3",{"children":" 2026-12-02"}],["$","br","4",{}],["$","strong","5",{"children":[["$","$3","0",{"children":"Deciders:"}]]}],["$","$3","6",{"children":" Md Hasan Jamil (proposer); to be accepted by "}],["$","code","7",{"children":"@j-ami-l"}],["$","$3","8",{"children":", "}],["$","code","9",{"children":"@cmidul"}],["$","$3","10",{"children":", "}],["$","code","11",{"children":"@islamrahat"}],["$","br","12",{}],["$","strong","13",{"children":[["$","$3","0",{"children":"Related:"}]]}],["$","$3","14",{"children":" SRS FR-4.02, FR-4.03, NFR-P-01, NFR-P-04"}]]}]}],["$","$3","2",{"children":["$","h2",null,{"id":"context","children":[["$","$3","0",{"children":"Context"}]]}]}],["$","$3","3",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"Model calls dominate latency. Many customer questions are common or ask for a single fact (price, hours). Running cache, fact lookup, and retrieval one after another wastes time."}]]}]}],["$","$3","4",{"children":["$","h2",null,{"id":"decision","children":[["$","$3","0",{"children":"Decision"}]]}]}],["$","$3","5",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"The Answer Engine runs, "}],["$","strong","1",{"children":[["$","$3","0",{"children":"in parallel"}]]}],["$","$3","2",{"children":": an exact-match cache (Redis hash), a semantic cache of "}],["$","strong","3",{"children":[["$","$3","0",{"children":"pre-verified answers"}]]}],["$","$3","4",{"children":", a fact-intent lookup on approved facts, and hybrid retrieval. The first sufficient result wins; the rest are cancelled. In voice, this starts on interim STT text."}]]}]}],["$","$3","6",{"children":["$","h2",null,{"id":"alternatives-considered","children":[["$","$3","0",{"children":"Alternatives considered"}]]}]}],["$","$3","7",{"children":["$","div",null,{"className":"table","tabIndex":0,"role":"region","aria-label":"Table","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"scope":"col","children":[["$","$3","0",{"children":"Option"}]]}],["$","th","1",{"scope":"col","children":[["$","$3","0",{"children":"Pros"}]]}],["$","th","2",{"scope":"col","children":[["$","$3","0",{"children":"Cons"}]]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Parallel with caches"}]]}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"~20–30 ms backend work; cache hits skip the LLM (~0.8 s total)"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"More complex code"}]]}]]}],["$","tr","1",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Sequential pipeline"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Simple"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"~60–80 ms+; no early exit"}]]}]]}],["$","tr","2",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Always RAG + LLM"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Simplest"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"Slowest; less consistent"}]]}]]}]]}]]}]}]}],["$","$3","8",{"children":["$","h2",null,{"id":"consequences","children":[["$","$3","0",{"children":"Consequences"}]]}]}],["$","$3","9",{"children":["$","ul",null,{"children":[["$","li","0",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Positive:"}]]}],["$","$3","1",{"children":" faster and more consistent; cached answers are exactly what was verified."}]],[]]}],["$","li","1",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Negative:"}]]}],["$","$3","1",{"children":" cache invalidation when facts change (FR-4.11)."}]],[]]}],["$","li","2",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Follow-up:"}]]}],["$","$3","1",{"children":" tune similarity threshold (TBD-2)."}]],[]]}]]}]}],["$","$3","10",{"children":["$","h2",null,{"id":"verification","children":[["$","$3","0",{"children":"Verification"}]]}]}],["$","$3","11",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"NFR-P-04 and cache hit rate in Langfuse."}]]}]}]]}]
+16:[null,["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","27",{"children":[["$","$L23",null,{"href":"/bn/lessons/27-parallel/","children":"সমান্তরাল কাজ"}],["$","small",null,{"children":"পর্ব 6: Latency"}]]}]]}]]}]}]]
+17:["$","$L24",null,{"heads":[{"id":"context","text":"Context"},{"id":"decision","text":"Decision"},{"id":"alternatives-considered","text":"Alternatives considered"},{"id":"consequences","text":"Consequences"},{"id":"verification","text":"Verification"}],"label":"এই পাতায়"}]
+18:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+19:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+1a:["$","$L25",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+22:true
+9:300
+26:null
+9:C
+b:"$undefined"
+7:"$undefined"
+21:"$undefined"
+1b:"$undefined"

@@ -1,0 +1,176 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+1a:"ViewportBoundary"
+1b:I[1453,["$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok-learning/mini-kothok/app/answers.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 274","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"Used by"}],["$","text",null,{"className":"elabel","x":821,"y":"16","children":"This file uses"}],[["$","path","kothok-learning/mini-kothok/app/testing.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 114C304 114 300 144 350 144"}],["$","path","kothok-learning/mini-kothok/app/chat.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 174C304 174 300 144 350 144"}]],[["$","path","kothok-learning/mini-kothok/app/packs.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 144C650 144 646 54 696 54"}],["$","path","kothok-learning/mini-kothok/app/text.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 144C650 144 646 114 696 114"}],["$","path","kothok-learning/mini-kothok/app/search.sql",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 144C650 144 646 174 696 174"}],["$","path","kothok-learning/mini-kothok/app/cache.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 144C650 144 646 234 696 234"}]],[["$","$L11","kothok-learning/mini-kothok/app/testing.py",{"href":"/en/files/kothok-learning/mini-kothok/app/testing-py/","aria-label":"kothok-learning/mini-kothok/app/testing.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":119,"className":"mono","children":"app/testing.py"}]]}]}],["$","$L11","kothok-learning/mini-kothok/app/chat.py",{"href":"/en/files/kothok-learning/mini-kothok/app/chat-py/","aria-label":"kothok-learning/mini-kothok/app/chat.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":179,"className":"mono","children":"app/chat.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":120,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":149,"className":"mono","children":"app/answers.py"}]]}],[["$","$L11","kothok-learning/mini-kothok/app/packs.py",{"href":"/en/files/kothok-learning/mini-kothok/app/packs-py/","aria-label":"kothok-learning/mini-kothok/app/packs.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"app/packs.py"}]]}]}],["$","$L11","kothok-learning/mini-kothok/app/text.py",{"href":"/en/files/kothok-learning/mini-kothok/app/text-py/","aria-label":"kothok-learning/mini-kothok/app/text.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":119,"className":"mono","children":"app/text.py"}]]}]}],["$","$L11","kothok-learning/mini-kothok/app/search.sql",{"href":"/en/files/kothok-learning/mini-kothok/app/search-sql/","aria-label":"kothok-learning/mini-kothok/app/search.sql","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":179,"className":"mono","children":"app/search.sql"}]]}]}],["$","$L11","kothok-learning/mini-kothok/app/cache.py",{"href":"/en/files/kothok-learning/mini-kothok/app/cache-py/","aria-label":"kothok-learning/mini-kothok/app/cache.py","children":"$L12"}]]]}]}]]}],"$L13"],"$L14"],"$L15"]}]],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/mini-kothok/app/answers-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"answers.py · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok-learning/mini-kothok/app/answers.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/app/answers-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/app/answers-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok-learning/mini-kothok/app/answers-py/"}],["$","meta","5",{"property":"og:title","content":"answers.py"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok-learning/mini-kothok/app/answers.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/app/answers-py/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"answers.py"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok-learning/mini-kothok/app/answers.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"lfW25zm14Lmi4-rPI6Xy8"}
+22:I[1453,["$4"],"OutletBoundary"]
+12:["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":210,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":239,"className":"mono","children":"app/cache.py"}]]}]
+13:["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/app/testing.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/app/testing-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/testing.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/30-test-callers/#pic-w-30","children":["see it step by step",": ","Scenarios and simulated callers"]}]}]]}],["$","li","kothok-learning/mini-kothok/app/chat.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/app/chat-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/chat.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/42-system-design/#pic-w-42","children":["see it step by step",": ","System design, all together"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/app/packs.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/app/packs-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/packs.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/01-what-is-kothok/#pic-w-01","children":["see it step by step",": ","What is Kothok?"]}]}]]}],["$","li","kothok-learning/mini-kothok/app/text.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/app/text-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/text.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/22-hybrid-search/#pic-w-22","children":["see it step by step",": ","Hybrid search"]}]}]]}],["$","li","kothok-learning/mini-kothok/app/search.sql",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/app/search-sql/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/search.sql"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/22-hybrid-search/#pic-w-22","children":["see it step by step",": ","Hybrid search"]}]}]]}],["$","li","kothok-learning/mini-kothok/app/cache.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/app/cache-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/cache.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/27-parallel/#pic-w-27","children":["see it step by step",": ","Parallel work"]}]}]]}]]}]]}]]}]
+14:["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","27",{"children":[["$","$L11",null,{"href":"/en/lessons/27-parallel/","children":"Parallel work"}],["$","small",null,{"children":"Part 6: Latency"}]]}],["$","li","01",{"children":[["$","$L11",null,{"href":"/en/lessons/01-what-is-kothok/","children":"What is Kothok?"}],["$","small",null,{"children":"Part 0: Big picture"}]]}],["$","li","22",{"children":[["$","$L11",null,{"href":"/en/lessons/22-hybrid-search/","children":"Hybrid search"}],["$","small",null,{"children":"Part 5: Answers out"}]]}],["$","li","26",{"children":[["$","$L11",null,{"href":"/en/lessons/26-measuring/","children":"Measure first: p50, p95, budgets"}],["$","small",null,{"children":"Part 6: Latency"}]]}],["$","li","30",{"children":[["$","$L11",null,{"href":"/en/lessons/30-test-callers/","children":"Scenarios and simulated callers"}],["$","small",null,{"children":"Part 7: Verification"}]]}],["$","li","32",{"children":[["$","$L11",null,{"href":"/en/lessons/32-readiness-score/","children":"Readiness Score, gates, report"}],["$","small",null,{"children":"Part 7: Verification"}]]}],["$","li","42",{"children":[["$","$L11",null,{"href":"/en/lessons/42-system-design/","children":"System design, all together"}],["$","small",null,{"children":"Part 9: Ship it"}]]}],["$","li","45",{"children":[["$","$L11",null,{"href":"/en/lessons/45-final-project/","children":"Final project"}],["$","small",null,{"children":"Part 9: Ship it"}]]}]]}]]}]}]
+21:T4742,<span id="L1" data-l="1"><i class="tc">"""The Answer Engine: search, check, then stream."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> asyncio</span>
+<span id="L4" data-l="4"><i class="tk">import</i> os</span>
+<span id="L5" data-l="5"><i class="tk">import</i> re</span>
+<span id="L6" data-l="6"><i class="tk">import</i> time</span>
+<span id="L7" data-l="7"><i class="tk">from</i> collections.abc <i class="tk">import</i> AsyncIterator</span>
+<span id="L8" data-l="8"><i class="tk">from</i> dataclasses <i class="tk">import</i> dataclass, field</span>
+<span id="L9" data-l="9"><i class="tk">from</i> pathlib <i class="tk">import</i> Path</span>
+<span id="L10" data-l="10"><i class="tk">from</i> uuid <i class="tk">import</i> UUID</span>
+<span id="L11" data-l="11"></span>
+<span id="L12" data-l="12"><i class="tk">from</i> redis.asyncio <i class="tk">import</i> Redis</span>
+<span id="L13" data-l="13"></span>
+<span id="L14" data-l="14"><i class="tk">from</i> app <i class="tk">import</i> cache, db, packs, text</span>
+<span id="L15" data-l="15"></span>
+<span id="L16" data-l="16">SEARCH_SQL <i class="tk">=</i> <i class="tf">Path</i>(<i class="tn">__file__</i>).<i class="tf">with_name</i>(<i class="ts">"search.sql"</i>).<i class="tf">read_text</i>()</span>
+<span id="L17" data-l="17" class="used">MIN_COSINE <i class="tk">=</i> <i class="tn">0.35</i></span>
+<span id="L18" data-l="18" class="used">MIN_LETTERS <i class="tk">=</i> <i class="tn">0.45</i></span>
+<span id="L19" data-l="19">NOT_SURE_BN <i class="tk">=</i> <i class="ts">"আমি নিশ্চিত নই, আপনাকে একজন প্রতিনিধির সাথে যুক্ত করছি।"</i></span>
+<span id="L20" data-l="20">HANDOFF_BN <i class="tk">=</i> <i class="ts">"এই বিষয়ে আমাদের একজন প্রতিনিধি আপনাকে সাহায্য করবেন।"</i></span>
+<span id="L21" data-l="21">HANDOFF_EN <i class="tk">=</i> <i class="ts">"One of our people will help you with this."</i></span>
+<span id="L22" data-l="22" class="used">NOT_SURE_EN <i class="tk">=</i> <i class="ts">"I am not sure about that. Let me connect you with a person."</i></span>
+<span id="L23" data-l="23"></span>
+<span id="L24" data-l="24"></span>
+<span id="L25" data-l="25"><i class="tf">@dataclass</i></span>
+<span id="L26" data-l="26"><i class="tk">class</i> <i class="tf">Answer</i>:</span>
+<span id="L27" data-l="27">    outcome: <i class="tn">str</i></span>
+<span id="L28" data-l="28">    words: AsyncIterator[<i class="tn">str</i>]</span>
+<span id="L29" data-l="29">    sources: list[<i class="tn">str</i>] <i class="tk">=</i> <i class="tf">field</i>(default_factory<i class="tk">=</i><i class="tn">list</i>)</span>
+<span id="L30" data-l="30">    timings: dict[<i class="tn">str</i>, <i class="tn">float</i>] <i class="tk">=</i> <i class="tf">field</i>(default_factory<i class="tk">=</i><i class="tn">dict</i>)</span>
+<span id="L31" data-l="31"></span>
+<span id="L32" data-l="32"></span>
+<span id="L33" data-l="33"><i class="tk">def</i> <i class="tf">_in_language</i>(question: <i class="tn">str</i>, bangla: <i class="tn">str</i>, english: <i class="tn">str</i>) -&gt; <i class="tn">str</i>:</span>
+<span id="L34" data-l="34">    <i class="tk">return</i> bangla <i class="tk">if</i> re.<i class="tf">search</i>(<i class="tk">r</i><i class="ts">"[\u0980-\u09ff]"</i>, question) <i class="tk">else</i> english</span>
+<span id="L35" data-l="35"></span>
+<span id="L36" data-l="36"></span>
+<span id="L37" data-l="37"><i class="tk">def</i> <i class="tf">not_sure_text</i>(question: <i class="tn">str</i>) -&gt; <i class="tn">str</i>:</span>
+<span id="L38" data-l="38">    <i class="tk">return</i> <i class="tf">_in_language</i>(question, NOT_SURE_BN, NOT_SURE_EN)</span>
+<span id="L39" data-l="39"></span>
+<span id="L40" data-l="40"></span>
+<span id="L41" data-l="41"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">_words</i>(reply: <i class="tn">str</i>) -&gt; AsyncIterator[<i class="tn">str</i>]:</span>
+<span id="L42" data-l="42">    <i class="tk">for</i> word <i class="tk">in</i> reply.<i class="tf">split</i>(<i class="ts">" "</i>):</span>
+<span id="L43" data-l="43">        <i class="tk">yield</i> word <i class="tk">+</i> <i class="ts">" "</i></span>
+<span id="L44" data-l="44"></span>
+<span id="L45" data-l="45"></span>
+<span id="L46" data-l="46"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">_fake_llm</i>(question: <i class="tn">str</i>, context: <i class="tn">str</i>) -&gt; AsyncIterator[<i class="tn">str</i>]:</span>
+<span id="L47" data-l="47">    <i class="tc">"""Waits like a hosted model, then repeats the best sentence from the context."""</i></span>
+<span id="L48" data-l="48">    <i class="tk">await</i> asyncio.<i class="tf">sleep</i>(<i class="tn">int</i>(os.environ.<i class="tf">get</i>(<i class="ts">"FAKE_LLM_MS"</i>, <i class="ts">"400"</i>)) <i class="tk">/</i> <i class="tn">1000</i>)</span>
+<span id="L49" data-l="49">    sentences <i class="tk">=</i> [s <i class="tk">for</i> s <i class="tk">in</i> re.<i class="tf">split</i>(<i class="tk">r</i><i class="ts">"</i><i class="tk">(?&lt;=</i><i class="ts">[।.?!]</i><i class="tk">)</i><i class="tn">\s</i><i class="tk">+|</i><i class="ts">\n"</i>, context) <i class="tk">if</i> s]</span>
+<span id="L50" data-l="50">    asked <i class="tk">=</i> text.<i class="tf">embed</i>(question)</span>
+<span id="L51" data-l="51">    best <i class="tk">=</i> <i class="tf">max</i>(sentences, key<i class="tk">=lambda</i> s: <i class="tf">sum</i>(a <i class="tk">*</i> b <i class="tk">for</i> a, b <i class="tk">in</i> <i class="tf">zip</i>(asked, text.<i class="tf">embed</i>(s), strict<i class="tk">=</i><i class="tn">True</i>)))</span>
+<span id="L52" data-l="52">    <i class="tk">async</i> <i class="tk">for</i> word <i class="tk">in</i> <i class="tf">_words</i>(best):</span>
+<span id="L53" data-l="53">        <i class="tk">await</i> asyncio.<i class="tf">sleep</i>(<i class="tn">0.02</i>)</span>
+<span id="L54" data-l="54">        <i class="tk">yield</i> word</span>
+<span id="L55" data-l="55"></span>
+<span id="L56" data-l="56"></span>
+<span id="L57" data-l="57"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">search</i>(workspace_id: UUID, question: <i class="tn">str</i>, release: <i class="tn">int</i>) -&gt; list[dict[<i class="tn">str</i>, <i class="tn">object</i>]]:</span>
+<span id="L58" data-l="58" class="used">    vector <i class="tk">=</i> text.<i class="tf">vector_literal</i>(text.<i class="tf">embed</i>(question))</span>
+<span id="L59" data-l="59">    <i class="tk">async</i> <i class="tk">with</i> db.<i class="tf">tenant_session</i>(workspace_id) <i class="tk">as</i> conn:</span>
+<span id="L60" data-l="60">        <i class="tk">await</i> conn.<i class="tf">execute</i>(<i class="ts">"SET LOCAL pg_trgm.word_similarity_threshold = 0.2"</i>)</span>
+<span id="L61" data-l="61" class="used">        <i class="tk">return</i> [<i class="tn">dict</i>(row) <i class="tk">for</i> row <i class="tk">in</i> <i class="tk">await</i> conn.<i class="tf">fetch</i>(SEARCH_SQL, question, vector, release)]</span>
+<span id="L62" data-l="62"></span>
+<span id="L63" data-l="63"></span>
+<span id="L64" data-l="64" class="used"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">fact_lookup</i>(workspace_id: UUID, question: <i class="tn">str</i>, release: <i class="tn">int</i>) -&gt; tuple[<i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i>, list[<i class="tn">str</i>]] <i class="tk">|</i> <i class="tn">None</i>:</span>
+<span id="L65" data-l="65">    <i class="tc">"""Match a fact when every word of its name is in the question.</i></span>
+<span id="L66" data-l="66"></span>
+<span id="L67" data-l="67"><i class="tc">    Returns None for no match, and (None, titles) when approved sources disagree.</i></span>
+<span id="L68" data-l="68"><i class="tc">    """</i></span>
+<span id="L69" data-l="69">    <i class="tk">async</i> <i class="tk">with</i> db.<i class="tf">tenant_session</i>(workspace_id) <i class="tk">as</i> conn:</span>
+<span id="L70" data-l="70">        rows <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetch</i>(</span>
+<span id="L71" data-l="71">            <i class="ts">"SELECT f.name, f.value, s.title FROM fact f JOIN source s ON s.id = f.source_id"</i></span>
+<span id="L72" data-l="72">            <i class="ts">" WHERE f.review_status = 'approved'"</i></span>
+<span id="L73" data-l="73">            <i class="ts">" AND f.release_from &lt;= $1 AND (f.release_to IS NULL OR f.release_to &gt; $1)"</i>,</span>
+<span id="L74" data-l="74">            release,</span>
+<span id="L75" data-l="75">        )</span>
+<span id="L76" data-l="76">    asked <i class="tk">=</i> question.<i class="tf">casefold</i>()</span>
+<span id="L77" data-l="77">    found <i class="tk">=</i> [r <i class="tk">for</i> r <i class="tk">in</i> rows <i class="tk">if</i> <i class="tf">all</i>(word <i class="tk">in</i> asked <i class="tk">for</i> word <i class="tk">in</i> r[<i class="ts">"name"</i>].<i class="tf">casefold</i>().<i class="tf">split</i>())]</span>
+<span id="L78" data-l="78">    <i class="tk">if</i> <i class="tk">not</i> found:</span>
+<span id="L79" data-l="79">        <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L80" data-l="80">    values: dict[<i class="tn">str</i>, set[<i class="tn">str</i>]] <i class="tk">=</i> {}</span>
+<span id="L81" data-l="81">    <i class="tk">for</i> row <i class="tk">in</i> found:</span>
+<span id="L82" data-l="82">        values.<i class="tf">setdefault</i>(row[<i class="ts">"name"</i>].<i class="tf">casefold</i>(), <i class="tn">set</i>()).<i class="tf">add</i>(row[<i class="ts">"value"</i>])</span>
+<span id="L83" data-l="83">    <i class="tk">if</i> <i class="tf">any</i>(<i class="tf">len</i>(same) <i class="tk">&gt;</i> <i class="tn">1</i> <i class="tk">for</i> same <i class="tk">in</i> values.<i class="tf">values</i>()):</span>
+<span id="L84" data-l="84">        <i class="tk">return</i> <i class="tn">None</i>, []</span>
+<span id="L85" data-l="85">    <i class="tc"># The longest name is the most exact match</i></span>
+<span id="L86" data-l="86">    found.<i class="tf">sort</i>(key<i class="tk">=lambda</i> r: <i class="tf">len</i>(r[<i class="ts">"name"</i>]), reverse<i class="tk">=</i><i class="tn">True</i>)</span>
+<span id="L87" data-l="87">    found <i class="tk">=</i> [r <i class="tk">for</i> r <i class="tk">in</i> found <i class="tk">if</i> r[<i class="ts">"name"</i>].<i class="tf">casefold</i>() <i class="tk">==</i> found[<i class="tn">0</i>][<i class="ts">"name"</i>].<i class="tf">casefold</i>()]</span>
+<span id="L88" data-l="88">    <i class="tk">return</i> <i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>found[<i class="tn">0</i>][<i class="ts">'name'</i>]<i class="tn">}</i><i class="ts">: </i><i class="tn">{</i>found[<i class="tn">0</i>][<i class="ts">'value'</i>]<i class="tn">}</i><i class="ts">"</i>, [r[<i class="ts">"title"</i>] <i class="tk">for</i> r <i class="tk">in</i> found]</span>
+<span id="L89" data-l="89"></span>
+<span id="L90" data-l="90"></span>
+<span id="L91" data-l="91"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">_keep</i>(words: AsyncIterator[<i class="tn">str</i>], redis: Redis, key: <i class="tn">str</i>, titles: list[<i class="tn">str</i>]) -&gt; AsyncIterator[<i class="tn">str</i>]:</span>
+<span id="L92" data-l="92">    <i class="tc">"""Pass the words on, and save the full reply only when it finished."""</i></span>
+<span id="L93" data-l="93">    parts <i class="tk">=</i> []</span>
+<span id="L94" data-l="94">    <i class="tk">async</i> <i class="tk">for</i> word <i class="tk">in</i> words:</span>
+<span id="L95" data-l="95">        parts.<i class="tf">append</i>(word)</span>
+<span id="L96" data-l="96">        <i class="tk">yield</i> word</span>
+<span id="L97" data-l="97">    <i class="tk">await</i> cache.<i class="tf">put</i>(redis, key, <i class="ts">""</i>.<i class="tf">join</i>(parts).<i class="tf">strip</i>(), titles)</span>
+<span id="L98" data-l="98"></span>
+<span id="L99" data-l="99"></span>
+<span id="L100" data-l="100" class="used"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">answer</i>(workspace_id: UUID, question: <i class="tn">str</i>, redis: Redis, release: <i class="tn">int</i>, vertical: <i class="tn">str</i>) -&gt; Answer:</span>
+<span id="L101" data-l="101">    question <i class="tk">=</i> text.<i class="tf">clean</i>(question)</span>
+<span id="L102" data-l="102">    <i class="tc"># Rules come before search: these questions never reach the model</i></span>
+<span id="L103" data-l="103" class="used">    <i class="tk">if</i> packs.<i class="tf">needs_human</i>(vertical, question):</span>
+<span id="L104" data-l="104">        <i class="tk">return</i> <i class="tf">Answer</i>(<i class="ts">"handoff"</i>, <i class="tf">_words</i>(<i class="tf">_in_language</i>(question, HANDOFF_BN, HANDOFF_EN)))</span>
+<span id="L105" data-l="105">    start <i class="tk">=</i> time.<i class="tf">perf_counter</i>()</span>
+<span id="L106" data-l="106">    timings: dict[<i class="tn">str</i>, <i class="tn">float</i>] <i class="tk">=</i> {}</span>
+<span id="L107" data-l="107"></span>
+<span id="L108" data-l="108">    <i class="tk">def</i> <i class="tf">lap</i>(name: <i class="tn">str</i>) -&gt; <i class="tn">None</i>:</span>
+<span id="L109" data-l="109" class="used">        timings[name] <i class="tk">=</i> <i class="tf">round</i>((time.<i class="tf">perf_counter</i>() <i class="tk">-</i> start) <i class="tk">*</i> <i class="tn">1000</i>, <i class="tn">1</i>)</span>
+<span id="L110" data-l="110"></span>
+<span id="L111" data-l="111">    key <i class="tk">=</i> cache.<i class="tf">key</i>(workspace_id, release, question)</span>
+<span id="L112" data-l="112" class="used">    <i class="tc"># Start all three now; the first good answer cancels the rest</i></span>
+<span id="L113" data-l="113" class="used">    fact_task <i class="tk">=</i> asyncio.<i class="tf">create_task</i>(<i class="tf">fact_lookup</i>(workspace_id, question, release))</span>
+<span id="L114" data-l="114" class="used">    search_task <i class="tk">=</i> asyncio.<i class="tf">create_task</i>(<i class="tf">search</i>(workspace_id, question, release))</span>
+<span id="L115" data-l="115">    <i class="tk">try</i>:</span>
+<span id="L116" data-l="116" class="used">        hit <i class="tk">=</i> <i class="tk">await</i> cache.<i class="tf">get</i>(redis, key)</span>
+<span id="L117" data-l="117" class="used">        <i class="tf">lap</i>(<i class="ts">"cache_ms"</i>)</span>
+<span id="L118" data-l="118">        <i class="tk">if</i> hit <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L119" data-l="119" class="used">            <i class="tk">return</i> <i class="tf">Answer</i>(<i class="ts">"cache_hit"</i>, <i class="tf">_words</i>(<i class="tn">str</i>(hit[<i class="ts">"reply"</i>])), <i class="tn">list</i>(hit[<i class="ts">"sources"</i>]), timings)</span>
+<span id="L120" data-l="120">        fact <i class="tk">=</i> <i class="tk">await</i> fact_task</span>
+<span id="L121" data-l="121">        <i class="tf">lap</i>(<i class="ts">"fact_ms"</i>)</span>
+<span id="L122" data-l="122">        <i class="tk">if</i> fact <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i> <i class="tk">and</i> fact[<i class="tn">0</i>] <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L123" data-l="123">            <i class="tc"># Never pick one of two different values</i></span>
+<span id="L124" data-l="124">            <i class="tk">return</i> <i class="tf">Answer</i>(<i class="ts">"not_sure"</i>, <i class="tf">_words</i>(<i class="tf">not_sure_text</i>(question)), timings<i class="tk">=</i>timings)</span>
+<span id="L125" data-l="125">        <i class="tk">if</i> fact <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L126" data-l="126" class="used">            <i class="tk">return</i> <i class="tf">Answer</i>(<i class="ts">"fact_hit"</i>, <i class="tf">_words</i>(fact[<i class="tn">0</i>]), fact[<i class="tn">1</i>], timings)</span>
+<span id="L127" data-l="127" class="used">        chunks <i class="tk">=</i> <i class="tk">await</i> search_task</span>
+<span id="L128" data-l="128">        <i class="tf">lap</i>(<i class="ts">"search_ms"</i>)</span>
+<span id="L129" data-l="129" class="used">    <i class="tk">finally</i>:</span>
+<span id="L130" data-l="130" class="used">        fact_task.<i class="tf">cancel</i>()</span>
+<span id="L131" data-l="131" class="used">        search_task.<i class="tf">cancel</i>()</span>
+<span id="L132" data-l="132"></span>
+<span id="L133" data-l="133">    <i class="tc"># RRF only knows the order. These scores say if the best match is really related.</i></span>
+<span id="L134" data-l="134" class="used">    good <i class="tk">=</i> [c <i class="tk">for</i> c <i class="tk">in</i> chunks <i class="tk">if</i> c[<i class="ts">"cosine"</i>] <i class="tk">&gt;=</i> MIN_COSINE <i class="tk">or</i> c[<i class="ts">"letters"</i>] <i class="tk">&gt;=</i> MIN_LETTERS]</span>
+<span id="L135" data-l="135">    <i class="tk">if</i> <i class="tk">not</i> good:</span>
+<span id="L136" data-l="136" class="used">        <i class="tk">return</i> <i class="tf">Answer</i>(<i class="ts">"not_sure"</i>, <i class="tf">_words</i>(<i class="tf">not_sure_text</i>(question)), timings<i class="tk">=</i>timings)</span>
+<span id="L137" data-l="137">    context <i class="tk">=</i> <i class="ts">"\n"</i>.<i class="tf">join</i>(<i class="tn">str</i>(c[<i class="ts">"content"</i>]) <i class="tk">for</i> c <i class="tk">in</i> good)</span>
+<span id="L138" data-l="138">    titles <i class="tk">=</i> <i class="tn">list</i>(<i class="tn">dict</i>.<i class="tf">fromkeys</i>(<i class="tn">str</i>(c[<i class="ts">"title"</i>]) <i class="tk">for</i> c <i class="tk">in</i> good))</span>
+<span id="L139" data-l="139">    <i class="tk">return</i> <i class="tf">Answer</i>(<i class="ts">"grounded"</i>, <i class="tf">_keep</i>(<i class="tf">_fake_llm</i>(question, context), redis, key, titles), titles, timings)</span>15:[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$21"}}]}]]
+16:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+17:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+18:["$","$L22",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+20:true
+9:300
+23:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"

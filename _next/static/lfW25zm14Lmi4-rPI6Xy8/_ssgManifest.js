@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002F[lang]","\u002F[lang]\u002F[kind]","\u002F[lang]\u002F[kind]\u002F[slug]","\u002F[lang]\u002Ffiles","\u002F[lang]\u002Ffiles\u002F[...path]","\u002F[lang]\u002Fpictures","\u002F[lang]\u002Fsearch.json","\u002F[lang]\u002Fstart"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

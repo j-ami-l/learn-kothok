@@ -1,0 +1,86 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T1492,<span id="L1" data-l="1"><i class="tk">name</i><i class="tk">:</i> <i class="ts">first-app</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">services</i><i class="tk">:</i></span>
+<span id="L4" data-l="4">  <i class="tk">db</i><i class="tk">:</i></span>
+<span id="L5" data-l="5">    <i class="tk">image</i><i class="tk">:</i> <i class="ts">pgvector/pgvector:0.8.7-pg17-trixie</i></span>
+<span id="L6" data-l="6">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L7" data-l="7">      <i class="tk">POSTGRES_PASSWORD</i><i class="tk">:</i> <i class="ts">only-for-learning</i></span>
+<span id="L8" data-l="8">    <i class="tk">volumes</i><i class="tk">:</i></span>
+<span id="L9" data-l="9">      - <i class="ts">db-data:/var/lib/postgresql/data</i></span>
+<span id="L10" data-l="10">      - <i class="ts">./tables.sql:/docker-entrypoint-initdb.d/tables.sql:ro</i></span>
+<span id="L11" data-l="11">    <i class="tk">healthcheck</i><i class="tk">:</i></span>
+<span id="L12" data-l="12">      <i class="tk">test</i><i class="tk">:</i> [<i class="ts">"CMD-SHELL"</i>, <i class="ts">"pg_isready -h 127.0.0.1 -U postgres"</i>]</span>
+<span id="L13" data-l="13">      <i class="tk">interval</i><i class="tk">:</i> <i class="ts">2s</i></span>
+<span id="L14" data-l="14">      <i class="tk">retries</i><i class="tk">:</i> <i class="tn">20</i></span>
+<span id="L15" data-l="15">    <i class="tk">mem_limit</i><i class="tk">:</i> <i class="ts">256m</i></span>
+<span id="L16" data-l="16"></span>
+<span id="L17" data-l="17">  <i class="tk">redis</i><i class="tk">:</i></span>
+<span id="L18" data-l="18">    <i class="tk">image</i><i class="tk">:</i> <i class="ts">redis:8.12.2-alpine</i></span>
+<span id="L19" data-l="19">    <i class="tk">healthcheck</i><i class="tk">:</i></span>
+<span id="L20" data-l="20">      <i class="tk">test</i><i class="tk">:</i> [<i class="ts">"CMD"</i>, <i class="ts">"redis-cli"</i>, <i class="ts">"ping"</i>]</span>
+<span id="L21" data-l="21">      <i class="tk">interval</i><i class="tk">:</i> <i class="ts">2s</i></span>
+<span id="L22" data-l="22">      <i class="tk">retries</i><i class="tk">:</i> <i class="tn">20</i></span>
+<span id="L23" data-l="23">    <i class="tk">mem_limit</i><i class="tk">:</i> <i class="ts">64m</i></span>
+<span id="L24" data-l="24"></span>
+<span id="L25" data-l="25">  <i class="tk">api</i><i class="tk">:</i></span>
+<span id="L26" data-l="26">    <i class="tk">build</i><i class="tk">:</i> <i class="tn">.</i></span>
+<span id="L27" data-l="27">    <i class="tk">ports</i><i class="tk">:</i> [<i class="ts">"127.0.0.1:8400:8000"</i>]</span>
+<span id="L28" data-l="28">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L29" data-l="29">      <i class="tk">DATABASE_URL</i><i class="tk">:</i> <i class="ts">postgresql://postgres:only-for-learning@db:5432/postgres</i></span>
+<span id="L30" data-l="30">      <i class="tk">REDIS_URL</i><i class="tk">:</i> <i class="ts">redis://redis:6379/0</i></span>
+<span id="L31" data-l="31">    <i class="tk">depends_on</i><i class="tk">:</i></span>
+<span id="L32" data-l="32">      <i class="tk">db</i><i class="tk">:</i></span>
+<span id="L33" data-l="33">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L34" data-l="34">      <i class="tk">redis</i><i class="tk">:</i></span>
+<span id="L35" data-l="35">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L36" data-l="36">    <i class="tk">mem_limit</i><i class="tk">:</i> <i class="ts">256m</i></span>
+<span id="L37" data-l="37"></span>
+<span id="L38" data-l="38">  <i class="tc"># The same image, another command</i></span>
+<span id="L39" data-l="39">  <i class="tk">worker</i><i class="tk">:</i></span>
+<span id="L40" data-l="40">    <i class="tk">build</i><i class="tk">:</i> <i class="tn">.</i></span>
+<span id="L41" data-l="41" class="used">    <i class="tk">command</i><i class="tk">:</i> [<i class="ts">"arq"</i>, <i class="ts">"worker.WorkerSettings"</i>]</span>
+<span id="L42" data-l="42">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L43" data-l="43">      <i class="tk">DATABASE_URL</i><i class="tk">:</i> <i class="ts">postgresql://postgres:only-for-learning@db:5432/postgres</i></span>
+<span id="L44" data-l="44">      <i class="tk">REDIS_URL</i><i class="tk">:</i> <i class="ts">redis://redis:6379/0</i></span>
+<span id="L45" data-l="45">    <i class="tk">depends_on</i><i class="tk">:</i></span>
+<span id="L46" data-l="46">      <i class="tk">db</i><i class="tk">:</i></span>
+<span id="L47" data-l="47">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L48" data-l="48">      <i class="tk">redis</i><i class="tk">:</i></span>
+<span id="L49" data-l="49">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L50" data-l="50">    <i class="tk">mem_limit</i><i class="tk">:</i> <i class="ts">256m</i></span>
+<span id="L51" data-l="51"></span>
+<span id="L52" data-l="52"><i class="tk">volumes</i><i class="tk">:</i></span>
+<span id="L53" data-l="53">  <i class="tk">db-data</i><i class="tk">:</i></span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok-learning/first-app/step-4/compose.yml"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],false,["$","text",null,{"className":"elabel","x":821,"y":"16","children":"This file uses"}],[],[["$","path","kothok-learning/first-app/step-4/worker.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 54C650 54 646 54 696 54"}]],[],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"step-4/compose.yml"}]]}],[["$","$L11","kothok-learning/first-app/step-4/worker.py",{"href":"/en/files/kothok-learning/first-app/step-4/worker-py/","aria-label":"kothok-learning/first-app/step-4/worker.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"step-4/worker.py"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","p",null,{"className":"note","children":"nothing in our examples"}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","ul",null,{"children":[["$","li","kothok-learning/first-app/step-4/worker.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/first-app/step-4/worker-py/","children":["$","code",null,{"children":"kothok-learning/first-app/step-4/worker.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/guides/g19-first-app/#pic-w-g19","children":["see it step by step",": ","Build your first backend in four steps"]}]}]]}]]}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","g19",{"children":[["$","$L11",null,{"href":"/en/guides/g19-first-app/","children":"Build your first backend in four steps"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/first-app/step-4/compose-yml","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"compose.yml · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok-learning/first-app/step-4/compose.yml"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/first-app/step-4/compose-yml/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/first-app/step-4/compose-yml/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok-learning/first-app/step-4/compose-yml/"}],["$","meta","5",{"property":"og:title","content":"compose.yml"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok-learning/first-app/step-4/compose.yml"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/first-app/step-4/compose-yml/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"compose.yml"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok-learning/first-app/step-4/compose.yml"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

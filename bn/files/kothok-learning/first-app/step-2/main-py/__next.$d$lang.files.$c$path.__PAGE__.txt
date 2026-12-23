@@ -1,0 +1,72 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:Tf1d,<span id="L1" data-l="1"><i class="tk">import</i> os</span>
+<span id="L2" data-l="2"><i class="tk">from</i> contextlib <i class="tk">import</i> asynccontextmanager</span>
+<span id="L3" data-l="3"></span>
+<span id="L4" data-l="4"><i class="tk">import</i> asyncpg</span>
+<span id="L5" data-l="5"><i class="tk">from</i> fastapi <i class="tk">import</i> FastAPI, HTTPException</span>
+<span id="L6" data-l="6"><i class="tk">from</i> pydantic <i class="tk">import</i> BaseModel, Field</span>
+<span id="L7" data-l="7"></span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9"><i class="tf">@asynccontextmanager</i></span>
+<span id="L10" data-l="10"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">lifespan</i>(app: FastAPI):</span>
+<span id="L11" data-l="11">    app.state.db <i class="tk">=</i> <i class="tk">await</i> asyncpg.<i class="tf">create_pool</i>(os.environ[<i class="ts">"DATABASE_URL"</i>], min_size<i class="tk">=</i><i class="tn">1</i>, max_size<i class="tk">=</i><i class="tn">5</i>)</span>
+<span id="L12" data-l="12">    <i class="tk">yield</i></span>
+<span id="L13" data-l="13">    <i class="tk">await</i> app.state.db.<i class="tf">close</i>()</span>
+<span id="L14" data-l="14"></span>
+<span id="L15" data-l="15"></span>
+<span id="L16" data-l="16">app <i class="tk">=</i> <i class="tf">FastAPI</i>(lifespan<i class="tk">=</i>lifespan)</span>
+<span id="L17" data-l="17"></span>
+<span id="L18" data-l="18"></span>
+<span id="L19" data-l="19"><i class="tk">class</i> <i class="tf">FactIn</i>(<i class="tf">BaseModel</i>):</span>
+<span id="L20" data-l="20">    name: <i class="tn">str</i> <i class="tk">=</i> <i class="tf">Field</i>(min_length<i class="tk">=</i><i class="tn">1</i>, max_length<i class="tk">=</i><i class="tn">80</i>)</span>
+<span id="L21" data-l="21">    value: <i class="tn">str</i> <i class="tk">=</i> <i class="tf">Field</i>(min_length<i class="tk">=</i><i class="tn">1</i>, max_length<i class="tk">=</i><i class="tn">200</i>)</span>
+<span id="L22" data-l="22"></span>
+<span id="L23" data-l="23"></span>
+<span id="L24" data-l="24"><i class="tf">@app</i>.<i class="tf">post</i>(<i class="ts">"/facts"</i>, status_code<i class="tk">=</i><i class="tn">201</i>)</span>
+<span id="L25" data-l="25"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">save_fact</i>(fact: FactIn) -&gt; FactIn:</span>
+<span id="L26" data-l="26">    <i class="tk">await</i> app.state.db.<i class="tf">execute</i>(</span>
+<span id="L27" data-l="27">        <i class="ts">"INSERT INTO fact (name, value) VALUES ($1, $2)"</i></span>
+<span id="L28" data-l="28">        <i class="ts">" ON CONFLICT (name) DO UPDATE SET value = $2, changed_at = now()"</i>,</span>
+<span id="L29" data-l="29">        fact.name, fact.value,</span>
+<span id="L30" data-l="30">    )</span>
+<span id="L31" data-l="31">    <i class="tk">return</i> fact</span>
+<span id="L32" data-l="32"></span>
+<span id="L33" data-l="33"></span>
+<span id="L34" data-l="34"><i class="tf">@app</i>.<i class="tf">get</i>(<i class="ts">"/facts/</i><i class="tn">{name}</i><i class="ts">"</i>)</span>
+<span id="L35" data-l="35"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">read_fact</i>(name: <i class="tn">str</i>) -&gt; dict[<i class="tn">str</i>, <i class="tn">str</i>]:</span>
+<span id="L36" data-l="36">    value <i class="tk">=</i> <i class="tk">await</i> app.state.db.<i class="tf">fetchval</i>(<i class="ts">"SELECT value FROM fact WHERE name = $1"</i>, name)</span>
+<span id="L37" data-l="37">    <i class="tk">if</i> value <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L38" data-l="38">        <i class="tk">raise</i> <i class="tf">HTTPException</i>(<i class="tn">404</i>, <i class="ts">"I do not know that"</i>)</span>
+<span id="L39" data-l="39">    <i class="tk">return</i> {<i class="ts">"name"</i>: name, <i class="ts">"value"</i>: value}</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok-learning/first-app/step-2/main.py"}],[null,["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","g19",{"children":[["$","$L11",null,{"href":"/bn/guides/g19-first-app/","children":"চার ধাপে নিজের প্রথম backend"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}]]}]]}]}]],[false,["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/first-app/step-2/main-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"main.py · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/first-app/step-2/main.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/first-app/step-2/main-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/first-app/step-2/main-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok-learning/first-app/step-2/main-py/"}],["$","meta","5",{"property":"og:title","content":"main.py"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/first-app/step-2/main.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/first-app/step-2/main-py/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"main.py"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/first-app/step-2/main.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

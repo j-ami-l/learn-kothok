@@ -1,0 +1,85 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T1458,<span id="L1" data-l="1"><i class="tk">import</i> <i class="tk">type</i> { Metadata } <i class="tk">from</i> <i class="ts">"next"</i>;</span>
+<span id="L2" data-l="2"><i class="tk">import</i> { hasLocale, NextIntlClientProvider } <i class="tk">from</i> <i class="ts">"next-intl"</i>;</span>
+<span id="L3" data-l="3"><i class="tk">import</i> { getMessages, getTranslations, setRequestLocale } <i class="tk">from</i> <i class="ts">"next-intl/server"</i>;</span>
+<span id="L4" data-l="4"><i class="tk">import</i> { notFound } <i class="tk">from</i> <i class="ts">"next/navigation"</i>;</span>
+<span id="L5" data-l="5"><i class="tk">import</i> { routing } <i class="tk">from</i> <i class="ts">"@/i18n/routing"</i>;</span>
+<span id="L6" data-l="6"><i class="tk">import</i> <i class="ts">"../globals.css"</i>;</span>
+<span id="L7" data-l="7"></span>
+<span id="L8" data-l="8"><i class="tk">type</i> <i class="tf">Props</i> <i class="tk">=</i> {</span>
+<span id="L9" data-l="9">  children<i class="tk">:</i> <i class="tf">React</i>.<i class="tf">ReactNode</i>;</span>
+<span id="L10" data-l="10">  params<i class="tk">:</i> <i class="tf">Promise</i>&lt;{ locale<i class="tk">:</i> <i class="tn">string</i> }&gt;;</span>
+<span id="L11" data-l="11">};</span>
+<span id="L12" data-l="12"></span>
+<span id="L13" data-l="13"><i class="tk">export</i> <i class="tk">function</i> <i class="tf">generateStaticParams</i>() {</span>
+<span id="L14" data-l="14">  <i class="tk">return</i> <i class="tn">routing</i><i class="tf">.</i><i class="tn">locales</i><i class="tf">.map</i>((locale) <i class="tk">=&gt;</i> ({ locale }));</span>
+<span id="L15" data-l="15">}</span>
+<span id="L16" data-l="16"></span>
+<span id="L17" data-l="17"><i class="tk">export</i> <i class="tk">async</i> <i class="tk">function</i> <i class="tf">generateMetadata</i>({</span>
+<span id="L18" data-l="18">  params,</span>
+<span id="L19" data-l="19">}<i class="tk">:</i> {</span>
+<span id="L20" data-l="20">  params<i class="tk">:</i> <i class="tf">Promise</i>&lt;{ locale<i class="tk">:</i> <i class="tn">string</i> }&gt;;</span>
+<span id="L21" data-l="21">})<i class="tk">:</i> <i class="tf">Promise</i>&lt;<i class="tf">Metadata</i>&gt; {</span>
+<span id="L22" data-l="22">  <i class="tk">const</i> { <i class="tn">locale</i> } <i class="tk">=</i> <i class="tk">await</i> params;</span>
+<span id="L23" data-l="23">  <i class="tk">const</i> <i class="tn">safeLocale</i> <i class="tk">=</i> <i class="tf">hasLocale</i>(<i class="tn">routing</i>.locales, locale)</span>
+<span id="L24" data-l="24">    <i class="tk">?</i> locale</span>
+<span id="L25" data-l="25">    <i class="tk">:</i> <i class="tn">routing</i>.defaultLocale;</span>
+<span id="L26" data-l="26">  <i class="tk">const</i> <i class="tn">t</i> <i class="tk">=</i> <i class="tk">await</i> <i class="tf">getTranslations</i>({ locale<i class="tk">:</i> safeLocale, namespace<i class="tk">:</i> <i class="ts">"common"</i> });</span>
+<span id="L27" data-l="27"></span>
+<span id="L28" data-l="28">  <i class="tk">return</i> {</span>
+<span id="L29" data-l="29">    title<i class="tk">:</i> <i class="tf">t</i>(<i class="ts">"brand"</i>),</span>
+<span id="L30" data-l="30">    description<i class="tk">:</i> <i class="tf">t</i>(<i class="ts">"tagline"</i>),</span>
+<span id="L31" data-l="31">  };</span>
+<span id="L32" data-l="32">}</span>
+<span id="L33" data-l="33"></span>
+<span id="L34" data-l="34"><i class="tk">export</i> <i class="tk">default</i> <i class="tk">async</i> <i class="tk">function</i> <i class="tf">LocaleLayout</i>({ children, params }<i class="tk">:</i> <i class="tf">Props</i>) {</span>
+<span id="L35" data-l="35" class="used">  <i class="tk">const</i> { <i class="tn">locale</i> } <i class="tk">=</i> <i class="tk">await</i> params;</span>
+<span id="L36" data-l="36">  <i class="tk">if</i> (<i class="tk">!</i><i class="tf">hasLocale</i>(<i class="tn">routing</i>.locales, locale)) {</span>
+<span id="L37" data-l="37">    <i class="tf">notFound</i>();</span>
+<span id="L38" data-l="38">  }</span>
+<span id="L39" data-l="39"></span>
+<span id="L40" data-l="40">  <i class="tf">setRequestLocale</i>(locale);</span>
+<span id="L41" data-l="41" class="used">  <i class="tk">const</i> <i class="tn">messages</i> <i class="tk">=</i> <i class="tk">await</i> <i class="tf">getMessages</i>();</span>
+<span id="L42" data-l="42"></span>
+<span id="L43" data-l="43">  <i class="tk">return</i> (</span>
+<span id="L44" data-l="44">    &lt;<i class="ts">html</i> <i class="tf">lang</i><i class="tk">=</i>{locale}&gt;</span>
+<span id="L45" data-l="45">      &lt;<i class="ts">body</i> <i class="tf">className</i><i class="tk">=</i><i class="ts">"min-h-screen antialiased"</i>&gt;</span>
+<span id="L46" data-l="46">        &lt;<i class="tn">NextIntlClientProvider</i> <i class="tf">messages</i><i class="tk">=</i>{messages}&gt;</span>
+<span id="L47" data-l="47">          {children}</span>
+<span id="L48" data-l="48">        &lt;/<i class="tn">NextIntlClientProvider</i>&gt;</span>
+<span id="L49" data-l="49">      &lt;/<i class="ts">body</i>&gt;</span>
+<span id="L50" data-l="50">    &lt;/<i class="ts">html</i>&gt;</span>
+<span id="L51" data-l="51">  );</span>
+<span id="L52" data-l="52">}</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok/frontend/src/app/[locale]/layout.tsx"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],false,["$","text",null,{"className":"elabel","x":821,"y":"16","children":"এই ফাইল যাদের ব্যবহার করে"}],[],[["$","path","kothok/frontend/messages/bn.json",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 54C650 54 646 54 696 54"}]],[],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"[locale]/layout.tsx"}]]}],[["$","$L11","kothok/frontend/messages/bn.json",{"href":"/bn/files/kothok/frontend/messages/bn-json/","aria-label":"kothok/frontend/messages/bn.json","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"messages/bn.json"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","p",null,{"className":"note","children":"আমাদের উদাহরণে কেউ না"}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok/frontend/messages/bn.json",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/frontend/messages/bn-json/","children":["$","code",null,{"children":"kothok/frontend/messages/bn.json"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/guides/g15-nextjs/#pic-w-g15","children":["ধাপে ধাপে দেখুন",": ","Next.js, দুই ভাষা আর Tailwind"]}]}]]}]]}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","d3",{"children":[["$","$L11",null,{"href":"/bn/deep-dives/d3-how-a-page-loads/","children":"একটা ওয়েব পাতা কীভাবে আসে"}],["$","small",null,{"children":"আরও গভীরে"}]]}],["$","li","g15",{"children":[["$","$L11",null,{"href":"/bn/guides/g15-nextjs/","children":"Next.js, দুই ভাষা আর Tailwind"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/frontend/src/app/%5Blocale%5D/layout-tsx","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"layout.tsx · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/frontend/src/app/[locale]/layout.tsx"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/frontend/src/app/[locale]/layout-tsx/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/frontend/src/app/[locale]/layout-tsx/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/frontend/src/app/[locale]/layout-tsx/"}],["$","meta","5",{"property":"og:title","content":"layout.tsx"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/frontend/src/app/[locale]/layout.tsx"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/frontend/src/app/[locale]/layout-tsx/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"layout.tsx"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/frontend/src/app/[locale]/layout.tsx"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

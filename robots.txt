@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://j-ami-l.github.io/learn-kothok/sitemap.xml

@@ -1,0 +1,67 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:Tbcb,<span id="L1" data-l="1"><i class="tc">"""Shared test fixtures."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> os</span>
+<span id="L4" data-l="4"><i class="tk">from</i> collections.abc <i class="tk">import</i> AsyncIterator</span>
+<span id="L5" data-l="5"></span>
+<span id="L6" data-l="6"><i class="tk">import</i> pytest</span>
+<span id="L7" data-l="7"></span>
+<span id="L8" data-l="8"><i class="tk">from</i> app.core.config <i class="tk">import</i> get_settings</span>
+<span id="L9" data-l="9"><i class="tk">from</i> app.core.db <i class="tk">import</i> get_engine, get_session_factory</span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11"></span>
+<span id="L12" data-l="12"><i class="tf">@pytest</i>.<i class="tf">fixture</i></span>
+<span id="L13" data-l="13"><i class="tk">def</i> <i class="tf">test_database_url</i>() -&gt; <i class="tn">str</i>:</span>
+<span id="L14" data-l="14">    <i class="tc">"""Live Postgres URL (app role). Skips on a laptop without it; fails in CI."""</i></span>
+<span id="L15" data-l="15">    url <i class="tk">=</i> os.environ.<i class="tf">get</i>(<i class="ts">"TEST_DATABASE_URL"</i>)</span>
+<span id="L16" data-l="16">    <i class="tk">if</i> url:</span>
+<span id="L17" data-l="17">        <i class="tk">return</i> url</span>
+<span id="L18" data-l="18">    <i class="tk">if</i> os.environ.<i class="tf">get</i>(<i class="ts">"CI"</i>):</span>
+<span id="L19" data-l="19" class="used">        pytest.<i class="tf">fail</i>(<i class="ts">"TEST_DATABASE_URL must be set in CI so isolation tests run"</i>)</span>
+<span id="L20" data-l="20" class="used">    pytest.<i class="tf">skip</i>(<i class="ts">"TEST_DATABASE_URL not set; skipping live PostgreSQL test"</i>)</span>
+<span id="L21" data-l="21"></span>
+<span id="L22" data-l="22"></span>
+<span id="L23" data-l="23"><i class="tf">@pytest</i>.<i class="tf">fixture</i></span>
+<span id="L24" data-l="24"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">database_url</i>(</span>
+<span id="L25" data-l="25">    test_database_url: <i class="tn">str</i>, monkeypatch: pytest.MonkeyPatch</span>
+<span id="L26" data-l="26">) -&gt; AsyncIterator[<i class="tn">str</i>]:</span>
+<span id="L27" data-l="27">    monkeypatch.<i class="tf">setenv</i>(<i class="ts">"DATABASE_URL"</i>, test_database_url)</span>
+<span id="L28" data-l="28">    caches <i class="tk">=</i> (get_settings, get_engine, get_session_factory)</span>
+<span id="L29" data-l="29">    <i class="tk">for</i> cache <i class="tk">in</i> caches:</span>
+<span id="L30" data-l="30">        cache.<i class="tf">cache_clear</i>()</span>
+<span id="L31" data-l="31">    <i class="tk">yield</i> test_database_url</span>
+<span id="L32" data-l="32">    <i class="tk">await</i> <i class="tf">get_engine</i>().<i class="tf">dispose</i>()</span>
+<span id="L33" data-l="33">    <i class="tk">for</i> cache <i class="tk">in</i> caches:</span>
+<span id="L34" data-l="34">        cache.<i class="tf">cache_clear</i>()</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok/backend/tests/conftest.py"}],[null,["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","g01",{"children":[["$","$L11",null,{"href":"/bn/guides/g01-python/","children":"Kothok-এর জন্য যতটুকু Python লাগে"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}],["$","li","g07",{"children":[["$","$L11",null,{"href":"/bn/guides/g07-sqlalchemy/","children":"SQLAlchemy, asyncpg আর Alembic"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}],["$","li","g16",{"children":[["$","$L11",null,{"href":"/bn/guides/g16-testing/","children":"শূন্য থেকে test: pytest আর Vitest"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/tests/conftest-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"conftest.py · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/tests/conftest.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/tests/conftest-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/tests/conftest-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/tests/conftest-py/"}],["$","meta","5",{"property":"og:title","content":"conftest.py"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/tests/conftest.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/tests/conftest-py/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"conftest.py"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/tests/conftest.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

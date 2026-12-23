@@ -1,0 +1,85 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[64565,["$d","$e","$f"],"DocumentView"]
+30:"ViewportBoundary"
+31:I[1453,["$4"],"$30"]
+32:"MetadataBoundary"
+33:I[1453,["$4"],"$32"]
+34:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T744,<span id="L1" data-l="1"># ADR-0015: WebSocket for chat streaming</span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3">**Status:** Proposed (team review pending) · **Date:** 2026-12-01  </span>
+<span id="L4" data-l="4">**Deciders:** Md Hasan Jamil (proposer); to be accepted by `@j-ami-l`, `@cmidul`, `@islamrahat`  </span>
+<span id="L5" data-l="5">**Related:** SRS CI-03, FR-8.04, FR-10.09</span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7">## Context</span>
+<span id="L8" data-l="8">Chat replies must stream token by token. Later, staff must be able to take over a live chat.</span>
+<span id="L9" data-l="9"></span>
+<span id="L10" data-l="10">## Decision</span>
+<span id="L11" data-l="11">The widget and the dashboard test chat use a **WebSocket** to `api` for messages and streamed replies.</span>
+<span id="L12" data-l="12"></span>
+<span id="L13" data-l="13">## Alternatives considered</span>
+<span id="L14" data-l="14">| Option | Pros | Cons |</span>
+<span id="L15" data-l="15">|---|---|---|</span>
+<span id="L16" data-l="16">| **WebSocket** | Two-way; supports live takeover; one connection per session | Connection management, reconnects |</span>
+<span id="L17" data-l="17">| Server-Sent Events | Simple, plain HTTP | One-way; a request per message; takeover harder |</span>
+<span id="L18" data-l="18">| Polling | Simplest | Slow, wasteful |</span>
+<span id="L19" data-l="19"></span>
+<span id="L20" data-l="20">## Consequences</span>
+<span id="L21" data-l="21">- **Positive:** streaming and live takeover on the same channel.</span>
+<span id="L22" data-l="22">- **Negative:** with several `api` instances later, Redis pub/sub is needed to route messages.</span>
+<span id="L23" data-l="23"></span>
+<span id="L24" data-l="24">## Verification</span>
+<span id="L25" data-l="25">NFR-P-02 first-token latency; reconnect test.</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","div",null,{"className":"reading","children":[["$","article",null,{"children":[["$","p",null,{"className":"where path","children":"kothok/docs/03-decisions/adr/0015-websocket-chat-transport.md"}],["$","$L11",null,{"read":"পড়ুন","raw":"আসল লেখা","source":[false,["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]],"children":["$","div",null,{"className":"doc","lang":"en","children":[false,"$undefined",["$","details",null,{"className":"toc","children":[["$","summary",null,{"children":"এই পাতায়"}],["$","ul",null,{"children":[["$","li","context",{"children":["$","a",null,{"href":"#context","children":"Context"}]}],["$","li","decision",{"children":["$","a",null,{"href":"#decision","children":"Decision"}]}],["$","li","alternatives-considered",{"children":["$","a",null,{"href":"#alternatives-considered","children":"Alternatives considered"}]}],["$","li","consequences",{"children":["$","a",null,{"href":"#consequences","children":"Consequences"}]}],["$","li","verification",{"children":["$","a",null,{"href":"#verification","children":"Verification"}]}]]}]]}],[["$","$3","0",{"children":[["$","$3","0",{"children":["$","h1",null,{"id":"adr-0015-websocket-for-chat-streaming","children":[["$","$3","0",{"children":"ADR-0015: WebSocket for chat streaming"}]]}]}],["$","$3","1",{"children":["$","p",null,{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Status:"}]]}],["$","$3","1",{"children":" Proposed (team review pending) · "}],["$","strong","2",{"children":["$L13"]}],"$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f"]}]}],"$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29"]}]]]}]}],"$L2a"]}],"$L2b"]}]],["$L2c","$L2d"],"$L2e"]}],"p":"$@2f","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/docs/03-decisions/adr/0015-websocket-chat-transport-md","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L31",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L33",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$34",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"0015-websocket-chat-transport.md · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docs/03-decisions/adr/0015-websocket-chat-transport.md"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/03-decisions/adr/0015-websocket-chat-transport-md/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/03-decisions/adr/0015-websocket-chat-transport-md/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/docs/03-decisions/adr/0015-websocket-chat-transport-md/"}],["$","meta","5",{"property":"og:title","content":"0015-websocket-chat-transport.md"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docs/03-decisions/adr/0015-websocket-chat-transport.md"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/03-decisions/adr/0015-websocket-chat-transport-md/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"0015-websocket-chat-transport.md"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docs/03-decisions/adr/0015-websocket-chat-transport.md"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@35","v":null,"s":"$9"}},"u":"$@36","b":"lfW25zm14Lmi4-rPI6Xy8"}
+37:I[82157,["$d","$e","$f"],"SiteLink"]
+38:I[71746,["$d","$e","$f"],"OnThisPage"]
+39:I[1453,["$4"],"OutletBoundary"]
+13:["$","$3","0",{"children":"Date:"}]
+14:["$","$3","3",{"children":" 2026-12-01"}]
+15:["$","br","4",{}]
+16:["$","strong","5",{"children":[["$","$3","0",{"children":"Deciders:"}]]}]
+17:["$","$3","6",{"children":" Md Hasan Jamil (proposer); to be accepted by "}]
+18:["$","code","7",{"children":"@j-ami-l"}]
+19:["$","$3","8",{"children":", "}]
+1a:["$","code","9",{"children":"@cmidul"}]
+1b:["$","$3","10",{"children":", "}]
+1c:["$","code","11",{"children":"@islamrahat"}]
+1d:["$","br","12",{}]
+1e:["$","strong","13",{"children":[["$","$3","0",{"children":"Related:"}]]}]
+1f:["$","$3","14",{"children":" SRS CI-03, FR-8.04, FR-10.09"}]
+20:["$","$3","2",{"children":["$","h2",null,{"id":"context","children":[["$","$3","0",{"children":"Context"}]]}]}]
+21:["$","$3","3",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"Chat replies must stream token by token. Later, staff must be able to take over a live chat."}]]}]}]
+22:["$","$3","4",{"children":["$","h2",null,{"id":"decision","children":[["$","$3","0",{"children":"Decision"}]]}]}]
+23:["$","$3","5",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"The widget and the dashboard test chat use a "}],["$","strong","1",{"children":[["$","$3","0",{"children":"WebSocket"}]]}],["$","$3","2",{"children":" to "}],["$","code","3",{"children":"api"}],["$","$3","4",{"children":" for messages and streamed replies."}]]}]}]
+24:["$","$3","6",{"children":["$","h2",null,{"id":"alternatives-considered","children":[["$","$3","0",{"children":"Alternatives considered"}]]}]}]
+25:["$","$3","7",{"children":["$","div",null,{"className":"table","tabIndex":0,"role":"region","aria-label":"Table","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"scope":"col","children":[["$","$3","0",{"children":"Option"}]]}],["$","th","1",{"scope":"col","children":[["$","$3","0",{"children":"Pros"}]]}],["$","th","2",{"scope":"col","children":[["$","$3","0",{"children":"Cons"}]]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"WebSocket"}]]}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Two-way; supports live takeover; one connection per session"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"Connection management, reconnects"}]]}]]}],["$","tr","1",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Server-Sent Events"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Simple, plain HTTP"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"One-way; a request per message; takeover harder"}]]}]]}],["$","tr","2",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Polling"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Simplest"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"Slow, wasteful"}]]}]]}]]}]]}]}]}]
+26:["$","$3","8",{"children":["$","h2",null,{"id":"consequences","children":[["$","$3","0",{"children":"Consequences"}]]}]}]
+27:["$","$3","9",{"children":["$","ul",null,{"children":[["$","li","0",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Positive:"}]]}],["$","$3","1",{"children":" streaming and live takeover on the same channel."}]],[]]}],["$","li","1",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Negative:"}]]}],["$","$3","1",{"children":" with several "}],["$","code","2",{"children":"api"}],["$","$3","3",{"children":" instances later, Redis pub/sub is needed to route messages."}]],[]]}]]}]}]
+28:["$","$3","10",{"children":["$","h2",null,{"id":"verification","children":[["$","$3","0",{"children":"Verification"}]]}]}]
+29:["$","$3","11",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"NFR-P-02 first-token latency; reconnect test."}]]}]}]
+2a:[null,["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","24",{"children":[["$","$L37",null,{"href":"/bn/lessons/24-streaming-chat/","children":"চ্যাটে streaming"}],["$","small",null,{"children":"পর্ব 5: উত্তর বের হয়"}]]}]]}]]}]}]]
+2b:["$","$L38",null,{"heads":[{"id":"context","text":"Context"},{"id":"decision","text":"Decision"},{"id":"alternatives-considered","text":"Alternatives considered"},{"id":"consequences","text":"Consequences"},{"id":"verification","text":"Verification"}],"label":"এই পাতায়"}]
+2c:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+2d:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+2e:["$","$L39",null,{"children":["$","$34",null,{"name":"Next.MetadataOutlet","children":"$@3a"}]}]
+36:true
+9:300
+3a:null
+9:C
+b:"$undefined"
+7:"$undefined"
+35:"$undefined"
+2f:"$undefined"

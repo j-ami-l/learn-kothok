@@ -1,0 +1,86 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+1a:"ViewportBoundary"
+1b:I[1453,["$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 214","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"যারা এই ফাইল ব্যবহার করে"}],false,[["$","path","kothok-learning/mini-kothok/app/worker.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 114 350 114"}],["$","path","kothok-learning/mini-kothok/app/knowledge.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 114C304 114 300 114 350 114"}],["$","path","kothok-learning/mini-kothok/app/testing.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 174C304 174 300 114 350 114"}]],[],[["$","$L11","kothok-learning/mini-kothok/app/worker.py",{"href":"/bn/files/kothok-learning/mini-kothok/app/worker-py/","aria-label":"kothok-learning/mini-kothok/app/worker.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"app/worker.py"}]]}]}],["$","$L11","kothok-learning/mini-kothok/app/knowledge.py",{"href":"/bn/files/kothok-learning/mini-kothok/app/knowledge-py/","aria-label":"kothok-learning/mini-kothok/app/knowledge.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":119,"className":"mono","children":"app/knowledge.py"}]]}]}],["$","$L11","kothok-learning/mini-kothok/app/testing.py",{"href":"/bn/files/kothok-learning/mini-kothok/app/testing-py/","aria-label":"kothok-learning/mini-kothok/app/testing.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":179,"className":"mono","children":"app/testing.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":119,"className":"mono","children":"…03_fact_release_version.sql"}]]}],[]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/app/worker.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/app/worker-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/worker.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/20-facts/#pic-w-20","children":["ধাপে ধাপে দেখুন",": ","Fact: বের করা, কী নেই, কোথায় বিরোধ"]}]}]]}],["$","li","kothok-learning/mini-kothok/app/knowledge.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/app/knowledge-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/knowledge.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/21-approval-releases/#pic-w-21","children":["ধাপে ধাপে দেখুন",": ","অনুমোদন আর knowledge release"]}]}]]}],["$","li","kothok-learning/mini-kothok/app/testing.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/app/testing-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/testing.py"}]}],"$L12"]}]]}]]}],"$L13"]}]],"$L14"],"$L15"]}]],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/mini-kothok/migrations/0003_fact_release_version-sql","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"0003_fact_release_version.sql · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/migrations/0003_fact_release_version-sql/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/migrations/0003_fact_release_version-sql/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok-learning/mini-kothok/migrations/0003_fact_release_version-sql/"}],["$","meta","5",{"property":"og:title","content":"0003_fact_release_version.sql"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/migrations/0003_fact_release_version-sql/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"0003_fact_release_version.sql"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"lfW25zm14Lmi4-rPI6Xy8"}
+22:I[1453,["$4"],"OutletBoundary"]
+12:["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/32-readiness-score/#pic-w-32","children":["ধাপে ধাপে দেখুন",": ","Readiness Score, gate, রিপোর্ট"]}]}]
+13:["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","p",null,{"className":"note","children":"আমাদের উদাহরণে কেউ না"}]]}]
+14:["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","20",{"children":[["$","$L11",null,{"href":"/bn/lessons/20-facts/","children":"Fact: বের করা, কী নেই, কোথায় বিরোধ"}],["$","small",null,{"children":"পর্ব 4: জ্ঞান ভেতরে যায়"}]]}],["$","li","21",{"children":[["$","$L11",null,{"href":"/bn/lessons/21-approval-releases/","children":"অনুমোদন আর knowledge release"}],["$","small",null,{"children":"পর্ব 4: জ্ঞান ভেতরে যায়"}]]}],["$","li","32",{"children":[["$","$L11",null,{"href":"/bn/lessons/32-readiness-score/","children":"Readiness Score, gate, রিপোর্ট"}],["$","small",null,{"children":"পর্ব 7: যাচাই"}]]}]]}]]}]}]
+21:T1806,<span id="L1" data-l="1"><i class="tk">ALTER</i> <i class="tk">TABLE</i> workspace <i class="tk">ADD</i> COLUMN release <i class="tk">integer</i> <i class="tk">NOT NULL</i> <i class="tk">DEFAULT</i> <i class="tn">0</i>;</span>
+<span id="L2" data-l="2"><i class="tk">ALTER</i> <i class="tk">TABLE</i> source <i class="tk">ADD</i> COLUMN content_hash <i class="tk">text</i> <i class="tk">NOT NULL</i> <i class="tk">DEFAULT</i> <i class="ts">''</i>;</span>
+<span id="L3" data-l="3"></span>
+<span id="L4" data-l="4"><i class="tc">-- A row is valid in release R when release_from &lt;= R and (release_to is empty or &gt; R)</i></span>
+<span id="L5" data-l="5"><i class="tk">ALTER</i> <i class="tk">TABLE</i> chunk <i class="tk">ADD</i> COLUMN release_from <i class="tk">integer</i>, <i class="tk">ADD</i> COLUMN release_to <i class="tk">integer</i>;</span>
+<span id="L6" data-l="6"><i class="tc">-- Text approved before releases existed must be approved again</i></span>
+<span id="L7" data-l="7"><i class="tk">UPDATE</i> chunk <i class="tk">SET</i> review_status <i class="tk">=</i> <i class="ts">'pending'</i>;</span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9" class="used"><i class="tk">CREATE</i> <i class="tk">TABLE</i> <i class="tf">fact</i> (</span>
+<span id="L10" data-l="10">    id uuid <i class="tk">PRIMARY KEY</i> <i class="tk">DEFAULT</i> gen_random_uuid(),</span>
+<span id="L11" data-l="11">    workspace_id uuid <i class="tk">NOT NULL</i> <i class="tk">REFERENCES</i> workspace(id) <i class="tk">ON DELETE CASCADE</i>,</span>
+<span id="L12" data-l="12">    source_id uuid <i class="tk">NOT NULL</i> <i class="tk">REFERENCES</i> source(id) <i class="tk">ON DELETE CASCADE</i>,</span>
+<span id="L13" data-l="13">    <i class="tk">name</i> <i class="tk">text</i> <i class="tk">NOT NULL</i>,</span>
+<span id="L14" data-l="14">    <i class="tk">value</i> <i class="tk">text</i> <i class="tk">NOT NULL</i>,</span>
+<span id="L15" data-l="15" class="used">    snippet <i class="tk">text</i> <i class="tk">NOT NULL</i>,</span>
+<span id="L16" data-l="16">    review_status <i class="tk">text</i> <i class="tk">NOT NULL</i> <i class="tk">DEFAULT</i> <i class="ts">'pending'</i></span>
+<span id="L17" data-l="17">        <i class="tk">CHECK</i> (review_status <i class="tk">IN</i> (<i class="ts">'pending'</i>, <i class="ts">'approved'</i>, <i class="ts">'rejected'</i>)),</span>
+<span id="L18" data-l="18">    release_from <i class="tk">integer</i>,</span>
+<span id="L19" data-l="19">    release_to <i class="tk">integer</i></span>
+<span id="L20" data-l="20">);</span>
+<span id="L21" data-l="21"><i class="tk">CREATE</i> <i class="tk">INDEX</i> <i class="tf">ix_fact_workspace</i> <i class="tk">ON</i> fact (workspace_id, review_status);</span>
+<span id="L22" data-l="22"></span>
+<span id="L23" data-l="23"><i class="tk">CREATE</i> <i class="tk">TABLE</i> <i class="tf">agent_version</i> (</span>
+<span id="L24" data-l="24">    id uuid <i class="tk">PRIMARY KEY</i> <i class="tk">DEFAULT</i> gen_random_uuid(),</span>
+<span id="L25" data-l="25">    workspace_id uuid <i class="tk">NOT NULL</i> <i class="tk">REFERENCES</i> workspace(id) <i class="tk">ON DELETE CASCADE</i>,</span>
+<span id="L26" data-l="26">    <i class="tk">number</i> <i class="tk">integer</i> <i class="tk">NOT NULL</i>,</span>
+<span id="L27" data-l="27">    release <i class="tk">integer</i> <i class="tk">NOT NULL</i>,</span>
+<span id="L28" data-l="28">    <i class="tk">status</i> <i class="tk">text</i> <i class="tk">NOT NULL</i> <i class="tk">DEFAULT</i> <i class="ts">'draft'</i></span>
+<span id="L29" data-l="29">        <i class="tk">CHECK</i> (<i class="tk">status</i> <i class="tk">IN</i> (<i class="ts">'draft'</i>, <i class="ts">'needs_fixes'</i>, <i class="ts">'ready'</i>, <i class="ts">'live'</i>, <i class="ts">'retired'</i>)),</span>
+<span id="L30" data-l="30">    <i class="tk">UNIQUE</i> (workspace_id, <i class="tk">number</i>)</span>
+<span id="L31" data-l="31">);</span>
+<span id="L32" data-l="32"><i class="tc">-- The database itself refuses two live versions</i></span>
+<span id="L33" data-l="33" class="used"><i class="tk">CREATE</i> <i class="tk">UNIQUE INDEX</i> <i class="tf">uq_one_live</i> <i class="tk">ON</i> agent_version (workspace_id) <i class="tk">WHERE</i> <i class="tk">status</i> <i class="tk">=</i> <i class="ts">'live'</i>;</span>
+<span id="L34" data-l="34"></span>
+<span id="L35" data-l="35">DO $$</span>
+<span id="L36" data-l="36"><i class="tk">DECLARE</i> t <i class="tk">text</i>;</span>
+<span id="L37" data-l="37"><i class="tk">BEGIN</i></span>
+<span id="L38" data-l="38">    FOREACH t <i class="tk">IN</i> <i class="tk">ARRAY</i> <i class="tk">ARRAY</i>['fact', 'agent_version'] <i class="tk">LOOP</i></span>
+<span id="L39" data-l="39">        <i class="tk">EXECUTE</i> <i class="tf">format</i>(<i class="ts">'ALTER TABLE %I ENABLE ROW LEVEL SECURITY'</i>, t);</span>
+<span id="L40" data-l="40">        <i class="tk">EXECUTE</i> <i class="tf">format</i>(<i class="ts">'ALTER TABLE %I FORCE ROW LEVEL SECURITY'</i>, t);</span>
+<span id="L41" data-l="41">        <i class="tk">EXECUTE</i> <i class="tf">format</i>(<i class="ts">'CREATE POLICY own_rows ON %I</i></span>
+<span id="L42" data-l="42"><i class="ts">            USING (workspace_id = NULLIF(current_setting(''app.workspace_id'', true), '''')::uuid)</i></span>
+<span id="L43" data-l="43"><i class="ts">            WITH CHECK (workspace_id = NULLIF(current_setting(''app.workspace_id'', true), '''')::uuid)'</i>, t);</span>
+<span id="L44" data-l="44">    <i class="tk">END</i> <i class="tk">LOOP</i>;</span>
+<span id="L45" data-l="45"><i class="tk">END</i> $$;</span>
+<span id="L46" data-l="46"></span>
+<span id="L47" data-l="47"><i class="tc">-- A saved version never changes: the app may only move its status</i></span>
+<span id="L48" data-l="48"><i class="tk">REVOKE</i> <i class="tk">UPDATE</i>, <i class="tk">DELETE</i> <i class="tk">ON</i> agent_version <i class="tk">FROM</i> app;</span>
+<span id="L49" data-l="49"><i class="tk">GRANT</i> <i class="tk">UPDATE</i> (<i class="tk">status</i>) <i class="tk">ON</i> agent_version <i class="tk">TO</i> app;</span>15:[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$21"}}]}]]
+16:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+17:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+18:["$","$L22",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+20:true
+9:300
+23:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"

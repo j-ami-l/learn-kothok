@@ -1,0 +1,151 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[64565,["$d","$e","$f"],"DocumentView"]
+1a:"ViewportBoundary"
+1b:I[1453,["$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T1375,<span id="L1" data-l="1"># F&lt;id&gt;: &lt;Feature name&gt;, Design</span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3">**Version:** 0.1 · **Date:** YYYY-MM-DD · **Owner:** &lt;member&gt; · **Reviewers:** &lt;other two&gt; · **Status:** Draft | In review | Accepted | Implemented</span>
+<span id="L4" data-l="4"></span>
+<span id="L5" data-l="5">## 1. Summary</span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7">&lt;Two or three sentences: what this feature does and for whom.&gt;</span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9">## 2. Requirements covered</span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11">| ID | Requirement (short) |</span>
+<span id="L12" data-l="12">|---|---|</span>
+<span id="L13" data-l="13">| FR-x.xx | |</span>
+<span id="L14" data-l="14">| NFR-x-xx | |</span>
+<span id="L15" data-l="15"></span>
+<span id="L16" data-l="16">**Out of scope:** &lt;what this feature deliberately does not do&gt;</span>
+<span id="L17" data-l="17"></span>
+<span id="L18" data-l="18">## 3. User flow</span>
+<span id="L19" data-l="19"></span>
+<span id="L20" data-l="20">&lt;Steps from the user's point of view, including the UI pages involved (Bangla/English).&gt;</span>
+<span id="L21" data-l="21"></span>
+<span id="L22" data-l="22">## 4. API contract</span>
+<span id="L23" data-l="23"></span>
+<span id="L24" data-l="24">| Method | Path | Request | Response | Auth / role |</span>
+<span id="L25" data-l="25">|---|---|---|---|---|</span>
+<span id="L26" data-l="26">| POST | `/api/v1/...` | `XCreate` | `XRead` | owner, staff |</span>
+<span id="L27" data-l="27"></span>
+<span id="L28" data-l="28">&lt;Pydantic schema sketches if not obvious. Error codes this feature can return.&gt;</span>
+<span id="L29" data-l="29"></span>
+<span id="L30" data-l="30">## 5. Data model changes</span>
+<span id="L31" data-l="31"></span>
+<span id="L32" data-l="32">```mermaid</span>
+<span id="L33" data-l="33">erDiagram</span>
+<span id="L34" data-l="34">    WORKSPACE ||--o{ NEW_TABLE : has</span>
+<span id="L35" data-l="35">```</span>
+<span id="L36" data-l="36"></span>
+<span id="L37" data-l="37">- New/changed tables and columns</span>
+<span id="L38" data-l="38">- `workspace_id` + RLS policy: &lt;confirm&gt;</span>
+<span id="L39" data-l="39">- Indexes</span>
+<span id="L40" data-l="40">- Migration name</span>
+<span id="L41" data-l="41"></span>
+<span id="L42" data-l="42">## 6. Behaviour</span>
+<span id="L43" data-l="43"></span>
+<span id="L44" data-l="44">```mermaid</span>
+<span id="L45" data-l="45">sequenceDiagram</span>
+<span id="L46" data-l="46">    participant U as User</span>
+<span id="L47" data-l="47">    participant A as api</span>
+<span id="L48" data-l="48">    U-&gt;&gt;A: ...</span>
+<span id="L49" data-l="49">```</span>
+<span id="L50" data-l="50"></span>
+<span id="L51" data-l="51">&lt;State diagram if the feature has a lifecycle (stateDiagram-v2).&gt;</span>
+<span id="L52" data-l="52"></span>
+<span id="L53" data-l="53">## 7. Jobs and processes</span>
+<span id="L54" data-l="54"></span>
+<span id="L55" data-l="55">&lt;Which work runs in api / worker / voice-agent; queue names; idempotency; progress reporting.&gt;</span>
+<span id="L56" data-l="56"></span>
+<span id="L57" data-l="57">## 8. Edge cases and failures</span>
+<span id="L58" data-l="58"></span>
+<span id="L59" data-l="59">| Case | Behaviour |</span>
+<span id="L60" data-l="60">|---|---|</span>
+<span id="L61" data-l="61">| | |</span>
+<span id="L62" data-l="62"></span>
+<span id="L63" data-l="63">## 9. Security and tenant isolation</span>
+<span id="L64" data-l="64"></span>
+<span id="L65" data-l="65">&lt;Trust boundaries, untrusted input, permission checks, isolation test plan.&gt;</span>
+<span id="L66" data-l="66"></span>
+<span id="L67" data-l="67">## 10. Latency impact</span>
+<span id="L68" data-l="68"></span>
+<span id="L69" data-l="69">&lt;Does this touch the hot path? Expected time per step; Langfuse spans added.&gt;</span>
+<span id="L70" data-l="70"></span>
+<span id="L71" data-l="71">## 11. Dependencies and stubs</span>
+<span id="L72" data-l="72"></span>
+<span id="L73" data-l="73">- Depends on: &lt;features, interfaces&gt;</span>
+<span id="L74" data-l="74">- Stub/seed data used until dependencies are ready:</span>
+<span id="L75" data-l="75">- Provides to others: &lt;interfaces, stubs&gt;</span>
+<span id="L76" data-l="76"></span>
+<span id="L77" data-l="77">## 12. Test plan</span>
+<span id="L78" data-l="78"></span>
+<span id="L79" data-l="79">| Level | What |</span>
+<span id="L80" data-l="80">|---|---|</span>
+<span id="L81" data-l="81">| Unit | |</span>
+<span id="L82" data-l="82">| API | |</span>
+<span id="L83" data-l="83">| Isolation | |</span>
+<span id="L84" data-l="84">| Verification scenarios | |</span>
+<span id="L85" data-l="85">| Frontend / E2E | |</span>
+<span id="L86" data-l="86"></span>
+<span id="L87" data-l="87">## 13. Open questions</span>
+<span id="L88" data-l="88"></span>
+<span id="L89" data-l="89">- [ ]</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","div",null,{"className":"reading","children":[["$","article",null,{"children":[["$","p",null,{"className":"where path","children":"kothok/docs/templates/design-doc.md"}],["$","$L11",null,{"read":"Read","raw":"Raw text","source":[false,["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]],"children":"$L13"}],"$L14"]}],"$L15"]}]],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/docs/templates/design-doc-md","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"design-doc.md · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/docs/templates/design-doc.md"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/templates/design-doc-md/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/templates/design-doc-md/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/docs/templates/design-doc-md/"}],["$","meta","5",{"property":"og:title","content":"design-doc.md"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/docs/templates/design-doc.md"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/templates/design-doc-md/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"design-doc.md"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/docs/templates/design-doc.md"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"lfW25zm14Lmi4-rPI6Xy8"}
+38:I[82157,["$d","$e","$f"],"SiteLink"]
+39:I[71746,["$d","$e","$f"],"OnThisPage"]
+3a:I[1453,["$4"],"OutletBoundary"]
+13:["$","div",null,{"className":"doc","lang":"en","children":[false,"$undefined",["$","details",null,{"className":"toc","children":[["$","summary",null,{"children":"On this page"}],["$","ul",null,{"children":[["$","li","1-summary",{"children":["$","a",null,{"href":"#1-summary","children":"1. Summary"}]}],["$","li","2-requirements-covered",{"children":["$","a",null,{"href":"#2-requirements-covered","children":"2. Requirements covered"}]}],["$","li","3-user-flow",{"children":["$","a",null,{"href":"#3-user-flow","children":"3. User flow"}]}],["$","li","4-api-contract",{"children":["$","a",null,{"href":"#4-api-contract","children":"4. API contract"}]}],["$","li","5-data-model-changes",{"children":["$","a",null,{"href":"#5-data-model-changes","children":"5. Data model changes"}]}],["$","li","6-behaviour",{"children":["$","a",null,{"href":"#6-behaviour","children":"6. Behaviour"}]}],["$","li","7-jobs-and-processes",{"children":["$","a",null,{"href":"#7-jobs-and-processes","children":"7. Jobs and processes"}]}],["$","li","8-edge-cases-and-failures",{"children":["$","a",null,{"href":"#8-edge-cases-and-failures","children":"8. Edge cases and failures"}]}],["$","li","9-security-and-tenant-isolation",{"children":["$","a",null,{"href":"#9-security-and-tenant-isolation","children":"9. Security and tenant isolation"}]}],["$","li","10-latency-impact",{"children":["$","a",null,{"href":"#10-latency-impact","children":"10. Latency impact"}]}],["$","li","11-dependencies-and-stubs",{"children":["$","a",null,{"href":"#11-dependencies-and-stubs","children":"11. Dependencies and stubs"}]}],["$","li","12-test-plan",{"children":["$","a",null,{"href":"#12-test-plan","children":"12. Test plan"}]}],["$","li","13-open-questions",{"children":["$","a",null,{"href":"#13-open-questions","children":"13. Open questions"}]}]]}]]}],[["$","$3","0",{"children":[["$","$3","0",{"children":["$","h1",null,{"id":"f--design","children":[["$","$3","0",{"children":"F"}],["$","$3","1",{"children":"<id>"}],["$","$3","2",{"children":": "}],["$","$3","3",{"children":"<Feature name>"}],["$","$3","4",{"children":", Design"}]]}]}],["$","$3","1",{"children":["$","p",null,{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Version:"}]]}],["$","$3","1",{"children":" 0.1 · "}],["$","strong","2",{"children":[["$","$3","0",{"children":"Date:"}]]}],["$","$3","3",{"children":" YYYY-MM-DD · "}],["$","strong","4",{"children":[["$","$3","0",{"children":"Owner:"}]]}],["$","$3","5",{"children":" "}],["$","$3","6",{"children":"<member>"}],["$","$3","7",{"children":" · "}],["$","strong","8",{"children":[["$","$3","0",{"children":"Reviewers:"}]]}],["$","$3","9",{"children":" "}],["$","$3","10",{"children":"<other two>"}],["$","$3","11",{"children":" · "}],["$","strong","12",{"children":[["$","$3","0",{"children":"Status:"}]]}],["$","$3","13",{"children":" Draft | In review | Accepted | Implemented"}]]}]}],["$","$3","2",{"children":["$","h2",null,{"id":"1-summary","children":[["$","$3","0",{"children":"1. Summary"}]]}]}],["$","$3","3",{"children":["$","p",null,{"children":"<Two or three sentences: what this feature does and for whom.>"}]}],["$","$3","4",{"children":["$","h2",null,{"id":"2-requirements-covered","children":[["$","$3","0",{"children":"2. Requirements covered"}]]}]}],["$","$3","5",{"children":["$","div",null,{"className":"table","tabIndex":0,"role":"region","aria-label":"Table","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"scope":"col","children":[["$","$3","0",{"children":"ID"}]]}],["$","th","1",{"scope":"col","children":[["$","$3","0",{"children":"Requirement (short)"}]]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"FR-x.xx"}]]}],["$","td","1",{"children":[]}]]}],["$","tr","1",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"NFR-x-xx"}]]}],["$","td","1",{"children":[]}]]}]]}]]}]}]}],["$","$3","6",{"children":["$","p",null,{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Out of scope:"}]]}],["$","$3","1",{"children":" "}],["$","$3","2",{"children":"<what this feature deliberately does not do>"}]]}]}],["$","$3","7",{"children":["$","h2",null,{"id":"3-user-flow","children":[["$","$3","0",{"children":"3. User flow"}]]}]}],["$","$3","8",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"<Steps from the user's point of view, including the UI pages involved (Bangla/English).>"}]]}]}],["$","$3","9",{"children":["$","h2",null,{"id":"4-api-contract","children":[["$","$3","0",{"children":"4. API contract"}]]}]}],["$","$3","10",{"children":["$","div",null,{"className":"table","tabIndex":0,"role":"region","aria-label":"Table","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"scope":"col","children":[["$","$3","0",{"children":"Method"}]]}],["$","th","1",{"scope":"col","children":[["$","$3","0",{"children":"Path"}]]}],["$","th","2",{"scope":"col","children":[["$","$3","0",{"children":"Request"}]]}],["$","th","3",{"scope":"col","children":[["$","$3","0",{"children":"Response"}]]}],"$L21"]}]}],"$L22"]}]}]}],"$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35","$L36","$L37"]}]]]}]
+14:[null,["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","d5",{"children":[["$","$L38",null,{"href":"/en/deep-dives/d5-how-we-keep-the-design-documents/","children":"How we keep the design documents"}],["$","small",null,{"children":"Deep dives"}]]}]]}]]}]}]]
+15:["$","$L39",null,{"heads":[{"id":"1-summary","text":"1. Summary"},{"id":"2-requirements-covered","text":"2. Requirements covered"},{"id":"3-user-flow","text":"3. User flow"},{"id":"4-api-contract","text":"4. API contract"},{"id":"5-data-model-changes","text":"5. Data model changes"},{"id":"6-behaviour","text":"6. Behaviour"},{"id":"7-jobs-and-processes","text":"7. Jobs and processes"},{"id":"8-edge-cases-and-failures","text":"8. Edge cases and failures"},{"id":"9-security-and-tenant-isolation","text":"9. Security and tenant isolation"},{"id":"10-latency-impact","text":"10. Latency impact"},{"id":"11-dependencies-and-stubs","text":"11. Dependencies and stubs"},{"id":"12-test-plan","text":"12. Test plan"},{"id":"13-open-questions","text":"13. Open questions"}],"label":"On this page"}]
+16:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+17:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+18:["$","$L3a",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@3b"}]}]
+20:true
+3c:I[81954,["$d","$e","$f"],"Mermaid"]
+9:300
+21:["$","th","4",{"scope":"col","children":[["$","$3","0",{"children":"Auth / role"}]]}]
+22:["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"POST"}]]}],["$","td","1",{"children":[["$","code","0",{"children":"/api/v1/..."}]]}],["$","td","2",{"children":[["$","code","0",{"children":"XCreate"}]]}],["$","td","3",{"children":[["$","code","0",{"children":"XRead"}]]}],["$","td","4",{"children":[["$","$3","0",{"children":"owner, staff"}]]}]]}]]}]
+23:["$","$3","11",{"children":["$","p",null,{"children":"<Pydantic schema sketches if not obvious. Error codes this feature can return.>"}]}]
+24:["$","$3","12",{"children":["$","h2",null,{"id":"5-data-model-changes","children":[["$","$3","0",{"children":"5. Data model changes"}]]}]}]
+25:["$","$3","13",{"children":["$","$L3c",null,{"source":"erDiagram\n    WORKSPACE ||--o{ NEW_TABLE : has","x":{"site":"Learn Kothok","tagline":"How a verified AI voice and chat agent is built, from zero to deep.","skip":"Skip to the lesson","menu":"Lessons","menuLabel":"All lessons","search":"Search","searchLabel":"Search all lessons","searchHint":"Try: cache, RLS, bundle","searchNone":"Nothing found. Try one shorter word, for example “cache”.","searchFail":"The search could not be loaded. Check your connection and open it again.","loading":"Loading…","theme":"Light / dark","themeLabel":"Change light or dark colours","otherLang":"বাংলা","start":"Start","lessons":"Lessons","guides":"Tool guides: zero to deep","deep-dives":"Deep dives","reference":"Reference","road":"The beginner's road","startHere":"Start here","labs":"Do the labs","nextOnRoad":"Next on the beginner's road","sameTopic":"In the same topic","pictures":"All pictures","files":"Map of the files","part":"Part","lessonOf":"Lesson {n} of {all}, {group}","onlyEnglish":"","onPage":"On this page","done":"Mark this lesson as finished","doneYes":"✓ Finished (click to undo)","of":"{a} of {b}","pager":"Next and previous","stageNo":"Stage {n}","plain":"The same picture as text","scroll":"Diagram, can be scrolled","play":"Play","pause":"Pause","again":"Play again","back":"Back","next":"Next","step":"Step {a} of {b}","steps":"{a} steps","oneStep":"1 step","press":"Press Play to watch it, or Next to go step by step.","speed":"Speed","copy":"Copy","copied":"Copied","selected":"Selected","openLesson":"Open its lesson","openFile":"Open the full file","example":"example file","valuesNow":"The values now","onlyFile":"All the code of this file that the walk uses. Click the box again to go on.","fileMap":"Map of the files","backTo":"← Back to: ","allFiles":"← All files","fileNote":"A file of the project, copied when this website was built","explainedIn":"Explained in","calls":"This file uses","calledBy":"Used by","nobody":"nothing in our examples","seeWalk":"see it step by step","readView":"Read","rawView":"Raw text","drawing":"Drawing the diagram…","linesUsed":"Yellow lines are explained in a lesson.","continue":"Continue:","kinds":{"knowledge":"knowledge","people":"people","program":"our programs","ai":"AI models","good":"✓ checked, good","stop":"✕ stop or warning"},"levels":{"basic":"basic","medium":"medium","deep":"deep"}}}]}]
+26:["$","$3","14",{"children":["$","ul",null,{"children":[["$","li","0",{"children":[[["$","$3","0",{"children":"New/changed tables and columns"}]],[]]}],["$","li","1",{"children":[[["$","code","0",{"children":"workspace_id"}],["$","$3","1",{"children":" + RLS policy: "}],["$","$3","2",{"children":"<confirm>"}]],[]]}],["$","li","2",{"children":[[["$","$3","0",{"children":"Indexes"}]],[]]}],["$","li","3",{"children":[[["$","$3","0",{"children":"Migration name"}]],[]]}]]}]}]
+27:["$","$3","15",{"children":["$","h2",null,{"id":"6-behaviour","children":[["$","$3","0",{"children":"6. Behaviour"}]]}]}]
+28:["$","$3","16",{"children":["$","$L3c",null,{"source":"sequenceDiagram\n    participant U as User\n    participant A as api\n    U->>A: ...","x":"$25:props:children:props:x"}]}]
+29:["$","$3","17",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"<State diagram if the feature has a lifecycle (stateDiagram-v2).>"}]]}]}]
+2a:["$","$3","18",{"children":["$","h2",null,{"id":"7-jobs-and-processes","children":[["$","$3","0",{"children":"7. Jobs and processes"}]]}]}]
+2b:["$","$3","19",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"<Which work runs in api / worker / voice-agent; queue names; idempotency; progress reporting.>"}]]}]}]
+2c:["$","$3","20",{"children":["$","h2",null,{"id":"8-edge-cases-and-failures","children":[["$","$3","0",{"children":"8. Edge cases and failures"}]]}]}]
+2d:["$","$3","21",{"children":["$","div",null,{"className":"table","tabIndex":0,"role":"region","aria-label":"Table","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"scope":"col","children":[["$","$3","0",{"children":"Case"}]]}],["$","th","1",{"scope":"col","children":[["$","$3","0",{"children":"Behaviour"}]]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":[]}],["$","td","1",{"children":[]}]]}]]}]]}]}]}]
+2e:["$","$3","22",{"children":["$","h2",null,{"id":"9-security-and-tenant-isolation","children":[["$","$3","0",{"children":"9. Security and tenant isolation"}]]}]}]
+2f:["$","$3","23",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"<Trust boundaries, untrusted input, permission checks, isolation test plan.>"}]]}]}]
+30:["$","$3","24",{"children":["$","h2",null,{"id":"10-latency-impact","children":[["$","$3","0",{"children":"10. Latency impact"}]]}]}]
+31:["$","$3","25",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"<Does this touch the hot path? Expected time per step; Langfuse spans added.>"}]]}]}]
+32:["$","$3","26",{"children":["$","h2",null,{"id":"11-dependencies-and-stubs","children":[["$","$3","0",{"children":"11. Dependencies and stubs"}]]}]}]
+33:["$","$3","27",{"children":["$","ul",null,{"children":[["$","li","0",{"children":[[["$","$3","0",{"children":"Depends on: <features, interfaces>"}]],[]]}],["$","li","1",{"children":[[["$","$3","0",{"children":"Stub/seed data used until dependencies are ready:"}]],[]]}],["$","li","2",{"children":[[["$","$3","0",{"children":"Provides to others: <interfaces, stubs>"}]],[]]}]]}]}]
+34:["$","$3","28",{"children":["$","h2",null,{"id":"12-test-plan","children":[["$","$3","0",{"children":"12. Test plan"}]]}]}]
+35:["$","$3","29",{"children":["$","div",null,{"className":"table","tabIndex":0,"role":"region","aria-label":"Table","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"scope":"col","children":[["$","$3","0",{"children":"Level"}]]}],["$","th","1",{"scope":"col","children":[["$","$3","0",{"children":"What"}]]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Unit"}]]}],["$","td","1",{"children":[]}]]}],["$","tr","1",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"API"}]]}],["$","td","1",{"children":[]}]]}],["$","tr","2",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Isolation"}]]}],["$","td","1",{"children":[]}]]}],["$","tr","3",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Verification scenarios"}]]}],["$","td","1",{"children":[]}]]}],["$","tr","4",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Frontend / E2E"}]]}],["$","td","1",{"children":[]}]]}]]}]]}]}]}]
+36:["$","$3","30",{"children":["$","h2",null,{"id":"13-open-questions","children":[["$","$3","0",{"children":"13. Open questions"}]]}]}]
+37:["$","$3","31",{"children":["$","ul",null,{"children":[["$","li","0",{"children":[[["$","$3","0",{"children":"[ ]"}]],[]]}]]}]}]
+3b:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"

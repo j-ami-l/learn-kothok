@@ -1,0 +1,64 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[64565,["$d","$e","$f"],"DocumentView"]
+1a:"ViewportBoundary"
+1b:I[1453,["$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T860,<span id="L1" data-l="1"># ADR-0012: Reranker in chat and voice, with skip rule and timeout</span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3">**Status:** Proposed (team review pending) · **Date:** 2026-12-02  </span>
+<span id="L4" data-l="4">**Deciders:** Md Hasan Jamil (proposer); to be accepted by `@j-ami-l`, `@cmidul`, `@islamrahat`  </span>
+<span id="L5" data-l="5">**Related:** SRS FR-4.05, NFR-P-01</span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7">## Context</span>
+<span id="L8" data-l="8">A reranker improves which chunks reach the LLM but costs ~50–300 ms, especially on a small shared CPU. The team chose to use it in voice as well as chat.</span>
+<span id="L9" data-l="9"></span>
+<span id="L10" data-l="10">## Decision</span>
+<span id="L11" data-l="11">Rerank the top 10 retrieved chunks in **both chat and voice**, but **skip** when the top result is clearly ahead, and stop at a **hard timeout** (default 120 ms), falling back to the RRF order. Cache and fact-lookup answers never reach the reranker.</span>
+<span id="L12" data-l="12"></span>
+<span id="L13" data-l="13">## Alternatives considered</span>
+<span id="L14" data-l="14">| Option | Pros | Cons |</span>
+<span id="L15" data-l="15">|---|---|---|</span>
+<span id="L16" data-l="16">| **Both, guarded** | Better accuracy where it helps; bounded cost | Tuning needed |</span>
+<span id="L17" data-l="17">| Chat only | No voice latency risk | Voice answers less accurate |</span>
+<span id="L18" data-l="18">| Never | Fastest, simplest | Lower retrieval precision |</span>
+<span id="L19" data-l="19"></span>
+<span id="L20" data-l="20">## Consequences</span>
+<span id="L21" data-l="21">- **Positive:** accuracy without exceeding the voice budget.</span>
+<span id="L22" data-l="22">- **Negative:** on a small CPU, voice may skip often.</span>
+<span id="L23" data-l="23">- **Follow-up:** measure skip rate; reconsider for voice if it rarely helps.</span>
+<span id="L24" data-l="24"></span>
+<span id="L25" data-l="25">## Verification</span>
+<span id="L26" data-l="26">Rerank span p95 ≤ 120 ms; skip rate and accuracy delta reported weekly.</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","div",null,{"className":"reading","children":[["$","article",null,{"children":[["$","p",null,{"className":"where path","children":"kothok/docs/03-decisions/adr/0012-reranker-with-skip-and-timeout.md"}],["$","$L11",null,{"read":"Read","raw":"Raw text","source":[false,["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]],"children":["$","div",null,{"className":"doc","lang":"en","children":[false,"$undefined",["$","details",null,{"className":"toc","children":[["$","summary",null,{"children":"On this page"}],["$","ul",null,{"children":[["$","li","context",{"children":["$","a",null,{"href":"#context","children":"Context"}]}],["$","li","decision",{"children":["$","a",null,{"href":"#decision","children":"Decision"}]}],["$","li","alternatives-considered",{"children":["$","a",null,{"href":"#alternatives-considered","children":"Alternatives considered"}]}],["$","li","consequences",{"children":["$","a",null,{"href":"#consequences","children":"Consequences"}]}],["$","li","verification",{"children":["$","a",null,{"href":"#verification","children":"Verification"}]}]]}]]}],["$L13"]]}]}],"$L14"]}],"$L15"]}]],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/docs/03-decisions/adr/0012-reranker-with-skip-and-timeout-md","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"0012-reranker-with-skip-and-timeout.md · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/docs/03-decisions/adr/0012-reranker-with-skip-and-timeout.md"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/03-decisions/adr/0012-reranker-with-skip-and-timeout-md/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/03-decisions/adr/0012-reranker-with-skip-and-timeout-md/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/docs/03-decisions/adr/0012-reranker-with-skip-and-timeout-md/"}],["$","meta","5",{"property":"og:title","content":"0012-reranker-with-skip-and-timeout.md"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/docs/03-decisions/adr/0012-reranker-with-skip-and-timeout.md"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/03-decisions/adr/0012-reranker-with-skip-and-timeout-md/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"0012-reranker-with-skip-and-timeout.md"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/docs/03-decisions/adr/0012-reranker-with-skip-and-timeout.md"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"lfW25zm14Lmi4-rPI6Xy8"}
+21:I[82157,["$d","$e","$f"],"SiteLink"]
+22:I[71746,["$d","$e","$f"],"OnThisPage"]
+23:I[1453,["$4"],"OutletBoundary"]
+13:["$","$3","0",{"children":[["$","$3","0",{"children":["$","h1",null,{"id":"adr-0012-reranker-in-chat-and-voice-with-skip-rule-and-timeout","children":[["$","$3","0",{"children":"ADR-0012: Reranker in chat and voice, with skip rule and timeout"}]]}]}],["$","$3","1",{"children":["$","p",null,{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Status:"}]]}],["$","$3","1",{"children":" Proposed (team review pending) · "}],["$","strong","2",{"children":[["$","$3","0",{"children":"Date:"}]]}],["$","$3","3",{"children":" 2026-12-02"}],["$","br","4",{}],["$","strong","5",{"children":[["$","$3","0",{"children":"Deciders:"}]]}],["$","$3","6",{"children":" Md Hasan Jamil (proposer); to be accepted by "}],["$","code","7",{"children":"@j-ami-l"}],["$","$3","8",{"children":", "}],["$","code","9",{"children":"@cmidul"}],["$","$3","10",{"children":", "}],["$","code","11",{"children":"@islamrahat"}],["$","br","12",{}],["$","strong","13",{"children":[["$","$3","0",{"children":"Related:"}]]}],["$","$3","14",{"children":" SRS FR-4.05, NFR-P-01"}]]}]}],["$","$3","2",{"children":["$","h2",null,{"id":"context","children":[["$","$3","0",{"children":"Context"}]]}]}],["$","$3","3",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"A reranker improves which chunks reach the LLM but costs ~50–300 ms, especially on a small shared CPU. The team chose to use it in voice as well as chat."}]]}]}],["$","$3","4",{"children":["$","h2",null,{"id":"decision","children":[["$","$3","0",{"children":"Decision"}]]}]}],["$","$3","5",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"Rerank the top 10 retrieved chunks in "}],["$","strong","1",{"children":[["$","$3","0",{"children":"both chat and voice"}]]}],["$","$3","2",{"children":", but "}],["$","strong","3",{"children":[["$","$3","0",{"children":"skip"}]]}],["$","$3","4",{"children":" when the top result is clearly ahead, and stop at a "}],["$","strong","5",{"children":[["$","$3","0",{"children":"hard timeout"}]]}],["$","$3","6",{"children":" (default 120 ms), falling back to the RRF order. Cache and fact-lookup answers never reach the reranker."}]]}]}],["$","$3","6",{"children":["$","h2",null,{"id":"alternatives-considered","children":[["$","$3","0",{"children":"Alternatives considered"}]]}]}],["$","$3","7",{"children":["$","div",null,{"className":"table","tabIndex":0,"role":"region","aria-label":"Table","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"scope":"col","children":[["$","$3","0",{"children":"Option"}]]}],["$","th","1",{"scope":"col","children":[["$","$3","0",{"children":"Pros"}]]}],["$","th","2",{"scope":"col","children":[["$","$3","0",{"children":"Cons"}]]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Both, guarded"}]]}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Better accuracy where it helps; bounded cost"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"Tuning needed"}]]}]]}],["$","tr","1",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Chat only"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"No voice latency risk"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"Voice answers less accurate"}]]}]]}],["$","tr","2",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Never"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Fastest, simplest"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"Lower retrieval precision"}]]}]]}]]}]]}]}]}],["$","$3","8",{"children":["$","h2",null,{"id":"consequences","children":[["$","$3","0",{"children":"Consequences"}]]}]}],["$","$3","9",{"children":["$","ul",null,{"children":[["$","li","0",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Positive:"}]]}],["$","$3","1",{"children":" accuracy without exceeding the voice budget."}]],[]]}],["$","li","1",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Negative:"}]]}],["$","$3","1",{"children":" on a small CPU, voice may skip often."}]],[]]}],["$","li","2",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Follow-up:"}]]}],["$","$3","1",{"children":" measure skip rate; reconsider for voice if it rarely helps."}]],[]]}]]}]}],["$","$3","10",{"children":["$","h2",null,{"id":"verification","children":[["$","$3","0",{"children":"Verification"}]]}]}],["$","$3","11",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"Rerank span p95 ≤ 120 ms; skip rate and accuracy delta reported weekly."}]]}]}]]}]
+14:[null,["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","28",{"children":[["$","$L21",null,{"href":"/en/lessons/28-cache-facts-rerank/","children":"Cache, fact lookup, reranker"}],["$","small",null,{"children":"Part 6: Latency"}]]}]]}]]}]}]]
+15:["$","$L22",null,{"heads":[{"id":"context","text":"Context"},{"id":"decision","text":"Decision"},{"id":"alternatives-considered","text":"Alternatives considered"},{"id":"consequences","text":"Consequences"},{"id":"verification","text":"Verification"}],"label":"On this page"}]
+16:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+17:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+18:["$","$L23",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@24"}]}]
+20:true
+9:300
+24:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"

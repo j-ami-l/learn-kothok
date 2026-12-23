@@ -1,0 +1,7 @@
+:HL["/learn-kothok/_next/static/chunks/0d019r6cg_7ky.css","style"]
+:HC["/",""]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/mini-kothok/app/static/widget-js","s":[]},"h":131168,"c":"$Q4"}]]
+2:[["children",{"s":"files","h":262208,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"b":"lfW25zm14Lmi4-rPI6Xy8","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

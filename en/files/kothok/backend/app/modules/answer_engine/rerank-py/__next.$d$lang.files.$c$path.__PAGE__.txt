@@ -1,0 +1,156 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T2fa3,<span id="L1" data-l="1"><i class="tc">"""Conditional reranker with clear-winner skip and timeout fallback (F4-6, FR-4.05, ADR-0012)."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">from</i> <i class="tn">__future__</i> <i class="tk">import</i> annotations</span>
+<span id="L4" data-l="4"></span>
+<span id="L5" data-l="5"><i class="tk">import</i> asyncio</span>
+<span id="L6" data-l="6"><i class="tk">from</i> collections.abc <i class="tk">import</i> Sequence</span>
+<span id="L7" data-l="7"><i class="tk">from</i> dataclasses <i class="tk">import</i> dataclass</span>
+<span id="L8" data-l="8"><i class="tk">from</i> typing <i class="tk">import</i> Literal</span>
+<span id="L9" data-l="9"></span>
+<span id="L10" data-l="10"><i class="tk">from</i> app.core.logging <i class="tk">import</i> get_logger</span>
+<span id="L11" data-l="11"><i class="tk">from</i> app.modules.answer_engine.retrieval <i class="tk">import</i> RetrievedChunk</span>
+<span id="L12" data-l="12"><i class="tk">from</i> app.providers.base <i class="tk">import</i> ProviderError, ProviderTimeoutError, Reranker</span>
+<span id="L13" data-l="13"></span>
+<span id="L14" data-l="14">_logger <i class="tk">=</i> <i class="tf">get_logger</i>(<i class="tn">__name__</i>)</span>
+<span id="L15" data-l="15"></span>
+<span id="L16" data-l="16">DEFAULT_RERANK_TOP_N <i class="tk">=</i> <i class="tn">10</i></span>
+<span id="L17" data-l="17"><i class="tc">"""Maximum number of top RRF chunks sent to the reranker (ADR-0012)."""</i></span>
+<span id="L18" data-l="18"></span>
+<span id="L19" data-l="19">DEFAULT_CLEAR_WINNER_RATIO <i class="tk">=</i> <i class="tn">1.5</i></span>
+<span id="L20" data-l="20"><i class="tc">"""Skip reranking when top RRF score beats #2 by at least this ratio."""</i></span>
+<span id="L21" data-l="21"></span>
+<span id="L22" data-l="22">RerankStatus <i class="tk">=</i> Literal[</span>
+<span id="L23" data-l="23">    <i class="ts">"reranked"</i>,</span>
+<span id="L24" data-l="24">    <i class="ts">"skipped_single"</i>,</span>
+<span id="L25" data-l="25">    <i class="ts">"skipped_clear_winner"</i>,</span>
+<span id="L26" data-l="26">    <i class="ts">"timeout_fallback"</i>,</span>
+<span id="L27" data-l="27">    <i class="ts">"error_fallback"</i>,</span>
+<span id="L28" data-l="28">]</span>
+<span id="L29" data-l="29"></span>
+<span id="L30" data-l="30"></span>
+<span id="L31" data-l="31"><i class="tf">@dataclass</i>(frozen<i class="tk">=</i><i class="tn">True</i>, slots<i class="tk">=</i><i class="tn">True</i>)</span>
+<span id="L32" data-l="32"><i class="tk">class</i> <i class="tf">RerankResult</i>:</span>
+<span id="L33" data-l="33">    <i class="tc">"""Outcome of conditional reranking."""</i></span>
+<span id="L34" data-l="34"></span>
+<span id="L35" data-l="35">    chunks: list[RetrievedChunk]</span>
+<span id="L36" data-l="36">    status: RerankStatus</span>
+<span id="L37" data-l="37"></span>
+<span id="L38" data-l="38"></span>
+<span id="L39" data-l="39"><i class="tk">def</i> <i class="tf">is_clear_winner</i>(</span>
+<span id="L40" data-l="40">    chunks: Sequence[RetrievedChunk],</span>
+<span id="L41" data-l="41">    <i class="tk">*</i>,</span>
+<span id="L42" data-l="42">    ratio: <i class="tn">float</i> <i class="tk">=</i> DEFAULT_CLEAR_WINNER_RATIO,</span>
+<span id="L43" data-l="43">) -&gt; <i class="tn">bool</i>:</span>
+<span id="L44" data-l="44">    <i class="tc">"""Return True when &lt;= 1 chunk exists or the #1 RRF score clearly leads #2."""</i></span>
+<span id="L45" data-l="45">    <i class="tk">if</i> <i class="tf">len</i>(chunks) <i class="tk">&lt;=</i> <i class="tn">1</i>:</span>
+<span id="L46" data-l="46">        <i class="tk">return</i> <i class="tn">True</i></span>
+<span id="L47" data-l="47">    first <i class="tk">=</i> chunks[<i class="tn">0</i>].rrf_score</span>
+<span id="L48" data-l="48">    second <i class="tk">=</i> chunks[<i class="tn">1</i>].rrf_score</span>
+<span id="L49" data-l="49">    <i class="tk">if</i> second <i class="tk">&lt;=</i> <i class="tn">0.0</i>:</span>
+<span id="L50" data-l="50">        <i class="tk">return</i> first <i class="tk">&gt;</i> <i class="tn">0.0</i></span>
+<span id="L51" data-l="51">    <i class="tk">return</i> first <i class="tk">&gt;=</i> second <i class="tk">*</i> ratio</span>
+<span id="L52" data-l="52"></span>
+<span id="L53" data-l="53"></span>
+<span id="L54" data-l="54"><i class="tk">def</i> <i class="tf">_format_rerank_doc</i>(chunk: RetrievedChunk) -&gt; <i class="tn">str</i>:</span>
+<span id="L55" data-l="55">    <i class="tc">"""Include heading_path with content so short chunks keep section context."""</i></span>
+<span id="L56" data-l="56">    heading <i class="tk">=</i> chunk.heading_path.<i class="tf">strip</i>() <i class="tk">if</i> chunk.heading_path <i class="tk">else</i> <i class="ts">""</i></span>
+<span id="L57" data-l="57">    <i class="tk">if</i> heading:</span>
+<span id="L58" data-l="58">        <i class="tk">return</i> <i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>heading<i class="tn">}</i>\n<i class="tn">{</i>chunk.content<i class="tn">}</i><i class="ts">"</i></span>
+<span id="L59" data-l="59">    <i class="tk">return</i> chunk.content</span>
+<span id="L60" data-l="60"></span>
+<span id="L61" data-l="61"></span>
+<span id="L62" data-l="62" class="used"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">rerank_chunks</i>(</span>
+<span id="L63" data-l="63">    reranker: Reranker,</span>
+<span id="L64" data-l="64">    query: <i class="tn">str</i>,</span>
+<span id="L65" data-l="65">    chunks: Sequence[RetrievedChunk],</span>
+<span id="L66" data-l="66">    <i class="tk">*</i>,</span>
+<span id="L67" data-l="67">    timeout_ms: <i class="tn">int</i> <i class="tk">=</i> <i class="tn">120</i>,</span>
+<span id="L68" data-l="68">    top_n: <i class="tn">int</i> <i class="tk">=</i> DEFAULT_RERANK_TOP_N,</span>
+<span id="L69" data-l="69">    clear_winner_ratio: <i class="tn">float</i> <i class="tk">=</i> DEFAULT_CLEAR_WINNER_RATIO,</span>
+<span id="L70" data-l="70">) -&gt; RerankResult:</span>
+<span id="L71" data-l="71">    <i class="tc">"""Rerank top chunks within timeout_ms, falling back to RRF order on skip or timeout."""</i></span>
+<span id="L72" data-l="72">    <i class="tk">if</i> <i class="tf">len</i>(chunks) <i class="tk">&lt;=</i> <i class="tn">1</i>:</span>
+<span id="L73" data-l="73">        <i class="tk">return</i> <i class="tf">RerankResult</i>(chunks<i class="tk">=</i><i class="tn">list</i>(chunks), status<i class="tk">=</i><i class="ts">"skipped_single"</i>)</span>
+<span id="L74" data-l="74">    <i class="tk">if</i> <i class="tf">is_clear_winner</i>(chunks, ratio<i class="tk">=</i>clear_winner_ratio):</span>
+<span id="L75" data-l="75">        <i class="tk">return</i> <i class="tf">RerankResult</i>(chunks<i class="tk">=</i><i class="tn">list</i>(chunks), status<i class="tk">=</i><i class="ts">"skipped_clear_winner"</i>)</span>
+<span id="L76" data-l="76">    <i class="tk">if</i> timeout_ms <i class="tk">&lt;=</i> <i class="tn">0</i>:</span>
+<span id="L77" data-l="77">        <i class="tk">return</i> <i class="tf">RerankResult</i>(chunks<i class="tk">=</i><i class="tn">list</i>(chunks), status<i class="tk">=</i><i class="ts">"timeout_fallback"</i>)</span>
+<span id="L78" data-l="78"></span>
+<span id="L79" data-l="79">    candidates <i class="tk">=</i> <i class="tn">list</i>(chunks[:top_n])</span>
+<span id="L80" data-l="80">    rest <i class="tk">=</i> <i class="tn">list</i>(chunks[top_n:])</span>
+<span id="L81" data-l="81">    timeout_sec <i class="tk">=</i> timeout_ms <i class="tk">/</i> <i class="tn">1000.0</i></span>
+<span id="L82" data-l="82">    docs <i class="tk">=</i> [<i class="tf">_format_rerank_doc</i>(c) <i class="tk">for</i> c <i class="tk">in</i> candidates]</span>
+<span id="L83" data-l="83"></span>
+<span id="L84" data-l="84">    <i class="tk">try</i>:</span>
+<span id="L85" data-l="85">        scores <i class="tk">=</i> <i class="tk">await</i> asyncio.<i class="tf">wait_for</i>(</span>
+<span id="L86" data-l="86">            reranker.<i class="tf">rerank</i>(query, docs, timeout<i class="tk">=</i>timeout_sec),</span>
+<span id="L87" data-l="87">            timeout<i class="tk">=</i>timeout_sec,</span>
+<span id="L88" data-l="88">        )</span>
+<span id="L89" data-l="89" class="used">    <i class="tk">except</i> (<i class="tn">TimeoutError</i>, ProviderTimeoutError):</span>
+<span id="L90" data-l="90">        _logger.<i class="tf">warning</i>(</span>
+<span id="L91" data-l="91">            <i class="ts">"rerank_timeout_fallback"</i>,</span>
+<span id="L92" data-l="92">            timeout_ms<i class="tk">=</i>timeout_ms,</span>
+<span id="L93" data-l="93">            candidates<i class="tk">=</i><i class="tf">len</i>(candidates),</span>
+<span id="L94" data-l="94">        )</span>
+<span id="L95" data-l="95">        <i class="tk">return</i> <i class="tf">RerankResult</i>(chunks<i class="tk">=</i><i class="tn">list</i>(chunks), status<i class="tk">=</i><i class="ts">"timeout_fallback"</i>)</span>
+<span id="L96" data-l="96">    <i class="tk">except</i> ProviderError <i class="tk">as</i> exc:</span>
+<span id="L97" data-l="97">        _logger.<i class="tf">warning</i>(<i class="ts">"rerank_error_fallback"</i>, provider<i class="tk">=</i>exc.provider, error<i class="tk">=</i><i class="tn">str</i>(exc))</span>
+<span id="L98" data-l="98">        <i class="tk">return</i> <i class="tf">RerankResult</i>(chunks<i class="tk">=</i><i class="tn">list</i>(chunks), status<i class="tk">=</i><i class="ts">"error_fallback"</i>)</span>
+<span id="L99" data-l="99">    <i class="tk">except</i> <i class="tn">Exception</i> <i class="tk">as</i> exc:</span>
+<span id="L100" data-l="100">        _logger.<i class="tf">warning</i>(</span>
+<span id="L101" data-l="101">            <i class="ts">"rerank_unexpected_error_fallback"</i>,</span>
+<span id="L102" data-l="102">            error_type<i class="tk">=</i><i class="tn">type</i>(exc).<i class="tn">__name__</i>,</span>
+<span id="L103" data-l="103">            error<i class="tk">=</i><i class="tn">str</i>(exc),</span>
+<span id="L104" data-l="104">        )</span>
+<span id="L105" data-l="105">        <i class="tk">return</i> <i class="tf">RerankResult</i>(chunks<i class="tk">=</i><i class="tn">list</i>(chunks), status<i class="tk">=</i><i class="ts">"error_fallback"</i>)</span>
+<span id="L106" data-l="106"></span>
+<span id="L107" data-l="107">    <i class="tk">if</i> <i class="tf">len</i>(scores) <i class="tk">!=</i> <i class="tf">len</i>(candidates):</span>
+<span id="L108" data-l="108">        _logger.<i class="tf">warning</i>(</span>
+<span id="L109" data-l="109">            <i class="ts">"rerank_score_count_mismatch"</i>,</span>
+<span id="L110" data-l="110">            expected<i class="tk">=</i><i class="tf">len</i>(candidates),</span>
+<span id="L111" data-l="111">            got<i class="tk">=</i><i class="tf">len</i>(scores),</span>
+<span id="L112" data-l="112">        )</span>
+<span id="L113" data-l="113">        <i class="tk">return</i> <i class="tf">RerankResult</i>(chunks<i class="tk">=</i><i class="tn">list</i>(chunks), status<i class="tk">=</i><i class="ts">"error_fallback"</i>)</span>
+<span id="L114" data-l="114"></span>
+<span id="L115" data-l="115">    reordered <i class="tk">=</i> [</span>
+<span id="L116" data-l="116">        chunk</span>
+<span id="L117" data-l="117">        <i class="tk">for</i> _score, chunk <i class="tk">in</i> <i class="tf">sorted</i>(</span>
+<span id="L118" data-l="118">            <i class="tf">zip</i>(scores, candidates, strict<i class="tk">=</i><i class="tn">True</i>),</span>
+<span id="L119" data-l="119">            key<i class="tk">=lambda</i> item: (item[<i class="tn">0</i>], item[<i class="tn">1</i>].rrf_score),</span>
+<span id="L120" data-l="120">            reverse<i class="tk">=</i><i class="tn">True</i>,</span>
+<span id="L121" data-l="121">        )</span>
+<span id="L122" data-l="122">    ]</span>
+<span id="L123" data-l="123">    <i class="tk">return</i> <i class="tf">RerankResult</i>(chunks<i class="tk">=</i>[<i class="tk">*</i>reordered, <i class="tk">*</i>rest], status<i class="tk">=</i><i class="ts">"reranked"</i>)</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok/backend/app/modules/answer_engine/rerank.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"Used by"}],false,[["$","path","kothok/backend/app/modules/answer_engine/engine.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 54 350 54"}]],[],[["$","$L11","kothok/backend/app/modules/answer_engine/engine.py",{"href":"/en/files/kothok/backend/app/modules/answer_engine/engine-py/","aria-label":"kothok/backend/app/modules/answer_engine/engine.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"answer_engine/engine.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"answer_engine/rerank.py"}]]}],[]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/modules/answer_engine/engine.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/answer_engine/engine-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/answer_engine/engine.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/guides/g11-hybrid-search/#pic-w-g11","children":["see it step by step",": ","Search that finds: trigrams, hybrid and reranker"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","p",null,{"className":"note","children":"nothing in our examples"}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","28",{"children":[["$","$L11",null,{"href":"/en/lessons/28-cache-facts-rerank/","children":"Cache, fact lookup, reranker"}],["$","small",null,{"children":"Part 6: Latency"}]]}],["$","li","g11",{"children":[["$","$L11",null,{"href":"/en/guides/g11-hybrid-search/","children":"Search that finds: trigrams, hybrid and reranker"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/app/modules/answer_engine/rerank-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"rerank.py · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/answer_engine/rerank.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/rerank-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/rerank-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/app/modules/answer_engine/rerank-py/"}],["$","meta","5",{"property":"og:title","content":"rerank.py"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/answer_engine/rerank.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/rerank-py/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"rerank.py"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/answer_engine/rerank.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

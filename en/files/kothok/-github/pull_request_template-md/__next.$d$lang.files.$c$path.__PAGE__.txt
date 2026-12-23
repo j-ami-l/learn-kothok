@@ -1,0 +1,75 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[64565,["$d","$e","$f"],"DocumentView"]
+1a:"ViewportBoundary"
+1b:I[1453,["$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:Tae7,<span id="L1" data-l="1">&lt;!-- Title must be a Conventional Commit line, e.g. feat(sources): parse Bangla PDFs --&gt;</span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3">## What and why</span>
+<span id="L4" data-l="4"></span>
+<span id="L5" data-l="5">&lt;!-- What does this PR change, and why? One short paragraph. --&gt;</span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7">Closes #</span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9">## Feature and requirements</span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11">- Feature: F&lt;!-- id --&gt; – &lt;!-- name --&gt;</span>
+<span id="L12" data-l="12">- Requirements: &lt;!-- FR-x.xx, NFR-x-xx --&gt;</span>
+<span id="L13" data-l="13">- Design doc: &lt;!-- docs/04-design/F&lt;id&gt;-&lt;name&gt;.md --&gt;</span>
+<span id="L14" data-l="14"></span>
+<span id="L15" data-l="15">## How to test</span>
+<span id="L16" data-l="16"></span>
+<span id="L17" data-l="17">1. `make reset-db &amp;&amp; make up`</span>
+<span id="L18" data-l="18">2. &lt;!-- steps a reviewer can follow --&gt;</span>
+<span id="L19" data-l="19"></span>
+<span id="L20" data-l="20">**Not tested / known gaps:** &lt;!-- be honest; "none" if none --&gt;</span>
+<span id="L21" data-l="21"></span>
+<span id="L22" data-l="22">## Screenshots / recordings</span>
+<span id="L23" data-l="23"></span>
+<span id="L24" data-l="24">&lt;!-- Required for UI changes (show Bangla and English if text changed). Delete if not UI. --&gt;</span>
+<span id="L25" data-l="25"></span>
+<span id="L26" data-l="26">## Checklist</span>
+<span id="L27" data-l="27"></span>
+<span id="L28" data-l="28">- [ ] Rebased on latest `dev`; `make lint` and `make test` pass</span>
+<span id="L29" data-l="29">- [ ] Tests added/updated for every behaviour change</span>
+<span id="L30" data-l="30">- [ ] Touches business data → `workspace_id` + RLS policy + isolation test</span>
+<span id="L31" data-l="31">- [ ] DB changed → one migration, only one Alembic head</span>
+<span id="L32" data-l="32">- [ ] API changed → frontend client regenerated (`make api-client`)</span>
+<span id="L33" data-l="33">- [ ] Docs updated in this PR (design doc, diagrams, ERD, traceability, ADR if a decision was made)</span>
+<span id="L34" data-l="34">- [ ] New UI text has `bn` and `en` translations</span>
+<span id="L35" data-l="35">- [ ] Hot path touched (answer engine, chat WS, voice) → latency checked in Langfuse</span>
+<span id="L36" data-l="36">- [ ] No secrets, `.env`, real customer data, or large binaries</span>
+<span id="L37" data-l="37">- [ ] AI assistant used → I have read and understand every line</span>
+<span id="L38" data-l="38">- [ ] I made the commits myself; no `Co-Authored-By` AI lines or "Generated with …" lines in commits or this PR</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","div",null,{"className":"reading","children":[["$","article",null,{"children":[["$","p",null,{"className":"where path","children":"kothok/.github/pull_request_template.md"}],["$","$L11",null,{"read":"Read","raw":"Raw text","source":[false,["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]],"children":"$L13"}],"$L14"]}],"$L15"]}]],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/-github/pull_request_template-md","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"pull_request_template.md · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/.github/pull_request_template.md"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/-github/pull_request_template-md/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/-github/pull_request_template-md/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/-github/pull_request_template-md/"}],["$","meta","5",{"property":"og:title","content":"pull_request_template.md"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/.github/pull_request_template.md"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/-github/pull_request_template-md/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"pull_request_template.md"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/.github/pull_request_template.md"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"lfW25zm14Lmi4-rPI6Xy8"}
+21:I[71746,["$d","$e","$f"],"OnThisPage"]
+22:I[1453,["$4"],"OutletBoundary"]
+13:["$","div",null,{"className":"doc","lang":"en","children":[["$","h1",null,{"children":"pull_request_template.md"}],"$undefined",["$","details",null,{"className":"toc","children":[["$","summary",null,{"children":"On this page"}],["$","ul",null,{"children":[["$","li","what-and-why",{"children":["$","a",null,{"href":"#what-and-why","children":"What and why"}]}],["$","li","feature-and-requirements",{"children":["$","a",null,{"href":"#feature-and-requirements","children":"Feature and requirements"}]}],["$","li","how-to-test",{"children":["$","a",null,{"href":"#how-to-test","children":"How to test"}]}],["$","li","screenshots--recordings",{"children":["$","a",null,{"href":"#screenshots--recordings","children":"Screenshots / recordings"}]}],["$","li","checklist",{"children":["$","a",null,{"href":"#checklist","children":"Checklist"}]}]]}]]}],[["$","$3","0",{"children":[["$","$3","0",{"children":null}],["$","$3","1",{"children":["$","h2",null,{"id":"what-and-why","children":[["$","$3","0",{"children":"What and why"}]]}]}],["$","$3","2",{"children":null}],["$","$3","3",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"Closes #"}]]}]}],["$","$3","4",{"children":["$","h2",null,{"id":"feature-and-requirements","children":[["$","$3","0",{"children":"Feature and requirements"}]]}]}],["$","$3","5",{"children":["$","ul",null,{"children":[["$","li","0",{"children":[[["$","$3","0",{"children":"Feature: F"}],null,["$","$3","2",{"children":" – "}],null],[]]}],["$","li","1",{"children":[[["$","$3","0",{"children":"Requirements: "}],null],[]]}],["$","li","2",{"children":[[["$","$3","0",{"children":"Design doc: "}],null],[]]}]]}]}],["$","$3","6",{"children":["$","h2",null,{"id":"how-to-test","children":[["$","$3","0",{"children":"How to test"}]]}]}],["$","$3","7",{"children":["$","ol",null,{"children":[["$","li","0",{"children":[[["$","code","0",{"children":"make reset-db && make up"}]],[]]}],["$","li","1",{"children":[null,[["$","$3","0",{"children":null}]]]}]]}]}],["$","$3","8",{"children":["$","p",null,{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Not tested / known gaps:"}]]}],["$","$3","1",{"children":" "}],null]}]}],["$","$3","9",{"children":["$","h2",null,{"id":"screenshots--recordings","children":[["$","$3","0",{"children":"Screenshots / recordings"}]]}]}],["$","$3","10",{"children":null}],["$","$3","11",{"children":["$","h2",null,{"id":"checklist","children":[["$","$3","0",{"children":"Checklist"}]]}]}],["$","$3","12",{"children":["$","ul",null,{"children":[["$","li","0",{"className":"box","children":[[["$","$3","0",{"children":"Rebased on latest "}],["$","code","1",{"children":"dev"}],["$","$3","2",{"children":"; "}],["$","code","3",{"children":"make lint"}],["$","$3","4",{"children":" and "}],["$","code","5",{"children":"make test"}],["$","$3","6",{"children":" pass"}]],[]]}],["$","li","1",{"className":"box","children":[[["$","$3","0",{"children":"Tests added/updated for every behaviour change"}]],[]]}],["$","li","2",{"className":"box","children":[[["$","$3","0",{"children":"Touches business data → "}],["$","code","1",{"children":"workspace_id"}],["$","$3","2",{"children":" + RLS policy + isolation test"}]],[]]}],["$","li","3",{"className":"box","children":[[["$","$3","0",{"children":"DB changed → one migration, only one Alembic head"}]],[]]}],["$","li","4",{"className":"box","children":[[["$","$3","0",{"children":"API changed → frontend client regenerated ("}],["$","code","1",{"children":"make api-client"}],["$","$3","2",{"children":")"}]],[]]}],["$","li","5",{"className":"box","children":[[["$","$3","0",{"children":"Docs updated in this PR (design doc, diagrams, ERD, traceability, ADR if a decision was made)"}]],[]]}],["$","li","6",{"className":"box","children":[[["$","$3","0",{"children":"New UI text has "}],["$","code","1",{"children":"bn"}],["$","$3","2",{"children":" and "}],["$","code","3",{"children":"en"}],["$","$3","4",{"children":" translations"}]],[]]}],["$","li","7",{"className":"box","children":[[["$","$3","0",{"children":"Hot path touched (answer engine, chat WS, voice) → latency checked in Langfuse"}]],[]]}],["$","li","8",{"className":"box","children":[[["$","$3","0",{"children":"No secrets, "}],["$","code","1",{"children":".env"}],["$","$3","2",{"children":", real customer data, or large binaries"}]],[]]}],["$","li","9",{"className":"box","children":[[["$","$3","0",{"children":"AI assistant used → I have read and understand every line"}]],[]]}],["$","li","10",{"className":"box","children":[[["$","$3","0",{"children":"I made the commits myself; no "}],["$","code","1",{"children":"Co-Authored-By"}],["$","$3","2",{"children":" AI lines or \"Generated with …\" lines in commits or this PR"}]],[]]}]]}]}]]}]]]}]
+14:[null,false]
+15:["$","$L21",null,{"heads":[{"id":"what-and-why","text":"What and why"},{"id":"feature-and-requirements","text":"Feature and requirements"},{"id":"how-to-test","text":"How to test"},{"id":"screenshots--recordings","text":"Screenshots / recordings"},{"id":"checklist","text":"Checklist"}],"label":"On this page"}]
+16:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+17:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+18:["$","$L22",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+20:true
+9:300
+23:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"

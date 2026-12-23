@@ -1,0 +1,49 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+19:"ViewportBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"MetadataBoundary"
+1c:I[1453,["$4"],"$1b"]
+1d:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok/frontend/src/app/[locale]/(dashboard)/sources/page.tsx"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"যারা এই ফাইল ব্যবহার করে"}],["$","text",null,{"className":"elabel","x":821,"y":"16","children":"এই ফাইল যাদের ব্যবহার করে"}],[["$","path","kothok/frontend/src/components/DashboardShell.tsx",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 54 350 54"}]],[["$","path","kothok/frontend/src/components/SourcesManager.tsx",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 54C650 54 646 54 696 54"}]],[["$","$L11","kothok/frontend/src/components/DashboardShell.tsx",{"href":"/bn/files/kothok/frontend/src/components/DashboardShell-tsx/","aria-label":"kothok/frontend/src/components/DashboardShell.tsx","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"…mponents/DashboardShell.tsx"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"sources/page.tsx"}]]}],[["$","$L11","kothok/frontend/src/components/SourcesManager.tsx",{"href":"/bn/files/kothok/frontend/src/components/SourcesManager-tsx/","aria-label":"kothok/frontend/src/components/SourcesManager.tsx","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"…mponents/SourcesManager.tsx"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok/frontend/src/components/DashboardShell.tsx",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/frontend/src/components/DashboardShell-tsx/","children":["$","code",null,{"children":"kothok/frontend/src/components/DashboardShell.tsx"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/03-tour-of-finished-kothok/#pic-w-03","children":["ধাপে ধাপে দেখুন",": ","সম্পূর্ণ Kothok ঘুরে দেখা"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok/frontend/src/components/SourcesManager.tsx",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/frontend/src/components/SourcesManager-tsx/","children":["$","code",null,{"children":"kothok/frontend/src/components/SourcesManager.tsx"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/guides/g15-nextjs/#pic-w-g15","children":["ধাপে ধাপে দেখুন",": ","Next.js, দুই ভাষা আর Tailwind"]}]}]]}]]}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","03",{"children":[["$","$L11",null,{"href":"/bn/lessons/03-tour-of-finished-kothok/","children":"সম্পূর্ণ Kothok ঘুরে দেখা"}],["$","small",null,{"children":"পর্ব 0: পুরো ছবিটা"}]]}],["$","li","g15",{"children":[["$","$L11",null,{"href":"/bn/guides/g15-nextjs/","children":"Next.js, দুই ভাষা আর Tailwind"}],"$L12"]}]]}]]}]}]],["$L13","$L14"]]}]],["$L15","$L16"],"$L17"]}],"p":"$@18","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/frontend/src/app/%5Blocale%5D/(dashboard)/sources/page-tsx","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"page.tsx · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/frontend/src/app/[locale]/(dashboard)/sources/page.tsx"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/frontend/src/app/[locale]/(dashboard)/sources/page-tsx/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/frontend/src/app/[locale]/(dashboard)/sources/page-tsx/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/frontend/src/app/[locale]/(dashboard)/sources/page-tsx/"}],["$","meta","5",{"property":"og:title","content":"page.tsx"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/frontend/src/app/[locale]/(dashboard)/sources/page.tsx"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/frontend/src/app/[locale]/(dashboard)/sources/page-tsx/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"page.tsx"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/frontend/src/app/[locale]/(dashboard)/sources/page.tsx"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$9"}},"u":"$@1f","b":"lfW25zm14Lmi4-rPI6Xy8"}
+21:I[1453,["$4"],"OutletBoundary"]
+12:["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]
+13:["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}]
+20:T4ff,<span id="L1" data-l="1"><i class="tk">import</i> { setRequestLocale } <i class="tk">from</i> <i class="ts">"next-intl/server"</i>;</span>
+<span id="L2" data-l="2"><i class="tk">import</i> { SourcesManager } <i class="tk">from</i> <i class="ts">"@/components/SourcesManager"</i>;</span>
+<span id="L3" data-l="3"></span>
+<span id="L4" data-l="4"><i class="tk">type</i> <i class="tf">Props</i> <i class="tk">=</i> {</span>
+<span id="L5" data-l="5">  params<i class="tk">:</i> <i class="tf">Promise</i>&lt;{ locale<i class="tk">:</i> <i class="tn">string</i> }&gt;;</span>
+<span id="L6" data-l="6">};</span>
+<span id="L7" data-l="7"></span>
+<span id="L8" data-l="8" class="used"><i class="tk">export</i> <i class="tk">default</i> <i class="tk">async</i> <i class="tk">function</i> <i class="tf">SourcesPage</i>({ params }<i class="tk">:</i> <i class="tf">Props</i>) {</span>
+<span id="L9" data-l="9">  <i class="tk">const</i> { <i class="tn">locale</i> } <i class="tk">=</i> <i class="tk">await</i> params;</span>
+<span id="L10" data-l="10">  <i class="tf">setRequestLocale</i>(locale);</span>
+<span id="L11" data-l="11"></span>
+<span id="L12" data-l="12" class="used">  <i class="tk">return</i> &lt;<i class="tn">SourcesManager</i> /&gt;;</span>
+<span id="L13" data-l="13">}</span>14:["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$20"}}]}]
+15:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+16:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+17:["$","$L21",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@22"}]}]
+1f:true
+9:300
+22:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1e:"$undefined"
+18:"$undefined"

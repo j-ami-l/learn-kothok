@@ -1,0 +1,81 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T17ee,<span id="L1" data-l="1"><i class="tc">"""Text helpers: clean, chunk, and a toy embedding."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> hashlib</span>
+<span id="L4" data-l="4"><i class="tk">import</i> math</span>
+<span id="L5" data-l="5"><i class="tk">import</i> re</span>
+<span id="L6" data-l="6"><i class="tk">import</i> unicodedata</span>
+<span id="L7" data-l="7"></span>
+<span id="L8" data-l="8">DIMENSIONS <i class="tk">=</i> <i class="tn">256</i></span>
+<span id="L9" data-l="9"></span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11"><i class="tk">def</i> <i class="tf">clean</i>(text: <i class="tn">str</i>) -&gt; <i class="tn">str</i>:</span>
+<span id="L12" data-l="12">    <i class="tk">return</i> unicodedata.<i class="tf">normalize</i>(<i class="ts">"NFC"</i>, text).<i class="tf">strip</i>()</span>
+<span id="L13" data-l="13"></span>
+<span id="L14" data-l="14"></span>
+<span id="L15" data-l="15"><i class="tk">def</i> <i class="tf">content_hash</i>(value: <i class="tn">str</i>) -&gt; <i class="tn">str</i>:</span>
+<span id="L16" data-l="16">    <i class="tk">return</i> hashlib.<i class="tf">sha256</i>(<i class="tf">clean</i>(value).<i class="tf">encode</i>()).<i class="tf">hexdigest</i>()</span>
+<span id="L17" data-l="17"></span>
+<span id="L18" data-l="18"></span>
+<span id="L19" data-l="19"><i class="tk">def</i> <i class="tf">chunk</i>(title: <i class="tn">str</i>, body: <i class="tn">str</i>, max_chars: <i class="tn">int</i> <i class="tk">=</i> <i class="tn">400</i>) -&gt; list[<i class="tn">str</i>]:</span>
+<span id="L20" data-l="20">    <i class="tc">"""Join sentences until a chunk is full. The title is repeated in every chunk."""</i></span>
+<span id="L21" data-l="21">    sentences <i class="tk">=</i> [s.<i class="tf">strip</i>() <i class="tk">for</i> s <i class="tk">in</i> re.<i class="tf">split</i>(<i class="tk">r</i><i class="ts">"</i><i class="tk">(?&lt;=</i><i class="ts">[।.?!]</i><i class="tk">)</i><i class="tn">\s</i><i class="tk">+|</i><i class="ts">\n</i><i class="tk">+</i><i class="ts">"</i>, <i class="tf">clean</i>(body)) <i class="tk">if</i> s.<i class="tf">strip</i>()]</span>
+<span id="L22" data-l="22">    chunks: list[<i class="tn">str</i>] <i class="tk">=</i> []</span>
+<span id="L23" data-l="23">    current <i class="tk">=</i> <i class="ts">""</i></span>
+<span id="L24" data-l="24">    <i class="tk">for</i> sentence <i class="tk">in</i> sentences:</span>
+<span id="L25" data-l="25">        <i class="tk">if</i> current <i class="tk">and</i> <i class="tf">len</i>(current) <i class="tk">+</i> <i class="tf">len</i>(sentence) <i class="tk">+</i> <i class="tn">1</i> <i class="tk">&gt;</i> max_chars:</span>
+<span id="L26" data-l="26">            chunks.<i class="tf">append</i>(current)</span>
+<span id="L27" data-l="27">            current <i class="tk">=</i> sentence</span>
+<span id="L28" data-l="28">        <i class="tk">else</i>:</span>
+<span id="L29" data-l="29">            current <i class="tk">=</i> <i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>current<i class="tn">}</i>\n<i class="tn">{</i>sentence<i class="tn">}</i><i class="ts">"</i>.<i class="tf">strip</i>()</span>
+<span id="L30" data-l="30">    <i class="tk">if</i> current:</span>
+<span id="L31" data-l="31">        chunks.<i class="tf">append</i>(current)</span>
+<span id="L32" data-l="32">    <i class="tk">return</i> [<i class="tk">f</i><i class="ts">"</i><i class="tn">{</i><i class="tf">clean</i>(title)<i class="tn">}</i>\n<i class="tn">{</i>part<i class="tn">}</i><i class="ts">"</i> <i class="tk">for</i> part <i class="tk">in</i> chunks]</span>
+<span id="L33" data-l="33"></span>
+<span id="L34" data-l="34"></span>
+<span id="L35" data-l="35" class="used"><i class="tk">def</i> <i class="tf">embed</i>(text: <i class="tn">str</i>) -&gt; list[<i class="tn">float</i>]:</span>
+<span id="L36" data-l="36">    <i class="tc">"""Toy: count 3-letter pieces. A real model understands meaning, this only sees letters."""</i></span>
+<span id="L37" data-l="37">    vector <i class="tk">=</i> [<i class="tn">0.0</i>] <i class="tk">*</i> DIMENSIONS</span>
+<span id="L38" data-l="38">    <i class="tk">for</i> word <i class="tk">in</i> re.<i class="tf">findall</i>(<i class="tk">r</i><i class="ts">"[</i><i class="tn">\w</i><i class="ts">\u0980-\u09ff]</i><i class="tk">+</i><i class="ts">"</i>, <i class="tf">clean</i>(text).<i class="tf">casefold</i>()):</span>
+<span id="L39" data-l="39">        padded <i class="tk">=</i> <i class="tk">f</i><i class="ts">"  </i><i class="tn">{</i>word<i class="tn">}</i><i class="ts"> "</i></span>
+<span id="L40" data-l="40">        <i class="tk">for</i> i <i class="tk">in</i> <i class="tf">range</i>(<i class="tf">len</i>(padded) <i class="tk">-</i> <i class="tn">2</i>):</span>
+<span id="L41" data-l="41">            digest <i class="tk">=</i> hashlib.<i class="tf">md5</i>(padded[i : i <i class="tk">+</i> <i class="tn">3</i>].<i class="tf">encode</i>()).<i class="tf">digest</i>()</span>
+<span id="L42" data-l="42">            vector[digest[<i class="tn">0</i>]] <i class="tk">+=</i> <i class="tn">1.0</i></span>
+<span id="L43" data-l="43">    length <i class="tk">=</i> math.<i class="tf">sqrt</i>(<i class="tf">sum</i>(x <i class="tk">*</i> x <i class="tk">for</i> x <i class="tk">in</i> vector)) <i class="tk">or</i> <i class="tn">1.0</i></span>
+<span id="L44" data-l="44">    <i class="tk">return</i> [x <i class="tk">/</i> length <i class="tk">for</i> x <i class="tk">in</i> vector]</span>
+<span id="L45" data-l="45"></span>
+<span id="L46" data-l="46"></span>
+<span id="L47" data-l="47"><i class="tk">def</i> <i class="tf">vector_literal</i>(vector: list[<i class="tn">float</i>]) -&gt; <i class="tn">str</i>:</span>
+<span id="L48" data-l="48">    <i class="tk">return</i> <i class="ts">"["</i> <i class="tk">+</i> <i class="ts">","</i>.<i class="tf">join</i>(<i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>x<i class="tk">:.6f</i><i class="tn">}</i><i class="ts">"</i> <i class="tk">for</i> x <i class="tk">in</i> vector) <i class="tk">+</i> <i class="ts">"]"</i></span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok-learning/mini-kothok/app/text.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"যারা এই ফাইল ব্যবহার করে"}],false,[["$","path","kothok-learning/mini-kothok/app/answers.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 54 350 54"}]],[],[["$","$L11","kothok-learning/mini-kothok/app/answers.py",{"href":"/bn/files/kothok-learning/mini-kothok/app/answers-py/","aria-label":"kothok-learning/mini-kothok/app/answers.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"app/answers.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"app/text.py"}]]}],[]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/app/answers.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/app/answers-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/answers.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/22-hybrid-search/#pic-w-22","children":["ধাপে ধাপে দেখুন",": ","Hybrid search"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","p",null,{"className":"note","children":"আমাদের উদাহরণে কেউ না"}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","19",{"children":[["$","$L11",null,{"href":"/bn/lessons/19-chunking/","children":"Chunking"}],["$","small",null,{"children":"পর্ব 4: জ্ঞান ভেতরে যায়"}]]}],["$","li","22",{"children":[["$","$L11",null,{"href":"/bn/lessons/22-hybrid-search/","children":"Hybrid search"}],["$","small",null,{"children":"পর্ব 5: উত্তর বের হয়"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/mini-kothok/app/text-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"text.py · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/app/text.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/app/text-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/app/text-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok-learning/mini-kothok/app/text-py/"}],["$","meta","5",{"property":"og:title","content":"text.py"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/app/text.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/app/text-py/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"text.py"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/app/text.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

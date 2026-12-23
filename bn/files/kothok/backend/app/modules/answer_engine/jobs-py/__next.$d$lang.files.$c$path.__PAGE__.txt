@@ -1,0 +1,84 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+16:"ViewportBoundary"
+17:I[1453,["$4"],"$16"]
+18:"MetadataBoundary"
+19:I[1453,["$4"],"$18"]
+1a:"$Sreact.suspense"
+8:X
+8:C
+9:X
+11:T14e9,<span id="L1" data-l="1"><i class="tc">"""Background arq jobs for the Answer Engine (F4-1, ADR-0014)."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> uuid</span>
+<span id="L4" data-l="4"><i class="tk">from</i> typing <i class="tk">import</i> Any</span>
+<span id="L5" data-l="5"></span>
+<span id="L6" data-l="6"><i class="tk">from</i> app.core.logging <i class="tk">import</i> get_logger</span>
+<span id="L7" data-l="7"><i class="tk">from</i> app.providers.base <i class="tk">import</i> Embedder</span>
+<span id="L8" data-l="8"><i class="tk">from</i> app.providers.registry <i class="tk">import</i> get_providers</span>
+<span id="L9" data-l="9"></span>
+<span id="L10" data-l="10">_logger <i class="tk">=</i> <i class="tf">get_logger</i>(<i class="tn">__name__</i>)</span>
+<span id="L11" data-l="11"></span>
+<span id="L12" data-l="12">DEFAULT_SEED_CHUNKS: list[dict[<i class="tn">str</i>, Any]] <i class="tk">=</i> [</span>
+<span id="L13" data-l="13">    {</span>
+<span id="L14" data-l="14">        <i class="ts">"id"</i>: <i class="ts">"0193a000-0000-7000-8000-000000000101"</i>,</span>
+<span id="L15" data-l="15">        <i class="ts">"content"</i>: <i class="ts">"Dhaka delivery takes 24-48 hours and costs 60 BDT."</i>,</span>
+<span id="L16" data-l="16">        <i class="ts">"embedding"</i>: <i class="tn">None</i>,</span>
+<span id="L17" data-l="17">    },</span>
+<span id="L18" data-l="18">    {</span>
+<span id="L19" data-l="19">        <i class="ts">"id"</i>: <i class="ts">"0193a000-0000-7000-8000-000000000102"</i>,</span>
+<span id="L20" data-l="20">        <i class="ts">"content"</i>: <i class="ts">"ঢাকার বাইরে ডেলিভারি চার্জ ১২০ টাকা এবং ৩-৫ দিন সময় লাগে।"</i>,</span>
+<span id="L21" data-l="21">        <i class="ts">"embedding"</i>: <i class="tn">None</i>,</span>
+<span id="L22" data-l="22">    },</span>
+<span id="L23" data-l="23">]</span>
+<span id="L24" data-l="24"></span>
+<span id="L25" data-l="25"></span>
+<span id="L26" data-l="26"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">embed_chunks_job</i>(</span>
+<span id="L27" data-l="27">    ctx: dict[<i class="tn">str</i>, Any],</span>
+<span id="L28" data-l="28">    workspace_id: uuid.UUID,</span>
+<span id="L29" data-l="29">    chunks: list[dict[<i class="tn">str</i>, Any]] <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L30" data-l="30">    <i class="tk">*</i>,</span>
+<span id="L31" data-l="31">    force: <i class="tn">bool</i> <i class="tk">=</i> <i class="tn">False</i>,</span>
+<span id="L32" data-l="32">) -&gt; dict[<i class="tn">str</i>, <i class="tn">int</i>]:</span>
+<span id="L33" data-l="33">    <i class="tc">"""Embed seed or workspace chunks in batch using the configured Embedder."""</i></span>
+<span id="L34" data-l="34">    embedder: Embedder <i class="tk">=</i> ctx.<i class="tf">get</i>(<i class="ts">"embedder"</i>) <i class="tk">or</i> <i class="tf">get_providers</i>().embedder</span>
+<span id="L35" data-l="35">    target_chunks <i class="tk">=</i> chunks <i class="tk">if</i> chunks <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i> <i class="tk">else</i> [<i class="tn">dict</i>(c) <i class="tk">for</i> c <i class="tk">in</i> DEFAULT_SEED_CHUNKS]</span>
+<span id="L36" data-l="36"></span>
+<span id="L37" data-l="37">    to_embed <i class="tk">=</i> [c <i class="tk">for</i> c <i class="tk">in</i> target_chunks <i class="tk">if</i> force <i class="tk">or</i> c.<i class="tf">get</i>(<i class="ts">"embedding"</i>) <i class="tk">is</i> <i class="tn">None</i>]</span>
+<span id="L38" data-l="38">    skipped <i class="tk">=</i> <i class="tf">len</i>(target_chunks) <i class="tk">-</i> <i class="tf">len</i>(to_embed)</span>
+<span id="L39" data-l="39"></span>
+<span id="L40" data-l="40">    <i class="tk">if</i> to_embed:</span>
+<span id="L41" data-l="41">        vectors <i class="tk">=</i> <i class="tk">await</i> embedder.<i class="tf">embed</i>([<i class="tn">str</i>(c[<i class="ts">"content"</i>]) <i class="tk">for</i> c <i class="tk">in</i> to_embed])</span>
+<span id="L42" data-l="42">        <i class="tk">for</i> chunk, vec <i class="tk">in</i> <i class="tf">zip</i>(to_embed, vectors, strict<i class="tk">=</i><i class="tn">True</i>):</span>
+<span id="L43" data-l="43">            chunk[<i class="ts">"embedding"</i>] <i class="tk">=</i> vec</span>
+<span id="L44" data-l="44">        <i class="tc"># </i><i class="tk">TODO</i><i class="tc">(#37): Persist knowledge_chunk embeddings inside tenant_session(workspace_id).</i></span>
+<span id="L45" data-l="45"></span>
+<span id="L46" data-l="46">    _logger.<i class="tf">info</i>(</span>
+<span id="L47" data-l="47">        <i class="ts">"embed_chunks_job_finished"</i>,</span>
+<span id="L48" data-l="48">        workspace_id<i class="tk">=</i><i class="tn">str</i>(workspace_id),</span>
+<span id="L49" data-l="49">        embedded<i class="tk">=</i><i class="tf">len</i>(to_embed),</span>
+<span id="L50" data-l="50">        skipped<i class="tk">=</i>skipped,</span>
+<span id="L51" data-l="51">    )</span>
+<span id="L52" data-l="52">    <i class="tk">return</i> {<i class="ts">"embedded"</i>: <i class="tf">len</i>(to_embed), <i class="ts">"skipped"</i>: skipped}</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok/backend/app/modules/answer_engine/jobs.py"}],[null,false],[false,["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$11"}}]}]]]}]],["$L12","$L13"],"$L14"]}],"p":"$@15","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/app/modules/answer_engine/jobs-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"jobs.py · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/modules/answer_engine/jobs.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/jobs-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/jobs-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/app/modules/answer_engine/jobs-py/"}],["$","meta","5",{"property":"og:title","content":"jobs.py"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/modules/answer_engine/jobs.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/jobs-py/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"jobs.py"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/modules/answer_engine/jobs.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$9"}},"u":"$@1c","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1d:I[1453,["$4"],"OutletBoundary"]
+12:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+13:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+14:["$","$L1d",null,{"children":["$","$1a",null,{"name":"Next.MetadataOutlet","children":"$@1e"}]}]
+1c:true
+9:300
+1e:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1b:"$undefined"
+15:"$undefined"

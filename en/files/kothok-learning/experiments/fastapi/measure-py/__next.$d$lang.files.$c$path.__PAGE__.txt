@@ -1,0 +1,71 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T15a4,<span id="L1" data-l="1"><i class="tc">"""Ask the lab many times at once. Only Python itself is needed: python measure.py [people]"""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> asyncio</span>
+<span id="L4" data-l="4"><i class="tk">import</i> statistics</span>
+<span id="L5" data-l="5"><i class="tk">import</i> sys</span>
+<span id="L6" data-l="6"><i class="tk">import</i> time</span>
+<span id="L7" data-l="7"></span>
+<span id="L8" data-l="8">HOST, PORT <i class="tk">=</i> <i class="ts">"127.0.0.1"</i>, <i class="tn">8300</i></span>
+<span id="L9" data-l="9">PEOPLE <i class="tk">=</i> <i class="tn">int</i>(sys.argv[<i class="tn">1</i>]) <i class="tk">if</i> <i class="tf">len</i>(sys.argv) <i class="tk">&gt;</i> <i class="tn">1</i> <i class="tk">else</i> <i class="tn">100</i></span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11"></span>
+<span id="L12" data-l="12"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">get</i>(path: <i class="tn">str</i>) -&gt; <i class="tn">float</i>:</span>
+<span id="L13" data-l="13">    start <i class="tk">=</i> time.<i class="tf">perf_counter</i>()</span>
+<span id="L14" data-l="14">    reader, writer <i class="tk">=</i> <i class="tk">await</i> asyncio.<i class="tf">open_connection</i>(HOST, PORT)</span>
+<span id="L15" data-l="15">    writer.<i class="tf">write</i>(<i class="tk">f</i><i class="ts">"GET </i><i class="tn">{</i>path<i class="tn">}</i><i class="ts"> HTTP/1.1</i>\r\n<i class="ts">Host: lab</i>\r\n<i class="ts">Connection: close</i>\r\n\r\n<i class="ts">"</i>.<i class="tf">encode</i>())</span>
+<span id="L16" data-l="16">    reply <i class="tk">=</i> <i class="tk">await</i> reader.<i class="tf">read</i>()</span>
+<span id="L17" data-l="17">    writer.<i class="tf">close</i>()</span>
+<span id="L18" data-l="18">    <i class="tk">assert</i> <i class="tk">b</i><i class="ts">" 200 "</i> <i class="tk">in</i> reply[:<i class="tn">20</i>], reply[:<i class="tn">200</i>]</span>
+<span id="L19" data-l="19">    <i class="tk">return</i> (time.<i class="tf">perf_counter</i>() <i class="tk">-</i> start) <i class="tk">*</i> <i class="tn">1000</i></span>
+<span id="L20" data-l="20"></span>
+<span id="L21" data-l="21"></span>
+<span id="L22" data-l="22"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">main</i>() -&gt; <i class="tn">None</i>:</span>
+<span id="L23" data-l="23">    <i class="tk">await</i> asyncio.<i class="tf">gather</i>(<i class="tk">*</i>(<i class="tf">get</i>(<i class="ts">"/health"</i>) <i class="tk">for</i> _ <i class="tk">in</i> <i class="tf">range</i>(<i class="tn">20</i>)))  <i class="tc"># warm up</i></span>
+<span id="L24" data-l="24">    <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>PEOPLE<i class="tn">}</i><i class="ts"> people at the same moment, each needs a 100 ms wait"</i>)</span>
+<span id="L25" data-l="25" class="used">    <i class="tk">for</i> path <i class="tk">in</i> (<i class="ts">"/wait/async"</i>, <i class="ts">"/wait/thread"</i>, <i class="ts">"/wait/blocking"</i>):</span>
+<span id="L26" data-l="26">        start <i class="tk">=</i> time.<i class="tf">perf_counter</i>()</span>
+<span id="L27" data-l="27" class="used">        crowd <i class="tk">=</i> asyncio.<i class="tf">gather</i>(<i class="tk">*</i>(<i class="tf">get</i>(path) <i class="tk">for</i> _ <i class="tk">in</i> <i class="tf">range</i>(PEOPLE)))</span>
+<span id="L28" data-l="28">        <i class="tk">await</i> asyncio.<i class="tf">sleep</i>(<i class="tn">0.02</i>)</span>
+<span id="L29" data-l="29" class="used">        health <i class="tk">=</i> <i class="tk">await</i> <i class="tf">get</i>(<i class="ts">"/health"</i>)  <i class="tc"># somebody else, with a tiny question</i></span>
+<span id="L30" data-l="30">        times <i class="tk">=</i> <i class="tk">await</i> crowd</span>
+<span id="L31" data-l="31">        <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>path<i class="tk">:16</i><i class="tn">}</i><i class="ts"> all done </i><i class="tn">{</i>(time.<i class="tf">perf_counter</i>() <i class="tk">-</i> start) <i class="tk">*</i> <i class="tn">1000</i><i class="tk">:7.0f</i><i class="tn">}</i><i class="ts"> ms   "</i></span>
+<span id="L32" data-l="32">              <i class="tk">f</i><i class="ts">"p50 </i><i class="tn">{</i>statistics.<i class="tf">median</i>(times)<i class="tk">:6.0f</i><i class="tn">}</i><i class="ts"> ms   /health meanwhile </i><i class="tn">{</i>health<i class="tk">:6.0f</i><i class="tn">}</i><i class="ts"> ms"</i>)</span>
+<span id="L33" data-l="33">    <i class="tk">for</i> path <i class="tk">in</i> (<i class="ts">"/health"</i>, <i class="ts">"/deps/async"</i>, <i class="ts">"/deps/def"</i>, <i class="ts">"/list/plain"</i>, <i class="ts">"/list/model"</i>):</span>
+<span id="L34" data-l="34">        times <i class="tk">=</i> [<i class="tk">await</i> <i class="tf">get</i>(path) <i class="tk">for</i> _ <i class="tk">in</i> <i class="tf">range</i>(<i class="tn">200</i>)]</span>
+<span id="L35" data-l="35">        <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>path<i class="tk">:16</i><i class="tn">}</i><i class="ts"> one by one, p50 </i><i class="tn">{</i>statistics.<i class="tf">median</i>(times)<i class="tk">:6.1f</i><i class="tn">}</i><i class="ts"> ms"</i>)</span>
+<span id="L36" data-l="36"></span>
+<span id="L37" data-l="37"></span>
+<span id="L38" data-l="38">asyncio.<i class="tf">run</i>(<i class="tf">main</i>())</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok-learning/experiments/fastapi/measure.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],false,["$","text",null,{"className":"elabel","x":821,"y":"16","children":"This file uses"}],[],[["$","path","kothok-learning/experiments/fastapi/main.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 54C650 54 646 54 696 54"}]],[],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"fastapi/measure.py"}]]}],[["$","$L11","kothok-learning/experiments/fastapi/main.py",{"href":"/en/files/kothok-learning/experiments/fastapi/main-py/","aria-label":"kothok-learning/experiments/fastapi/main.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"fastapi/main.py"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","p",null,{"className":"note","children":"nothing in our examples"}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","ul",null,{"children":[["$","li","kothok-learning/experiments/fastapi/main.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/experiments/fastapi/main-py/","children":["$","code",null,{"children":"kothok-learning/experiments/fastapi/main.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/guides/g04-fastapi-speed/#pic-w-g04","children":["see it step by step",": ","Why FastAPI is fast, and when it is not"]}]}]]}]]}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","g04",{"children":[["$","$L11",null,{"href":"/en/guides/g04-fastapi-speed/","children":"Why FastAPI is fast, and when it is not"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/experiments/fastapi/measure-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"measure.py · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok-learning/experiments/fastapi/measure.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/experiments/fastapi/measure-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/experiments/fastapi/measure-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok-learning/experiments/fastapi/measure-py/"}],["$","meta","5",{"property":"og:title","content":"measure.py"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok-learning/experiments/fastapi/measure.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/experiments/fastapi/measure-py/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"measure.py"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok-learning/experiments/fastapi/measure.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

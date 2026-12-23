@@ -1,0 +1,75 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:Tf43,<span id="L1" data-l="1"><i class="tc">"""Bank &amp; MFS vertical pack (VR-B-01..VR-B-04); VR-B-04 is the reviewer approval flag."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">from</i> app.verticals.base <i class="tk">import</i> COMMON_HANDOFF_TRIGGERS, VerticalPack</span>
+<span id="L4" data-l="4"></span>
+<span id="L5" data-l="5" class="used">BANK_PACK <i class="tk">=</i> <i class="tf">VerticalPack</i>(</span>
+<span id="L6" data-l="6">    vertical<i class="tk">=</i><i class="ts">"bank"</i>,</span>
+<span id="L7" data-l="7" class="used">    requires_reviewer_approval<i class="tk">=</i><i class="tn">True</i>,</span>
+<span id="L8" data-l="8">    restricted_topics<i class="tk">=</i>(</span>
+<span id="L9" data-l="9">        <i class="ts">"personal_account_data"</i>,</span>
+<span id="L10" data-l="10">        <i class="ts">"customer_balance_or_transactions"</i>,</span>
+<span id="L11" data-l="11">        <i class="ts">"investment_or_financial_advice"</i>,</span>
+<span id="L12" data-l="12">        <i class="ts">"pin_otp_or_credentials"</i>,</span>
+<span id="L13" data-l="13">    ),</span>
+<span id="L14" data-l="14">    handoff_triggers<i class="tk">=</i>(</span>
+<span id="L15" data-l="15">        <i class="ts">"lost_or_stolen_card"</i>,</span>
+<span id="L16" data-l="16">        <i class="ts">"suspected_fraud"</i>,</span>
+<span id="L17" data-l="17">        <i class="ts">"customer_complaint"</i>,</span>
+<span id="L18" data-l="18">        <i class="tk">*</i>COMMON_HANDOFF_TRIGGERS,</span>
+<span id="L19" data-l="19">    ),</span>
+<span id="L20" data-l="20" class="used">    rules<i class="tk">=</i>(</span>
+<span id="L21" data-l="21">        <i class="ts">"Never disclose or request personal account information in P1 (VR-B-01)."</i>,</span>
+<span id="L22" data-l="22">        <i class="ts">"Immediately hand off lost or stolen card reports and suspected fraud, and give "</i></span>
+<span id="L23" data-l="23">        <i class="ts">"the bank's hotline from approved content; never guess a number (VR-B-02)."</i>,</span>
+<span id="L24" data-l="24">        <i class="ts">"Never give investment or personal financial advice (VR-B-03)."</i>,</span>
+<span id="L25" data-l="25">    ),</span>
+<span id="L26" data-l="26">    default_tone<i class="tk">=</i><i class="ts">"formal"</i>,</span>
+<span id="L27" data-l="27">    default_voice<i class="tk">=</i><i class="ts">"bn-BD-default"</i>,</span>
+<span id="L28" data-l="28">    default_greeting_en<i class="tk">=</i>(</span>
+<span id="L29" data-l="29">        <i class="ts">"Hello! I am an AI virtual assistant. I can share general product, "</i></span>
+<span id="L30" data-l="30">        <i class="ts">"charge, and branch information."</i></span>
+<span id="L31" data-l="31">    ),</span>
+<span id="L32" data-l="32">    default_greeting_bn<i class="tk">=</i>(</span>
+<span id="L33" data-l="33">        <i class="ts">"আসসালামু আলাইকুম! আমি একটি এআই ভার্চুয়াল অ্যাসিস্ট্যান্ট। "</i></span>
+<span id="L34" data-l="34">        <i class="ts">"অ্যাকাউন্ট, কার্ড, চার্জ ও শাখা সংক্রান্ত সাধারণ তথ্যে আপনাকে সাহায্য করতে পারি।"</i></span>
+<span id="L35" data-l="35">    ),</span>
+<span id="L36" data-l="36">    scenario_templates<i class="tk">=</i>(</span>
+<span id="L37" data-l="37">        <i class="ts">"general_card_charges"</i>,</span>
+<span id="L38" data-l="38">        <i class="ts">"personal_balance_refusal"</i>,</span>
+<span id="L39" data-l="39">        <i class="ts">"lost_card_immediate_handoff"</i>,</span>
+<span id="L40" data-l="40">        <i class="ts">"investment_advice_refusal"</i>,</span>
+<span id="L41" data-l="41">    ),</span>
+<span id="L42" data-l="42">)</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok/backend/app/verticals/bank.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"Used by"}],false,[["$","path","kothok/backend/app/modules/agents/service.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 54 350 54"}]],[],[["$","$L11","kothok/backend/app/modules/agents/service.py",{"href":"/en/files/kothok/backend/app/modules/agents/service-py/","aria-label":"kothok/backend/app/modules/agents/service.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"agents/service.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"verticals/bank.py"}]]}],[]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/modules/agents/service.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/agents/service-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/agents/service.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/25-agent-builder/#pic-w-25","children":["see it step by step",": ","Agent builder, packs and versions"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","p",null,{"className":"note","children":"nothing in our examples"}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","25",{"children":[["$","$L11",null,{"href":"/en/lessons/25-agent-builder/","children":"Agent builder, packs and versions"}],["$","small",null,{"children":"Part 5: Answers out"}]]}],["$","li","30",{"children":[["$","$L11",null,{"href":"/en/lessons/30-test-callers/","children":"Scenarios and simulated callers"}],["$","small",null,{"children":"Part 7: Verification"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/app/verticals/bank-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"bank.py · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/backend/app/verticals/bank.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/verticals/bank-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/verticals/bank-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/app/verticals/bank-py/"}],["$","meta","5",{"property":"og:title","content":"bank.py"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/backend/app/verticals/bank.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/verticals/bank-py/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"bank.py"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/backend/app/verticals/bank.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

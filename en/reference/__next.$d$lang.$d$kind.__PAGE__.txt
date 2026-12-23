@@ -1,0 +1,27 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+b:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+c:"/learn-kothok/_next/static/chunks/43zhhe89dfijt.js"
+d:I[4320,["$b","$c"],"Stops"]
+e:I[1453,["$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[1453,["$4"],"$12"]
+14:"MetadataBoundary"
+15:I[1453,["$4"],"$14"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","div",null,{"className":"home","children":[["$","h1",null,{"children":"Reference"}],["$","p",null,{"className":"lead","children":"Words, commands, decisions and help when something breaks."}],["$","div",null,{"className":"parts","children":[["$","section","Reference",{"className":"part","children":[false,["$","$Ld",null,{"pages":[{"key":"r-glossary","title":"Words, in easy language","href":"/en/reference/glossary/"},{"key":"r-commands","title":"Commands","href":"/en/reference/commands/"},{"key":"r-decisions","title":"All 26 decisions, in easy words","href":"/en/reference/decisions/"},{"key":"r-dependencies","title":"Every dependency, and why it is there","href":"/en/reference/dependencies/"},{"key":"r-troubleshooting","title":"When things break","href":"/en/reference/troubleshooting/"},{"key":"r-mini","title":"mini-kothok: Kothok's ideas, small enough to read in one day","href":"/en/reference/mini/"},{"key":"r-syllabus","title":"Syllabus: the complete Kothok","href":"/en/reference/syllabus/"},{"key":"r-progress","title":"Progress","href":"/en/reference/progress/"},{"key":"r-build-log","title":"Build log: what was done here, why, and what went wrong","href":"/en/reference/build-log/"}]}]]}]]}]]}],[["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/43zhhe89dfijt.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"kind","t":"d","k":"reference","s":["files","pictures","search.json","start"]},"h":131136,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Reference · Learn Kothok"}],["$","meta","1",{"name":"description","content":"Words, commands, decisions and help when something breaks."}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/reference/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/reference/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/reference/"}],["$","meta","5",{"property":"og:title","content":"Reference"}],["$","meta","6",{"property":"og:description","content":"Words, commands, decisions and help when something breaks."}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/reference/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"Reference"}],["$","meta","13",{"name":"twitter:description","content":"Words, commands, decisions and help when something breaks."}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":null,"s":"$9"}},"u":"$@17","b":"lfW25zm14Lmi4-rPI6Xy8"}
+10:null
+17:true
+9:300
+9:C
+7:"$undefined"
+16:"$undefined"
+11:"$undefined"

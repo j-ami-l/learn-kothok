@@ -1,0 +1,529 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+1f:"ViewportBoundary"
+20:I[1453,["$4"],"$1f"]
+21:"MetadataBoundary"
+22:I[1453,["$4"],"$21"]
+23:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok/backend/app/modules/answer_engine/engine.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 514","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"Used by"}],["$","text",null,{"className":"elabel","x":821,"y":"16","children":"This file uses"}],[["$","path","kothok/backend/tests/test_grounded_answer_engine.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 264C304 264 300 264 350 264"}]],[["$","path","kothok/backend/app/modules/answer_engine/prompts/grounded.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 264C650 264 646 54 696 54"}],["$","path","kothok/backend/app/providers/base.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 264C650 264 646 114 696 114"}],["$","path","kothok/backend/app/providers/registry.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 264C650 264 646 174 696 174"}],["$","path","kothok/backend/app/modules/answer_engine/cache.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 264C650 264 646 234 696 234"}],["$","path","kothok/backend/app/modules/answer_engine/facts_lookup.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 264C650 264 646 294 696 294"}],["$","path","kothok/backend/app/modules/answer_engine/retrieval.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 264C650 264 646 354 696 354"}],["$","path","kothok/backend/app/modules/answer_engine/rerank.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 264C650 264 646 414 696 414"}],["$","path","kothok/backend/app/providers/fakes.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 264C650 264 646 474 696 474"}]],[["$","$L11","kothok/backend/tests/test_grounded_answer_engine.py",{"href":"/en/files/kothok/backend/tests/test_grounded_answer_engine-py/","aria-label":"kothok/backend/tests/test_grounded_answer_engine.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":240,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":269,"className":"mono","children":"…t_grounded_answer_engine.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":240,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":269,"className":"mono","children":"answer_engine/engine.py"}]]}],[["$","$L11","kothok/backend/app/modules/answer_engine/prompts/grounded.py",{"href":"/en/files/kothok/backend/app/modules/answer_engine/prompts/grounded-py/","aria-label":"kothok/backend/app/modules/answer_engine/prompts/grounded.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"prompts/grounded.py"}]]}]}],["$","$L11","kothok/backend/app/providers/base.py",{"href":"/en/files/kothok/backend/app/providers/base-py/","aria-label":"kothok/backend/app/providers/base.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":119,"className":"mono","children":"providers/base.py"}]]}]}],"$L12","$L13","$L14","$L15","$L16","$L17"]]}]}]]}],"$L18"],"$L19"],"$L1a"]}]],["$L1b","$L1c"],"$L1d"]}],"p":"$@1e","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/app/modules/answer_engine/engine-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$23",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"engine.py · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/answer_engine/engine.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/engine-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/engine-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/app/modules/answer_engine/engine-py/"}],["$","meta","5",{"property":"og:title","content":"engine.py"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/answer_engine/engine.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/answer_engine/engine-py/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"engine.py"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/answer_engine/engine.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@24","v":null,"s":"$9"}},"u":"$@25","b":"lfW25zm14Lmi4-rPI6Xy8"}
+27:I[1453,["$4"],"OutletBoundary"]
+12:["$","$L11","kothok/backend/app/providers/registry.py",{"href":"/en/files/kothok/backend/app/providers/registry-py/","aria-label":"kothok/backend/app/providers/registry.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":179,"className":"mono","children":"providers/registry.py"}]]}]}]
+13:["$","$L11","kothok/backend/app/modules/answer_engine/cache.py",{"href":"/en/files/kothok/backend/app/modules/answer_engine/cache-py/","aria-label":"kothok/backend/app/modules/answer_engine/cache.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":210,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":239,"className":"mono","children":"answer_engine/cache.py"}]]}]}]
+14:["$","$L11","kothok/backend/app/modules/answer_engine/facts_lookup.py",{"href":"/en/files/kothok/backend/app/modules/answer_engine/facts_lookup-py/","aria-label":"kothok/backend/app/modules/answer_engine/facts_lookup.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":270,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":299,"className":"mono","children":"…swer_engine/facts_lookup.py"}]]}]}]
+15:["$","$L11","kothok/backend/app/modules/answer_engine/retrieval.py",{"href":"/en/files/kothok/backend/app/modules/answer_engine/retrieval-py/","aria-label":"kothok/backend/app/modules/answer_engine/retrieval.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":330,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":359,"className":"mono","children":"answer_engine/retrieval.py"}]]}]}]
+16:["$","$L11","kothok/backend/app/modules/answer_engine/rerank.py",{"href":"/en/files/kothok/backend/app/modules/answer_engine/rerank-py/","aria-label":"kothok/backend/app/modules/answer_engine/rerank.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":390,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":419,"className":"mono","children":"answer_engine/rerank.py"}]]}]}]
+17:["$","$L11","kothok/backend/app/providers/fakes.py",{"href":"/en/files/kothok/backend/app/providers/fakes-py/","aria-label":"kothok/backend/app/providers/fakes.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":450,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":479,"className":"mono","children":"providers/fakes.py"}]]}]}]
+18:["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","ul",null,{"children":[["$","li","kothok/backend/tests/test_grounded_answer_engine.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/tests/test_grounded_answer_engine-py/","children":["$","code",null,{"children":"kothok/backend/tests/test_grounded_answer_engine.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/guides/g16-testing/#pic-w-g16","children":["see it step by step",": ","Tests from zero: pytest and Vitest"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/modules/answer_engine/prompts/grounded.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/answer_engine/prompts/grounded-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/answer_engine/prompts/grounded.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/23-grounded-answers/#pic-w-23","children":["see it step by step",": ","Grounded answers and \"not sure\""]}]}]]}],["$","li","kothok/backend/app/providers/base.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/providers/base-py/","children":["$","code",null,{"children":"kothok/backend/app/providers/base.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/23-grounded-answers/#pic-w-23","children":["see it step by step",": ","Grounded answers and \"not sure\""]}]}]]}],["$","li","kothok/backend/app/providers/registry.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/providers/registry-py/","children":["$","code",null,{"children":"kothok/backend/app/providers/registry.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/23-grounded-answers/#pic-w-23","children":["see it step by step",": ","Grounded answers and \"not sure\""]}]}]]}],["$","li","kothok/backend/app/modules/answer_engine/cache.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/answer_engine/cache-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/answer_engine/cache.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/28-cache-facts-rerank/#pic-w-28","children":["see it step by step",": ","Cache, fact lookup, reranker"]}]}]]}],["$","li","kothok/backend/app/modules/answer_engine/facts_lookup.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/answer_engine/facts_lookup-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/answer_engine/facts_lookup.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/28-cache-facts-rerank/#pic-w-28","children":["see it step by step",": ","Cache, fact lookup, reranker"]}]}]]}],["$","li","kothok/backend/app/modules/answer_engine/retrieval.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/answer_engine/retrieval-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/answer_engine/retrieval.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/guides/g10-embeddings-pgvector/#pic-w-g10","children":["see it step by step",": ","Embeddings and pgvector"]}]}]]}],["$","li","kothok/backend/app/modules/answer_engine/rerank.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/answer_engine/rerank-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/answer_engine/rerank.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/guides/g11-hybrid-search/#pic-w-g11","children":["see it step by step",": ","Search that finds: trigrams, hybrid and reranker"]}]}]]}],["$","li","kothok/backend/app/providers/fakes.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/providers/fakes-py/","children":["$","code",null,{"children":"kothok/backend/app/providers/fakes.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/guides/g16-testing/#pic-w-g16","children":["see it step by step",": ","Tests from zero: pytest and Vitest"]}]}]]}]]}]]}]]}]
+19:["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","10",{"children":[["$","$L11",null,{"href":"/en/lessons/10-async/","children":"Async: waiting without blocking"}],["$","small",null,{"children":"Part 3: Backend"}]]}],["$","li","23",{"children":[["$","$L11",null,{"href":"/en/lessons/23-grounded-answers/","children":"Grounded answers and \"not sure\""}],["$","small",null,{"children":"Part 5: Answers out"}]]}],["$","li","27",{"children":[["$","$L11",null,{"href":"/en/lessons/27-parallel/","children":"Parallel work"}],["$","small",null,{"children":"Part 6: Latency"}]]}],["$","li","36",{"children":[["$","$L11",null,{"href":"/en/lessons/36-voice-pipeline/","children":"Voice: from sound to answer to sound"}],["$","small",null,{"children":"Part 8: Reaching customers"}]]}],["$","li","g09",{"children":[["$","$L11",null,{"href":"/en/guides/g09-rag-zero/","children":"RAG from zero"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}],["$","li","g11",{"children":[["$","$L11",null,{"href":"/en/guides/g11-hybrid-search/","children":"Search that finds: trigrams, hybrid and reranker"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}],["$","li","g12",{"children":[["$","$L11",null,{"href":"/en/guides/g12-language-models/","children":"Language models and prompts"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}],["$","li","g20",{"children":[["$","$L11",null,{"href":"/en/guides/g20-voice/","children":"Voice, from sound to a phone-like talk"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}],["$","li","28",{"children":[["$","$L11",null,{"href":"/en/lessons/28-cache-facts-rerank/","children":"Cache, fact lookup, reranker"}],["$","small",null,{"children":"Part 6: Latency"}]]}],["$","li","37",{"children":[["$","$L11",null,{"href":"/en/lessons/37-voice-turns/","children":"Voice turns, interruptions, tokens"}],["$","small",null,{"children":"Part 8: Reaching customers"}]]}],["$","li","g10",{"children":[["$","$L11",null,{"href":"/en/guides/g10-embeddings-pgvector/","children":"Embeddings and pgvector"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}],["$","li","g16",{"children":[["$","$L11",null,{"href":"/en/guides/g16-testing/","children":"Tests from zero: pytest and Vitest"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}]]}]]}]}]
+26:Td14f,<span id="L1" data-l="1"><i class="tc">"""Grounded streaming Answer Engine (F4-3, FR-4.01, FR-4.06, FR-4.07, FR-4.13)."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">from</i> <i class="tn">__future__</i> <i class="tk">import</i> annotations</span>
+<span id="L4" data-l="4"></span>
+<span id="L5" data-l="5"><i class="tk">import</i> asyncio</span>
+<span id="L6" data-l="6"><i class="tk">import</i> contextlib</span>
+<span id="L7" data-l="7"><i class="tk">import</i> re</span>
+<span id="L8" data-l="8"><i class="tk">import</i> time</span>
+<span id="L9" data-l="9"><i class="tk">import</i> uuid</span>
+<span id="L10" data-l="10"><i class="tk">from</i> collections.abc <i class="tk">import</i> AsyncIterator, Sequence</span>
+<span id="L11" data-l="11"><i class="tk">from</i> datetime <i class="tk">import</i> UTC, datetime</span>
+<span id="L12" data-l="12"><i class="tk">from</i> typing <i class="tk">import</i> Literal, Protocol, runtime_checkable</span>
+<span id="L13" data-l="13"></span>
+<span id="L14" data-l="14"><i class="tk">from</i> sqlalchemy.ext.asyncio <i class="tk">import</i> AsyncSession, async_sessionmaker</span>
+<span id="L15" data-l="15"></span>
+<span id="L16" data-l="16"><i class="tk">from</i> app.core.config <i class="tk">import</i> get_settings</span>
+<span id="L17" data-l="17"><i class="tk">from</i> app.core.db <i class="tk">import</i> tenant_session</span>
+<span id="L18" data-l="18"><i class="tk">from</i> app.core.logging <i class="tk">import</i> get_logger</span>
+<span id="L19" data-l="19"><i class="tk">from</i> app.core.tracing <i class="tk">import</i> AnswerTrace, LangfuseSink, TraceSink</span>
+<span id="L20" data-l="20"><i class="tk">from</i> app.modules.answer_engine.cache <i class="tk">import</i> AnswerCache, NoOpAnswerCache</span>
+<span id="L21" data-l="21"><i class="tk">from</i> app.modules.answer_engine.facts_lookup <i class="tk">import</i> FactLookup, NoOpFactLookup</span>
+<span id="L22" data-l="22"><i class="tk">from</i> app.modules.answer_engine.interface <i class="tk">import</i> AnswerChunk, AnswerRequest</span>
+<span id="L23" data-l="23"><i class="tk">from</i> app.modules.answer_engine.prompts.grounded <i class="tk">import</i> (</span>
+<span id="L24" data-l="24">    build_grounded_messages,</span>
+<span id="L25" data-l="25">    select_not_sure_reply,</span>
+<span id="L26" data-l="26">)</span>
+<span id="L27" data-l="27"><i class="tk">from</i> app.modules.answer_engine.rerank <i class="tk">import</i> rerank_chunks</span>
+<span id="L28" data-l="28"><i class="tk">from</i> app.modules.answer_engine.retrieval <i class="tk">import</i> RetrievedChunk, hybrid_search</span>
+<span id="L29" data-l="29"><i class="tk">from</i> app.providers.base <i class="tk">import</i> LLM, ChatMessage, Embedder, ProviderError, Reranker</span>
+<span id="L30" data-l="30"><i class="tk">from</i> app.providers.registry <i class="tk">import</i> get_providers</span>
+<span id="L31" data-l="31"></span>
+<span id="L32" data-l="32">_logger <i class="tk">=</i> <i class="tf">get_logger</i>(<i class="tn">__name__</i>)</span>
+<span id="L33" data-l="33"><i class="tc"># The dot in "Dr. Karim" never ends a sentence. The dot in "Tk. 60" does not either, but in</i></span>
+<span id="L34" data-l="34"><i class="tc"># "60 tk. Outside" it does, so those wait for the next character: only a digit joins them.</i></span>
+<span id="L35" data-l="35">_SENTENCE_END_RE <i class="tk">=</i> re.<i class="tf">compile</i>(</span>
+<span id="L36" data-l="36">    <i class="tk">r</i><i class="ts">"</i><i class="tk">(?&lt;=</i><i class="ts">[.!?।\n]</i><i class="tk">)</i><i class="ts">"</i></span>
+<span id="L37" data-l="37">    <i class="tk">r</i><i class="ts">"</i><i class="tk">(?&lt;!</i><i class="tn">\b</i><i class="ts">Dr\.</i><i class="tk">)(?&lt;!</i><i class="tn">\b</i><i class="ts">Mr\.</i><i class="tk">)(?&lt;!</i><i class="tn">\b</i><i class="ts">Mrs\.</i><i class="tk">)(?&lt;!</i><i class="tn">\b</i><i class="ts">Ms\.</i><i class="tk">)(?&lt;!</i><i class="tn">\b</i><i class="ts">vs\.</i><i class="tk">)(?&lt;!</i><i class="tn">\b</i><i class="ts">e\.g\.</i><i class="tk">)(?&lt;!</i><i class="tn">\b</i><i class="ts">i\.e\.</i><i class="tk">)</i><i class="ts">"</i></span>
+<span id="L38" data-l="38" class="used">    <i class="tk">r</i><i class="ts">"</i><i class="tn">(?:</i><i class="tk">(?&lt;!</i><i class="tn">\b</i><i class="ts">Tk\.</i><i class="tk">)(?&lt;!</i><i class="tn">\b</i><i class="ts">Rs\.</i><i class="tk">)(?&lt;!</i><i class="tn">\b</i><i class="ts">No\.</i><i class="tk">)</i><i class="tn">\s</i><i class="tk">+|</i><i class="tn">\s</i><i class="tk">+(?=</i><i class="ts">[</i><i class="tk">^</i><i class="tn">\s\d</i><i class="ts">]</i><i class="tk">)</i><i class="tn">)</i><i class="ts">"</i>,</span>
+<span id="L39" data-l="39">    re.IGNORECASE,</span>
+<span id="L40" data-l="40">)</span>
+<span id="L41" data-l="41"></span>
+<span id="L42" data-l="42"><i class="tc"># </i><i class="tk">TODO</i><i class="tc">(#38): Must be done before v0.1 release (AGENTS.md rule 6): return cosine and</i></span>
+<span id="L43" data-l="43"><i class="tc"># trigram similarity from retrieval.sql and skip the LLM when both fall below thresholds</i></span>
+<span id="L44" data-l="44"><i class="tc"># tuned in the F11 benchmark. RRF alone only reflects rank (rank 1 is ~0.0164) and does</i></span>
+<span id="L45" data-l="45"><i class="tc"># NOT filter unrelated questions when a workspace has approved chunks.</i></span>
+<span id="L46" data-l="46">DEFAULT_MIN_RRF_SCORE <i class="tk">=</i> <i class="tn">0.015</i></span>
+<span id="L47" data-l="47"><i class="tc">"""Rank-only RRF floor; does not filter unrelated questions until F11 similarity cutoffs land."""</i></span>
+<span id="L48" data-l="48"></span>
+<span id="L49" data-l="49"></span>
+<span id="L50" data-l="50"><i class="tf">@runtime_checkable</i></span>
+<span id="L51" data-l="51"><i class="tk">class</i> <i class="tf">ChunkRetriever</i>(<i class="tf">Protocol</i>):</span>
+<span id="L52" data-l="52">    <i class="tc">"""Retrieval dependency for GroundedAnswerEngine."""</i></span>
+<span id="L53" data-l="53"></span>
+<span id="L54" data-l="54">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">retrieve</i>(</span>
+<span id="L55" data-l="55">        self,</span>
+<span id="L56" data-l="56">        workspace_id: uuid.UUID,</span>
+<span id="L57" data-l="57">        query_text: <i class="tn">str</i>,</span>
+<span id="L58" data-l="58">        query_embedding: Sequence[<i class="tn">float</i>],</span>
+<span id="L59" data-l="59">        release_version: <i class="tn">int</i>,</span>
+<span id="L60" data-l="60">    ) -&gt; list[RetrievedChunk]: ...</span>
+<span id="L61" data-l="61"></span>
+<span id="L62" data-l="62"></span>
+<span id="L63" data-l="63"><i class="tk">class</i> <i class="tf">PostgresRetriever</i>:</span>
+<span id="L64" data-l="64">    <i class="tc">"""Runs single-query hybrid search inside a tenant-scoped Postgres session."""</i></span>
+<span id="L65" data-l="65"></span>
+<span id="L66" data-l="66">    <i class="tk">def</i> <i class="tf">__init__</i>(</span>
+<span id="L67" data-l="67">        self,</span>
+<span id="L68" data-l="68">        session_factory: async_sessionmaker[AsyncSession] <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L69" data-l="69">        <i class="tk">*</i>,</span>
+<span id="L70" data-l="70">        top_k: <i class="tn">int</i> <i class="tk">=</i> <i class="tn">8</i>,</span>
+<span id="L71" data-l="71">    ) -&gt; <i class="tn">None</i>:</span>
+<span id="L72" data-l="72">        self._session_factory <i class="tk">=</i> session_factory</span>
+<span id="L73" data-l="73">        self._top_k <i class="tk">=</i> top_k</span>
+<span id="L74" data-l="74"></span>
+<span id="L75" data-l="75">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">retrieve</i>(</span>
+<span id="L76" data-l="76">        self,</span>
+<span id="L77" data-l="77">        workspace_id: uuid.UUID,</span>
+<span id="L78" data-l="78">        query_text: <i class="tn">str</i>,</span>
+<span id="L79" data-l="79">        query_embedding: Sequence[<i class="tn">float</i>],</span>
+<span id="L80" data-l="80">        release_version: <i class="tn">int</i>,</span>
+<span id="L81" data-l="81">    ) -&gt; list[RetrievedChunk]:</span>
+<span id="L82" data-l="82">        <i class="tk">async</i> <i class="tk">with</i> <i class="tf">tenant_session</i>(workspace_id, session_factory<i class="tk">=</i>self._session_factory) <i class="tk">as</i> session:</span>
+<span id="L83" data-l="83">            <i class="tk">return</i> <i class="tk">await</i> <i class="tf">hybrid_search</i>(</span>
+<span id="L84" data-l="84">                session,</span>
+<span id="L85" data-l="85">                workspace_id<i class="tk">=</i>workspace_id,</span>
+<span id="L86" data-l="86">                query_text<i class="tk">=</i>query_text,</span>
+<span id="L87" data-l="87">                query_embedding<i class="tk">=</i>query_embedding,</span>
+<span id="L88" data-l="88">                release_version<i class="tk">=</i>release_version,</span>
+<span id="L89" data-l="89">                top_k<i class="tk">=</i>self._top_k,</span>
+<span id="L90" data-l="90">            )</span>
+<span id="L91" data-l="91"></span>
+<span id="L92" data-l="92"></span>
+<span id="L93" data-l="93"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">_stream_static_reply</i>(</span>
+<span id="L94" data-l="94">    reply_text: <i class="tn">str</i>,</span>
+<span id="L95" data-l="95">    <i class="tk">*</i>,</span>
+<span id="L96" data-l="96">    channel: Literal[<i class="ts">"chat"</i>, <i class="ts">"voice"</i>],</span>
+<span id="L97" data-l="97">    sources: tuple[<i class="tn">str</i>, ...] <i class="tk">=</i> (),</span>
+<span id="L98" data-l="98">) -&gt; AsyncIterator[AnswerChunk]:</span>
+<span id="L99" data-l="99">    <i class="tc">"""Stream a safe fallback or cached/fact reply word-by-word (chat) or by sentence (voice)."""</i></span>
+<span id="L100" data-l="100">    parts <i class="tk">=</i> _SENTENCE_END_RE.<i class="tf">split</i>(reply_text) <i class="tk">if</i> channel <i class="tk">==</i> <i class="ts">"voice"</i> <i class="tk">else</i> reply_text.<i class="tf">split</i>(<i class="ts">" "</i>)</span>
+<span id="L101" data-l="101">    non_empty <i class="tk">=</i> [part <i class="tk">for</i> part <i class="tk">in</i> parts <i class="tk">if</i> part]</span>
+<span id="L102" data-l="102">    <i class="tk">for</i> idx, part <i class="tk">in</i> <i class="tf">enumerate</i>(non_empty):</span>
+<span id="L103" data-l="103">        prefix <i class="tk">=</i> <i class="ts">""</i> <i class="tk">if</i> idx <i class="tk">==</i> <i class="tn">0</i> <i class="tk">else</i> <i class="ts">" "</i></span>
+<span id="L104" data-l="104">        is_final <i class="tk">=</i> idx <i class="tk">==</i> <i class="tf">len</i>(non_empty) <i class="tk">-</i> <i class="tn">1</i></span>
+<span id="L105" data-l="105">        <i class="tk">yield</i> <i class="tf">AnswerChunk</i>(</span>
+<span id="L106" data-l="106">            text<i class="tk">=</i><i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>prefix<i class="tn">}{</i>part<i class="tn">}</i><i class="ts">"</i>,</span>
+<span id="L107" data-l="107">            is_final<i class="tk">=</i>is_final,</span>
+<span id="L108" data-l="108">            sources<i class="tk">=</i>sources <i class="tk">if</i> is_final <i class="tk">else</i> (),</span>
+<span id="L109" data-l="109">        )</span>
+<span id="L110" data-l="110"></span>
+<span id="L111" data-l="111"></span>
+<span id="L112" data-l="112"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">_cancel_tasks</i>(<i class="tk">*</i>tasks: asyncio.Task[<i class="tn">object</i>]) -&gt; <i class="tn">None</i>:</span>
+<span id="L113" data-l="113">    <i class="tc">"""Cancel and drain pending tasks so asyncio never logs destroyed-task warnings."""</i></span>
+<span id="L114" data-l="114">    <i class="tk">for</i> task <i class="tk">in</i> tasks:</span>
+<span id="L115" data-l="115">        <i class="tk">if</i> <i class="tk">not</i> task.<i class="tf">done</i>():</span>
+<span id="L116" data-l="116">            task.<i class="tf">cancel</i>()</span>
+<span id="L117" data-l="117">    <i class="tk">for</i> task <i class="tk">in</i> tasks:</span>
+<span id="L118" data-l="118">        <i class="tk">if</i> task.<i class="tf">cancelled</i>() <i class="tk">or</i> <i class="tk">not</i> task.<i class="tf">done</i>():</span>
+<span id="L119" data-l="119">            <i class="tk">with</i> contextlib.<i class="tf">suppress</i>(asyncio.CancelledError, <i class="tn">Exception</i>):</span>
+<span id="L120" data-l="120">                <i class="tk">await</i> task</span>
+<span id="L121" data-l="121"></span>
+<span id="L122" data-l="122"></span>
+<span id="L123" data-l="123" class="used"><i class="tk">def</i> <i class="tf">_split_complete_sentences</i>(buffer: <i class="tn">str</i>) -&gt; tuple[list[<i class="tn">str</i>], <i class="tn">str</i>]:</span>
+<span id="L124" data-l="124">    <i class="tc">"""Split complete sentences from buffer, returning (sentences, remainder)."""</i></span>
+<span id="L125" data-l="125" class="used">    parts <i class="tk">=</i> _SENTENCE_END_RE.<i class="tf">split</i>(buffer)</span>
+<span id="L126" data-l="126">    <i class="tk">if</i> <i class="tf">len</i>(parts) <i class="tk">&lt;=</i> <i class="tn">1</i>:</span>
+<span id="L127" data-l="127">        <i class="tk">return</i> [], buffer</span>
+<span id="L128" data-l="128" class="used">    <i class="tk">return</i> parts[:<i class="tk">-</i><i class="tn">1</i>], parts[<i class="tk">-</i><i class="tn">1</i>]</span>
+<span id="L129" data-l="129"></span>
+<span id="L130" data-l="130"></span>
+<span id="L131" data-l="131"><i class="tk">class</i> <i class="tf">GroundedAnswerEngine</i>:</span>
+<span id="L132" data-l="132">    <i class="tc">"""Streams answers grounded in approved workspace chunks, else offers handoff."""</i></span>
+<span id="L133" data-l="133"></span>
+<span id="L134" data-l="134">    <i class="tk">def</i> <i class="tf">__init__</i>(</span>
+<span id="L135" data-l="135">        self,</span>
+<span id="L136" data-l="136">        <i class="tk">*</i>,</span>
+<span id="L137" data-l="137" class="used">        embedder: Embedder <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L138" data-l="138" class="used">        llm: LLM <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L139" data-l="139" class="used">        retriever: ChunkRetriever <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L140" data-l="140">        min_rrf_score: <i class="tn">float</i> <i class="tk">=</i> DEFAULT_MIN_RRF_SCORE,</span>
+<span id="L141" data-l="141">        trace_sink: TraceSink <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L142" data-l="142">        cache: AnswerCache <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L143" data-l="143">        fact_lookup: FactLookup <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L144" data-l="144">        semantic_cache_threshold: <i class="tn">float</i> <i class="tk">=</i> <i class="tn">0.92</i>,</span>
+<span id="L145" data-l="145">        reranker: Reranker <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L146" data-l="146">        reranker_timeout_ms: <i class="tn">int</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L147" data-l="147">    ) -&gt; <i class="tn">None</i>:</span>
+<span id="L148" data-l="148" class="used">        providers <i class="tk">=</i> <i class="tf">get_providers</i>()</span>
+<span id="L149" data-l="149">        self._embedder <i class="tk">=</i> embedder <i class="tk">or</i> providers.embedder</span>
+<span id="L150" data-l="150">        self._llm <i class="tk">=</i> llm <i class="tk">or</i> providers.llm</span>
+<span id="L151" data-l="151">        self._retriever <i class="tk">=</i> retriever <i class="tk">or</i> <i class="tf">PostgresRetriever</i>()</span>
+<span id="L152" data-l="152">        self._min_rrf_score <i class="tk">=</i> min_rrf_score</span>
+<span id="L153" data-l="153">        self._trace_sink <i class="tk">=</i> trace_sink <i class="tk">or</i> <i class="tf">LangfuseSink</i>()</span>
+<span id="L154" data-l="154">        self._cache <i class="tk">=</i> cache <i class="tk">or</i> <i class="tf">NoOpAnswerCache</i>()</span>
+<span id="L155" data-l="155">        self._fact_lookup <i class="tk">=</i> fact_lookup <i class="tk">or</i> <i class="tf">NoOpFactLookup</i>()</span>
+<span id="L156" data-l="156">        self._semantic_cache_threshold <i class="tk">=</i> semantic_cache_threshold</span>
+<span id="L157" data-l="157">        self._reranker <i class="tk">=</i> reranker <i class="tk">or</i> providers.reranker</span>
+<span id="L158" data-l="158">        self._reranker_timeout_ms <i class="tk">=</i> (</span>
+<span id="L159" data-l="159">            reranker_timeout_ms</span>
+<span id="L160" data-l="160">            <i class="tk">if</i> reranker_timeout_ms <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i></span>
+<span id="L161" data-l="161">            <i class="tk">else</i> <i class="tf">get_settings</i>().reranker_timeout_ms</span>
+<span id="L162" data-l="162">        )</span>
+<span id="L163" data-l="163"></span>
+<span id="L164" data-l="164">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">aclose</i>(self) -&gt; <i class="tn">None</i>:</span>
+<span id="L165" data-l="165">        <i class="tc">"""Flush pending trace uploads and close tracer resources."""</i></span>
+<span id="L166" data-l="166">        aclose <i class="tk">=</i> <i class="tf">getattr</i>(self._trace_sink, <i class="ts">"aclose"</i>, <i class="tn">None</i>)</span>
+<span id="L167" data-l="167">        <i class="tk">if</i> <i class="tf">callable</i>(aclose):</span>
+<span id="L168" data-l="168">            <i class="tk">await</i> <i class="tf">aclose</i>()</span>
+<span id="L169" data-l="169"></span>
+<span id="L170" data-l="170">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">stream_answer</i>(self, request: AnswerRequest) -&gt; AsyncIterator[AnswerChunk]:</span>
+<span id="L171" data-l="171">        <i class="tc">"""Embed, retrieve approved chunks, and stream a grounded reply or 'not sure'."""</i></span>
+<span id="L172" data-l="172">        trace <i class="tk">=</i> <i class="tf">AnswerTrace</i>(</span>
+<span id="L173" data-l="173">            workspace_id<i class="tk">=</i>request.workspace_id,</span>
+<span id="L174" data-l="174">            channel<i class="tk">=</i>request.channel,</span>
+<span id="L175" data-l="175">            sink<i class="tk">=</i>self._trace_sink,</span>
+<span id="L176" data-l="176">        )</span>
+<span id="L177" data-l="177">        outcome <i class="tk">=</i> <i class="ts">"grounded"</i></span>
+<span id="L178" data-l="178">        chunk_count <i class="tk">=</i> <i class="tn">0</i></span>
+<span id="L179" data-l="179">        rerank_status: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i></span>
+<span id="L180" data-l="180">        <i class="tk">if</i> <i class="tk">not</i> request.rules:</span>
+<span id="L181" data-l="181">            outcome <i class="tk">=</i> <i class="ts">"not_sure"</i></span>
+<span id="L182" data-l="182">            _logger.<i class="tf">error</i>(</span>
+<span id="L183" data-l="183">                <i class="ts">"answer_missing_vertical_rules"</i>,</span>
+<span id="L184" data-l="184">                workspace_id<i class="tk">=</i><i class="tn">str</i>(request.workspace_id),</span>
+<span id="L185" data-l="185">            )</span>
+<span id="L186" data-l="186">            <i class="tk">async</i> <i class="tk">for</i> chunk <i class="tk">in</i> <i class="tf">_stream_static_reply</i>(</span>
+<span id="L187" data-l="187">                <i class="tf">select_not_sure_reply</i>(request.question),</span>
+<span id="L188" data-l="188">                channel<i class="tk">=</i>request.channel,</span>
+<span id="L189" data-l="189">            ):</span>
+<span id="L190" data-l="190">                <i class="tk">yield</i> chunk</span>
+<span id="L191" data-l="191">            trace.<i class="tf">finish</i>(outcome<i class="tk">=</i>outcome, chunk_count<i class="tk">=</i><i class="tn">0</i>, rerank_status<i class="tk">=</i><i class="tn">None</i>)</span>
+<span id="L192" data-l="192">            <i class="tk">return</i></span>
+<span id="L193" data-l="193"></span>
+<span id="L194" data-l="194">        <i class="tk">async</i> <i class="tk">def</i> <i class="tf">_check_exact_cache</i>() -&gt; tuple[<i class="tn">str</i>, tuple[<i class="tn">str</i>, ...]] <i class="tk">|</i> <i class="tn">None</i>:</span>
+<span id="L195" data-l="195">            <i class="tk">try</i>:</span>
+<span id="L196" data-l="196">                <i class="tk">with</i> trace.<i class="tf">span</i>(<i class="ts">"cache"</i>):</span>
+<span id="L197" data-l="197">                    hit <i class="tk">=</i> <i class="tk">await</i> self._cache.<i class="tf">get_exact</i>(</span>
+<span id="L198" data-l="198">                        request.workspace_id,</span>
+<span id="L199" data-l="199">                        request.release_version,</span>
+<span id="L200" data-l="200">                        request.question,</span>
+<span id="L201" data-l="201">                    )</span>
+<span id="L202" data-l="202">            <i class="tk">except</i> <i class="tn">Exception</i> <i class="tk">as</i> exc:  <i class="tc"># noqa: BLE001 - cache failure must behave as a miss</i></span>
+<span id="L203" data-l="203">                _logger.<i class="tf">warning</i>(</span>
+<span id="L204" data-l="204">                    <i class="ts">"cache_exact_failed"</i>,</span>
+<span id="L205" data-l="205">                    workspace_id<i class="tk">=</i><i class="tn">str</i>(request.workspace_id),</span>
+<span id="L206" data-l="206">                    error<i class="tk">=</i><i class="tn">str</i>(exc),</span>
+<span id="L207" data-l="207">                )</span>
+<span id="L208" data-l="208">                <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L209" data-l="209">            <i class="tk">if</i> hit <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L210" data-l="210">                <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L211" data-l="211">            <i class="tk">return</i> (hit.answer_text, hit.sources)</span>
+<span id="L212" data-l="212"></span>
+<span id="L213" data-l="213">        <i class="tk">async</i> <i class="tk">def</i> <i class="tf">_check_facts</i>() -&gt; tuple[<i class="tn">str</i>, tuple[<i class="tn">str</i>, ...]] <i class="tk">|</i> <i class="tn">None</i>:</span>
+<span id="L214" data-l="214">            <i class="tk">try</i>:</span>
+<span id="L215" data-l="215">                <i class="tk">with</i> trace.<i class="tf">span</i>(<i class="ts">"fact_lookup"</i>):</span>
+<span id="L216" data-l="216">                    match <i class="tk">=</i> <i class="tk">await</i> self._fact_lookup.<i class="tf">lookup</i>(</span>
+<span id="L217" data-l="217">                        request.workspace_id,</span>
+<span id="L218" data-l="218">                        request.question,</span>
+<span id="L219" data-l="219">                        request.release_version,</span>
+<span id="L220" data-l="220">                    )</span>
+<span id="L221" data-l="221">            <i class="tk">except</i> <i class="tn">Exception</i> <i class="tk">as</i> exc:  <i class="tc"># noqa: BLE001 - fact lookup failure must behave as a miss</i></span>
+<span id="L222" data-l="222">                _logger.<i class="tf">warning</i>(</span>
+<span id="L223" data-l="223">                    <i class="ts">"fact_lookup_failed"</i>,</span>
+<span id="L224" data-l="224">                    workspace_id<i class="tk">=</i><i class="tn">str</i>(request.workspace_id),</span>
+<span id="L225" data-l="225">                    error<i class="tk">=</i><i class="tn">str</i>(exc),</span>
+<span id="L226" data-l="226">                )</span>
+<span id="L227" data-l="227">                <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L228" data-l="228">            <i class="tk">if</i> match <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L229" data-l="229">                <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L230" data-l="230">            <i class="tk">return</i> (match.answer_text, match.sources)</span>
+<span id="L231" data-l="231"></span>
+<span id="L232" data-l="232" class="used">        <i class="tk">async</i> <i class="tk">def</i> <i class="tf">_embed_question</i>() -&gt; list[<i class="tn">float</i>]:</span>
+<span id="L233" data-l="233">            <i class="tk">with</i> trace.<i class="tf">span</i>(<i class="ts">"embed"</i>):</span>
+<span id="L234" data-l="234" class="used">                [query_embedding] <i class="tk">=</i> <i class="tk">await</i> self._embedder.<i class="tf">embed</i>([request.question])</span>
+<span id="L235" data-l="235">            <i class="tk">return</i> query_embedding</span>
+<span id="L236" data-l="236"></span>
+<span id="L237" data-l="237">        use_shortcuts <i class="tk">=</i> <i class="tk">not</i> request.history</span>
+<span id="L238" data-l="238" class="used">        exact_task: asyncio.Task[tuple[<i class="tn">str</i>, tuple[<i class="tn">str</i>, ...]] <i class="tk">|</i> <i class="tn">None</i>] <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> (</span>
+<span id="L239" data-l="239" class="used">            asyncio.<i class="tf">create_task</i>(<i class="tf">_check_exact_cache</i>()) <i class="tk">if</i> use_shortcuts <i class="tk">else</i> <i class="tn">None</i></span>
+<span id="L240" data-l="240" class="used">        )</span>
+<span id="L241" data-l="241" class="used">        fact_task: asyncio.Task[tuple[<i class="tn">str</i>, tuple[<i class="tn">str</i>, ...]] <i class="tk">|</i> <i class="tn">None</i>] <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> (</span>
+<span id="L242" data-l="242" class="used">            asyncio.<i class="tf">create_task</i>(<i class="tf">_check_facts</i>()) <i class="tk">if</i> use_shortcuts <i class="tk">else</i> <i class="tn">None</i></span>
+<span id="L243" data-l="243" class="used">        )</span>
+<span id="L244" data-l="244" class="used">        embed_task <i class="tk">=</i> asyncio.<i class="tf">create_task</i>(<i class="tf">_embed_question</i>())</span>
+<span id="L245" data-l="245">        semantic_task: asyncio.Task[tuple[<i class="tn">str</i>, tuple[<i class="tn">str</i>, ...]] <i class="tk">|</i> <i class="tn">None</i>] <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i></span>
+<span id="L246" data-l="246">        retrieve_task: asyncio.Task[list[RetrievedChunk]] <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i></span>
+<span id="L247" data-l="247">        <i class="tk">try</i>:</span>
+<span id="L248" data-l="248">            <i class="tc"># 1. Exact cache hit wins first and cancels remaining work (ADR-0011).</i></span>
+<span id="L249" data-l="249">            <i class="tk">if</i> exact_task <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L250" data-l="250" class="used">                exact_hit <i class="tk">=</i> <i class="tk">await</i> exact_task</span>
+<span id="L251" data-l="251">                <i class="tk">if</i> exact_hit <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L252" data-l="252">                    outcome <i class="tk">=</i> <i class="ts">"cache_exact_hit"</i></span>
+<span id="L253" data-l="253">                    <i class="tk">async</i> <i class="tk">for</i> chunk <i class="tk">in</i> <i class="tf">_stream_static_reply</i>(</span>
+<span id="L254" data-l="254">                        exact_hit[<i class="tn">0</i>],</span>
+<span id="L255" data-l="255">                        channel<i class="tk">=</i>request.channel,</span>
+<span id="L256" data-l="256">                        sources<i class="tk">=</i>exact_hit[<i class="tn">1</i>],</span>
+<span id="L257" data-l="257">                    ):</span>
+<span id="L258" data-l="258">                        <i class="tk">yield</i> chunk</span>
+<span id="L259" data-l="259">                    <i class="tk">return</i></span>
+<span id="L260" data-l="260"></span>
+<span id="L261" data-l="261">            <i class="tc"># 2. Structured approved-fact hit skips LLM and cancels embed/retrieve.</i></span>
+<span id="L262" data-l="262">            <i class="tk">if</i> fact_task <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L263" data-l="263" class="used">                fact_hit <i class="tk">=</i> <i class="tk">await</i> fact_task</span>
+<span id="L264" data-l="264">                <i class="tk">if</i> fact_hit <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L265" data-l="265">                    outcome <i class="tk">=</i> <i class="ts">"fact_hit"</i></span>
+<span id="L266" data-l="266">                    <i class="tk">async</i> <i class="tk">for</i> chunk <i class="tk">in</i> <i class="tf">_stream_static_reply</i>(</span>
+<span id="L267" data-l="267">                        fact_hit[<i class="tn">0</i>],</span>
+<span id="L268" data-l="268">                        channel<i class="tk">=</i>request.channel,</span>
+<span id="L269" data-l="269">                        sources<i class="tk">=</i>fact_hit[<i class="tn">1</i>],</span>
+<span id="L270" data-l="270">                    ):</span>
+<span id="L271" data-l="271">                        <i class="tk">yield</i> chunk</span>
+<span id="L272" data-l="272">                    <i class="tk">return</i></span>
+<span id="L273" data-l="273"></span>
+<span id="L274" data-l="274">            <i class="tc"># 3. Embed finished or awaited; run semantic cache and hybrid retrieval in parallel.</i></span>
+<span id="L275" data-l="275">            <i class="tk">try</i>:</span>
+<span id="L276" data-l="276">                query_embedding <i class="tk">=</i> <i class="tk">await</i> embed_task</span>
+<span id="L277" data-l="277"></span>
+<span id="L278" data-l="278">                <i class="tk">async</i> <i class="tk">def</i> <i class="tf">_check_semantic_cache</i>() -&gt; tuple[<i class="tn">str</i>, tuple[<i class="tn">str</i>, ...]] <i class="tk">|</i> <i class="tn">None</i>:</span>
+<span id="L279" data-l="279">                    <i class="tk">try</i>:</span>
+<span id="L280" data-l="280">                        <i class="tk">with</i> trace.<i class="tf">span</i>(<i class="ts">"cache_semantic"</i>):</span>
+<span id="L281" data-l="281">                            hit <i class="tk">=</i> <i class="tk">await</i> self._cache.<i class="tf">get_semantic</i>(</span>
+<span id="L282" data-l="282">                                request.workspace_id,</span>
+<span id="L283" data-l="283">                                request.release_version,</span>
+<span id="L284" data-l="284">                                query_embedding,</span>
+<span id="L285" data-l="285">                                threshold<i class="tk">=</i>self._semantic_cache_threshold,</span>
+<span id="L286" data-l="286">                            )</span>
+<span id="L287" data-l="287">                    <i class="tk">except</i> <i class="tn">Exception</i> <i class="tk">as</i> exc:  <i class="tc"># noqa: BLE001 - cache failure behaves as a miss</i></span>
+<span id="L288" data-l="288">                        _logger.<i class="tf">warning</i>(</span>
+<span id="L289" data-l="289">                            <i class="ts">"cache_semantic_failed"</i>,</span>
+<span id="L290" data-l="290">                            workspace_id<i class="tk">=</i><i class="tn">str</i>(request.workspace_id),</span>
+<span id="L291" data-l="291">                            error<i class="tk">=</i><i class="tn">str</i>(exc),</span>
+<span id="L292" data-l="292">                        )</span>
+<span id="L293" data-l="293">                        <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L294" data-l="294">                    <i class="tk">if</i> hit <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L295" data-l="295">                        <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L296" data-l="296">                    <i class="tk">return</i> (hit.answer_text, hit.sources)</span>
+<span id="L297" data-l="297"></span>
+<span id="L298" data-l="298">                <i class="tk">async</i> <i class="tk">def</i> <i class="tf">_retrieve_chunks</i>() -&gt; list[RetrievedChunk]:</span>
+<span id="L299" data-l="299">                    <i class="tk">with</i> trace.<i class="tf">span</i>(<i class="ts">"retrieve"</i>):</span>
+<span id="L300" data-l="300">                        <i class="tk">return</i> <i class="tk">await</i> self._retriever.<i class="tf">retrieve</i>(</span>
+<span id="L301" data-l="301">                            request.workspace_id,</span>
+<span id="L302" data-l="302">                            request.question,</span>
+<span id="L303" data-l="303" class="used">                            query_embedding,</span>
+<span id="L304" data-l="304">                            request.release_version,</span>
+<span id="L305" data-l="305">                        )</span>
+<span id="L306" data-l="306"></span>
+<span id="L307" data-l="307">                semantic_task <i class="tk">=</i> (</span>
+<span id="L308" data-l="308">                    asyncio.<i class="tf">create_task</i>(<i class="tf">_check_semantic_cache</i>()) <i class="tk">if</i> use_shortcuts <i class="tk">else</i> <i class="tn">None</i></span>
+<span id="L309" data-l="309">                )</span>
+<span id="L310" data-l="310">                retrieve_task <i class="tk">=</i> asyncio.<i class="tf">create_task</i>(<i class="tf">_retrieve_chunks</i>())</span>
+<span id="L311" data-l="311"></span>
+<span id="L312" data-l="312">                <i class="tk">if</i> semantic_task <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L313" data-l="313">                    semantic_hit <i class="tk">=</i> <i class="tk">await</i> semantic_task</span>
+<span id="L314" data-l="314">                    <i class="tk">if</i> semantic_hit <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L315" data-l="315">                        outcome <i class="tk">=</i> <i class="ts">"cache_semantic_hit"</i></span>
+<span id="L316" data-l="316">                        <i class="tk">async</i> <i class="tk">for</i> chunk <i class="tk">in</i> <i class="tf">_stream_static_reply</i>(</span>
+<span id="L317" data-l="317">                            semantic_hit[<i class="tn">0</i>],</span>
+<span id="L318" data-l="318">                            channel<i class="tk">=</i>request.channel,</span>
+<span id="L319" data-l="319">                            sources<i class="tk">=</i>semantic_hit[<i class="tn">1</i>],</span>
+<span id="L320" data-l="320">                        ):</span>
+<span id="L321" data-l="321">                            <i class="tk">yield</i> chunk</span>
+<span id="L322" data-l="322">                        <i class="tk">return</i></span>
+<span id="L323" data-l="323"></span>
+<span id="L324" data-l="324">                chunks <i class="tk">=</i> <i class="tk">await</i> retrieve_task</span>
+<span id="L325" data-l="325">            <i class="tk">except</i> ProviderError <i class="tk">as</i> exc:</span>
+<span id="L326" data-l="326">                outcome <i class="tk">=</i> <i class="ts">"retrieval_error"</i></span>
+<span id="L327" data-l="327">                _logger.<i class="tf">warning</i>(</span>
+<span id="L328" data-l="328">                    <i class="ts">"answer_retrieval_failed"</i>,</span>
+<span id="L329" data-l="329">                    workspace_id<i class="tk">=</i><i class="tn">str</i>(request.workspace_id),</span>
+<span id="L330" data-l="330">                    provider<i class="tk">=</i>exc.provider,</span>
+<span id="L331" data-l="331">                    error<i class="tk">=</i><i class="tn">str</i>(exc),</span>
+<span id="L332" data-l="332">                )</span>
+<span id="L333" data-l="333">                <i class="tk">async</i> <i class="tk">for</i> chunk <i class="tk">in</i> <i class="tf">_stream_static_reply</i>(</span>
+<span id="L334" data-l="334">                    <i class="tf">select_not_sure_reply</i>(request.question),</span>
+<span id="L335" data-l="335">                    channel<i class="tk">=</i>request.channel,</span>
+<span id="L336" data-l="336">                ):</span>
+<span id="L337" data-l="337">                    <i class="tk">yield</i> chunk</span>
+<span id="L338" data-l="338">                <i class="tk">return</i></span>
+<span id="L339" data-l="339"></span>
+<span id="L340" data-l="340">            chunk_count <i class="tk">=</i> <i class="tf">len</i>(chunks)</span>
+<span id="L341" data-l="341">            best_score <i class="tk">=</i> <i class="tf">max</i>((c.rrf_score <i class="tk">for</i> c <i class="tk">in</i> chunks), default<i class="tk">=</i><i class="tn">0.0</i>)</span>
+<span id="L342" data-l="342" class="used">            <i class="tk">if</i> <i class="tk">not</i> chunks <i class="tk">or</i> best_score <i class="tk">&lt;</i> self._min_rrf_score:</span>
+<span id="L343" data-l="343">                outcome <i class="tk">=</i> <i class="ts">"not_sure"</i></span>
+<span id="L344" data-l="344">                _logger.<i class="tf">info</i>(</span>
+<span id="L345" data-l="345">                    <i class="ts">"answer_not_sure_fallback"</i>,</span>
+<span id="L346" data-l="346">                    workspace_id<i class="tk">=</i><i class="tn">str</i>(request.workspace_id),</span>
+<span id="L347" data-l="347">                    reason<i class="tk">=</i><i class="ts">"no_approved_match"</i>,</span>
+<span id="L348" data-l="348">                )</span>
+<span id="L349" data-l="349">                <i class="tk">async</i> <i class="tk">for</i> chunk <i class="tk">in</i> <i class="tf">_stream_static_reply</i>(</span>
+<span id="L350" data-l="350">                    <i class="tf">select_not_sure_reply</i>(request.question),</span>
+<span id="L351" data-l="351">                    channel<i class="tk">=</i>request.channel,</span>
+<span id="L352" data-l="352">                ):</span>
+<span id="L353" data-l="353">                    <i class="tk">yield</i> chunk</span>
+<span id="L354" data-l="354">                <i class="tk">return</i></span>
+<span id="L355" data-l="355"></span>
+<span id="L356" data-l="356">            <i class="tk">with</i> trace.<i class="tf">span</i>(<i class="ts">"rerank"</i>):</span>
+<span id="L357" data-l="357" class="used">                rerank_result <i class="tk">=</i> <i class="tk">await</i> <i class="tf">rerank_chunks</i>(</span>
+<span id="L358" data-l="358">                    self._reranker,</span>
+<span id="L359" data-l="359">                    request.question,</span>
+<span id="L360" data-l="360">                    chunks,</span>
+<span id="L361" data-l="361">                    timeout_ms<i class="tk">=</i>self._reranker_timeout_ms,</span>
+<span id="L362" data-l="362">                )</span>
+<span id="L363" data-l="363">            chunks <i class="tk">=</i> rerank_result.chunks</span>
+<span id="L364" data-l="364">            rerank_status <i class="tk">=</i> rerank_result.status</span>
+<span id="L365" data-l="365"></span>
+<span id="L366" data-l="366" class="used">            source_ids <i class="tk">=</i> <i class="tn">tuple</i>(<i class="tn">dict</i>.<i class="tf">fromkeys</i>(<i class="tn">str</i>(c.source_id) <i class="tk">for</i> c <i class="tk">in</i> chunks))</span>
+<span id="L367" data-l="367" class="used">            messages <i class="tk">=</i> <i class="tf">build_grounded_messages</i>(</span>
+<span id="L368" data-l="368">                request.question,</span>
+<span id="L369" data-l="369">                chunks,</span>
+<span id="L370" data-l="370">                history<i class="tk">=</i>request.history,</span>
+<span id="L371" data-l="371">                channel<i class="tk">=</i>request.channel,</span>
+<span id="L372" data-l="372">                vertical<i class="tk">=</i>request.vertical,</span>
+<span id="L373" data-l="373">                rules<i class="tk">=</i>request.rules,</span>
+<span id="L374" data-l="374">                restricted_topics<i class="tk">=</i>request.restricted_topics,</span>
+<span id="L375" data-l="375">                handoff_triggers<i class="tk">=</i>request.handoff_triggers,</span>
+<span id="L376" data-l="376">            )</span>
+<span id="L377" data-l="377"></span>
+<span id="L378" data-l="378">            sent_any <i class="tk">=</i> <i class="tn">False</i></span>
+<span id="L379" data-l="379">            <i class="tk">try</i>:</span>
+<span id="L380" data-l="380">                trace.<i class="tf">mark_llm_start</i>()</span>
+<span id="L381" data-l="381">                stream <i class="tk">=</i> (</span>
+<span id="L382" data-l="382">                    self.<i class="tf">_stream_voice_sentences</i>(messages, source_ids, trace)</span>
+<span id="L383" data-l="383">                    <i class="tk">if</i> request.channel <i class="tk">==</i> <i class="ts">"voice"</i></span>
+<span id="L384" data-l="384">                    <i class="tk">else</i> self.<i class="tf">_stream_chat_tokens</i>(messages, source_ids, trace)</span>
+<span id="L385" data-l="385">                )</span>
+<span id="L386" data-l="386">                <i class="tk">async</i> <i class="tk">for</i> chunk <i class="tk">in</i> stream:</span>
+<span id="L387" data-l="387">                    <i class="tk">if</i> chunk.text:</span>
+<span id="L388" data-l="388">                        sent_any <i class="tk">=</i> <i class="tn">True</i></span>
+<span id="L389" data-l="389">                        trace.<i class="tf">mark_first_token</i>()</span>
+<span id="L390" data-l="390">                    <i class="tk">yield</i> chunk</span>
+<span id="L391" data-l="391">            <i class="tk">except</i> ProviderError <i class="tk">as</i> exc:</span>
+<span id="L392" data-l="392">                outcome <i class="tk">=</i> <i class="ts">"provider_error"</i></span>
+<span id="L393" data-l="393">                _logger.<i class="tf">warning</i>(</span>
+<span id="L394" data-l="394">                    <i class="ts">"answer_provider_failed"</i>,</span>
+<span id="L395" data-l="395">                    workspace_id<i class="tk">=</i><i class="tn">str</i>(request.workspace_id),</span>
+<span id="L396" data-l="396">                    provider<i class="tk">=</i>exc.provider,</span>
+<span id="L397" data-l="397">                    error<i class="tk">=</i><i class="tn">str</i>(exc),</span>
+<span id="L398" data-l="398">                )</span>
+<span id="L399" data-l="399" class="used">                fallback <i class="tk">=</i> <i class="tf">select_not_sure_reply</i>(request.question)</span>
+<span id="L400" data-l="400">                <i class="tk">if</i> <i class="tk">not</i> sent_any:</span>
+<span id="L401" data-l="401">                    <i class="tk">async</i> <i class="tk">for</i> chunk <i class="tk">in</i> <i class="tf">_stream_static_reply</i>(fallback, channel<i class="tk">=</i>request.channel):</span>
+<span id="L402" data-l="402">                        <i class="tk">yield</i> chunk</span>
+<span id="L403" data-l="403">                <i class="tk">else</i>:</span>
+<span id="L404" data-l="404">                    <i class="tc"># Never glue "not sure" onto a half-streamed word; emit a separate block.</i></span>
+<span id="L405" data-l="405">                    <i class="tk">yield</i> <i class="tf">AnswerChunk</i>(text<i class="tk">=</i><i class="tk">f</i><i class="ts">"</i>\n\n<i class="tn">{</i>fallback<i class="tn">}</i><i class="ts">"</i>, is_final<i class="tk">=</i><i class="tn">True</i>, sources<i class="tk">=</i>())</span>
+<span id="L406" data-l="406">        <i class="tk">finally</i>:</span>
+<span id="L407" data-l="407" class="used">            pending <i class="tk">=</i> [</span>
+<span id="L408" data-l="408" class="used">                t</span>
+<span id="L409" data-l="409" class="used">                <i class="tk">for</i> t <i class="tk">in</i> (exact_task, fact_task, embed_task, semantic_task, retrieve_task)</span>
+<span id="L410" data-l="410" class="used">                <i class="tk">if</i> t <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i></span>
+<span id="L411" data-l="411" class="used">            ]</span>
+<span id="L412" data-l="412" class="used">            <i class="tk">await</i> <i class="tf">_cancel_tasks</i>(<i class="tk">*</i>pending)</span>
+<span id="L413" data-l="413">            trace.<i class="tf">finish</i>(</span>
+<span id="L414" data-l="414">                outcome<i class="tk">=</i>outcome,</span>
+<span id="L415" data-l="415">                chunk_count<i class="tk">=</i>chunk_count,</span>
+<span id="L416" data-l="416">                rerank_status<i class="tk">=</i>rerank_status,</span>
+<span id="L417" data-l="417">            )</span>
+<span id="L418" data-l="418"></span>
+<span id="L419" data-l="419">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">_stream_chat_tokens</i>(</span>
+<span id="L420" data-l="420">        self,</span>
+<span id="L421" data-l="421">        messages: Sequence[ChatMessage],</span>
+<span id="L422" data-l="422">        source_ids: tuple[<i class="tn">str</i>, ...],</span>
+<span id="L423" data-l="423">        trace: AnswerTrace,</span>
+<span id="L424" data-l="424">    ) -&gt; AsyncIterator[AnswerChunk]:</span>
+<span id="L425" data-l="425">        emitted_final <i class="tk">=</i> <i class="tn">False</i></span>
+<span id="L426" data-l="426">        llm_start <i class="tk">=</i> datetime.<i class="tf">now</i>(UTC)</span>
+<span id="L427" data-l="427">        llm_wait_ms <i class="tk">=</i> <i class="tn">0.0</i></span>
+<span id="L428" data-l="428" class="used">        iterator <i class="tk">=</i> self._llm.<i class="tf">stream</i>(messages).<i class="tf">__aiter__</i>()</span>
+<span id="L429" data-l="429">        <i class="tk">try</i>:</span>
+<span id="L430" data-l="430">            <i class="tk">while</i> <i class="tn">True</i>:</span>
+<span id="L431" data-l="431">                t0 <i class="tk">=</i> time.<i class="tf">perf_counter</i>()</span>
+<span id="L432" data-l="432">                <i class="tk">try</i>:</span>
+<span id="L433" data-l="433">                    token <i class="tk">=</i> <i class="tk">await</i> iterator.<i class="tf">__anext__</i>()</span>
+<span id="L434" data-l="434">                <i class="tk">except</i> <i class="tn">StopAsyncIteration</i>:</span>
+<span id="L435" data-l="435">                    <i class="tk">break</i></span>
+<span id="L436" data-l="436">                <i class="tk">finally</i>:</span>
+<span id="L437" data-l="437">                    llm_wait_ms <i class="tk">+=</i> (time.<i class="tf">perf_counter</i>() <i class="tk">-</i> t0) <i class="tk">*</i> <i class="tn">1000.0</i></span>
+<span id="L438" data-l="438">                <i class="tk">if</i> token.is_final:</span>
+<span id="L439" data-l="439">                    emitted_final <i class="tk">=</i> <i class="tn">True</i></span>
+<span id="L440" data-l="440">                    <i class="tk">yield</i> <i class="tf">AnswerChunk</i>(text<i class="tk">=</i>token.text, is_final<i class="tk">=</i><i class="tn">True</i>, sources<i class="tk">=</i>source_ids)</span>
+<span id="L441" data-l="441">                <i class="tk">else</i>:</span>
+<span id="L442" data-l="442">                    <i class="tk">yield</i> <i class="tf">AnswerChunk</i>(text<i class="tk">=</i>token.text, is_final<i class="tk">=</i><i class="tn">False</i>, sources<i class="tk">=</i>())</span>
+<span id="L443" data-l="443">            <i class="tk">if</i> <i class="tk">not</i> emitted_final:</span>
+<span id="L444" data-l="444">                <i class="tk">yield</i> <i class="tf">AnswerChunk</i>(text<i class="tk">=</i><i class="ts">""</i>, is_final<i class="tk">=</i><i class="tn">True</i>, sources<i class="tk">=</i>source_ids)</span>
+<span id="L445" data-l="445">        <i class="tk">finally</i>:</span>
+<span id="L446" data-l="446">            trace.<i class="tf">record_span</i>(<i class="ts">"llm_stream"</i>, llm_start, datetime.<i class="tf">now</i>(UTC), llm_wait_ms)</span>
+<span id="L447" data-l="447"></span>
+<span id="L448" data-l="448">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">_stream_voice_sentences</i>(</span>
+<span id="L449" data-l="449">        self,</span>
+<span id="L450" data-l="450">        messages: Sequence[ChatMessage],</span>
+<span id="L451" data-l="451">        source_ids: tuple[<i class="tn">str</i>, ...],</span>
+<span id="L452" data-l="452">        trace: AnswerTrace,</span>
+<span id="L453" data-l="453">    ) -&gt; AsyncIterator[AnswerChunk]:</span>
+<span id="L454" data-l="454">        buffer <i class="tk">=</i> <i class="ts">""</i></span>
+<span id="L455" data-l="455">        sent_first <i class="tk">=</i> <i class="tn">False</i></span>
+<span id="L456" data-l="456">        llm_start <i class="tk">=</i> datetime.<i class="tf">now</i>(UTC)</span>
+<span id="L457" data-l="457">        llm_wait_ms <i class="tk">=</i> <i class="tn">0.0</i></span>
+<span id="L458" data-l="458">        iterator <i class="tk">=</i> self._llm.<i class="tf">stream</i>(messages).<i class="tf">__aiter__</i>()</span>
+<span id="L459" data-l="459">        <i class="tk">try</i>:</span>
+<span id="L460" data-l="460">            <i class="tk">while</i> <i class="tn">True</i>:</span>
+<span id="L461" data-l="461">                t0 <i class="tk">=</i> time.<i class="tf">perf_counter</i>()</span>
+<span id="L462" data-l="462">                <i class="tk">try</i>:</span>
+<span id="L463" data-l="463">                    token <i class="tk">=</i> <i class="tk">await</i> iterator.<i class="tf">__anext__</i>()</span>
+<span id="L464" data-l="464">                <i class="tk">except</i> <i class="tn">StopAsyncIteration</i>:</span>
+<span id="L465" data-l="465">                    <i class="tk">break</i></span>
+<span id="L466" data-l="466">                <i class="tk">finally</i>:</span>
+<span id="L467" data-l="467">                    llm_wait_ms <i class="tk">+=</i> (time.<i class="tf">perf_counter</i>() <i class="tk">-</i> t0) <i class="tk">*</i> <i class="tn">1000.0</i></span>
+<span id="L468" data-l="468">                buffer <i class="tk">+=</i> token.text</span>
+<span id="L469" data-l="469" class="used">                sentences, buffer <i class="tk">=</i> <i class="tf">_split_complete_sentences</i>(buffer)</span>
+<span id="L470" data-l="470">                <i class="tk">for</i> sentence <i class="tk">in</i> sentences:</span>
+<span id="L471" data-l="471">                    <i class="tk">if</i> sentence.<i class="tf">strip</i>():</span>
+<span id="L472" data-l="472">                        prefix <i class="tk">=</i> <i class="ts">" "</i> <i class="tk">if</i> sent_first <i class="tk">else</i> <i class="ts">""</i></span>
+<span id="L473" data-l="473">                        sent_first <i class="tk">=</i> <i class="tn">True</i></span>
+<span id="L474" data-l="474">                        <i class="tk">yield</i> <i class="tf">AnswerChunk</i>(</span>
+<span id="L475" data-l="475">                            text<i class="tk">=</i><i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>prefix<i class="tn">}{</i>sentence.<i class="tf">strip</i>()<i class="tn">}</i><i class="ts">"</i>,</span>
+<span id="L476" data-l="476">                            is_final<i class="tk">=</i><i class="tn">False</i>,</span>
+<span id="L477" data-l="477">                            sources<i class="tk">=</i>(),</span>
+<span id="L478" data-l="478">                        )</span>
+<span id="L479" data-l="479">            remainder <i class="tk">=</i> buffer.<i class="tf">strip</i>()</span>
+<span id="L480" data-l="480">            prefix <i class="tk">=</i> <i class="ts">" "</i> <i class="tk">if</i> (sent_first <i class="tk">and</i> remainder) <i class="tk">else</i> <i class="ts">""</i></span>
+<span id="L481" data-l="481">            <i class="tk">yield</i> <i class="tf">AnswerChunk</i>(</span>
+<span id="L482" data-l="482">                text<i class="tk">=</i><i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>prefix<i class="tn">}{</i>remainder<i class="tn">}</i><i class="ts">"</i> <i class="tk">if</i> remainder <i class="tk">else</i> <i class="ts">""</i>,</span>
+<span id="L483" data-l="483">                is_final<i class="tk">=</i><i class="tn">True</i>,</span>
+<span id="L484" data-l="484">                sources<i class="tk">=</i>source_ids,</span>
+<span id="L485" data-l="485">            )</span>
+<span id="L486" data-l="486">        <i class="tk">finally</i>:</span>
+<span id="L487" data-l="487">            trace.<i class="tf">record_span</i>(<i class="ts">"llm_stream"</i>, llm_start, datetime.<i class="tf">now</i>(UTC), llm_wait_ms)</span>1a:[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$26"}}]}]]
+1b:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+1c:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+1d:["$","$L27",null,{"children":["$","$23",null,{"name":"Next.MetadataOutlet","children":"$@28"}]}]
+25:true
+9:300
+28:null
+9:C
+b:"$undefined"
+7:"$undefined"
+24:"$undefined"
+1e:"$undefined"

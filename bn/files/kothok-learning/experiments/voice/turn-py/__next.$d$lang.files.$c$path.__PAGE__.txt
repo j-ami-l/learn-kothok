@@ -1,0 +1,177 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T503b,<span id="L1" data-l="1"><i class="tc">"""Sound, turns and waiting, with made-up sound. Only Python is needed. The README shows how to start it.</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tc">python3 voice/turn.py               all measurements, about 2 seconds</i></span>
+<span id="L4" data-l="4"><i class="tc">python3 voice/turn.py sound.wav     also save the sound, so that you can listen to it</i></span>
+<span id="L5" data-l="5"><i class="tc">"""</i></span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7"><i class="tk">import</i> array</span>
+<span id="L8" data-l="8"><i class="tk">import</i> asyncio</span>
+<span id="L9" data-l="9"><i class="tk">import</i> math</span>
+<span id="L10" data-l="10"><i class="tk">import</i> random</span>
+<span id="L11" data-l="11"><i class="tk">import</i> sys</span>
+<span id="L12" data-l="12"><i class="tk">import</i> time</span>
+<span id="L13" data-l="13"><i class="tk">import</i> wave</span>
+<span id="L14" data-l="14"></span>
+<span id="L15" data-l="15">RATE, FRAME_MS <i class="tk">=</i> <i class="tn">16_000</i>, <i class="tn">20</i></span>
+<span id="L16" data-l="16">FRAME <i class="tk">=</i> RATE <i class="tk">*</i> FRAME_MS <i class="tk">//</i> <i class="tn">1000</i>  <i class="tc"># numbers in one frame</i></span>
+<span id="L17" data-l="17">random.<i class="tf">seed</i>(<i class="tn">7</i>)</span>
+<span id="L18" data-l="18"></span>
+<span id="L19" data-l="19"></span>
+<span id="L20" data-l="20"><i class="tc"># ---- 1. sound is a list of numbers ----</i></span>
+<span id="L21" data-l="21"><i class="tk">def</i> <i class="tf">talk</i>(ms: <i class="tn">int</i>, loud: <i class="tn">float</i> <i class="tk">=</i> <i class="tn">0.3</i>) -&gt; list[<i class="tn">float</i>]:</span>
+<span id="L22" data-l="22">    <i class="tc">"""A humming tone that gets louder and softer, about like syllables."""</i></span>
+<span id="L23" data-l="23">    <i class="tk">return</i> [loud <i class="tk">*</i> (<i class="tn">0.6</i> <i class="tk">+</i> <i class="tn">0.4</i> <i class="tk">*</i> math.<i class="tf">sin</i>(<i class="tn">2</i> <i class="tk">*</i> math.pi <i class="tk">*</i> <i class="tn">4</i> <i class="tk">*</i> i <i class="tk">/</i> RATE)) <i class="tk">*</i> math.<i class="tf">sin</i>(<i class="tn">2</i> <i class="tk">*</i> math.pi <i class="tk">*</i> <i class="tn">160</i> <i class="tk">*</i> i <i class="tk">/</i> RATE)</span>
+<span id="L24" data-l="24">            <i class="tk">for</i> i <i class="tk">in</i> <i class="tf">range</i>(RATE <i class="tk">*</i> ms <i class="tk">//</i> <i class="tn">1000</i>)]</span>
+<span id="L25" data-l="25"></span>
+<span id="L26" data-l="26"></span>
+<span id="L27" data-l="27"><i class="tk">def</i> <i class="tf">quiet</i>(ms: <i class="tn">int</i>) -&gt; list[<i class="tn">float</i>]:</span>
+<span id="L28" data-l="28">    <i class="tk">return</i> [<i class="tn">0.0</i>] <i class="tk">*</i> (RATE <i class="tk">*</i> ms <i class="tk">//</i> <i class="tn">1000</i>)</span>
+<span id="L29" data-l="29"></span>
+<span id="L30" data-l="30"></span>
+<span id="L31" data-l="31"><i class="tk">def</i> <i class="tf">add_noise</i>(sound: list[<i class="tn">float</i>], loud: <i class="tn">float</i>) -&gt; list[<i class="tn">float</i>]:</span>
+<span id="L32" data-l="32">    <i class="tk">return</i> [x <i class="tk">+</i> random.<i class="tf">gauss</i>(<i class="tn">0</i>, loud) <i class="tk">for</i> x <i class="tk">in</i> sound]</span>
+<span id="L33" data-l="33"></span>
+<span id="L34" data-l="34"></span>
+<span id="L35" data-l="35"><i class="tk">def</i> <i class="tf">to_bytes</i>(sound: list[<i class="tn">float</i>]) -&gt; <i class="tn">bytes</i>:</span>
+<span id="L36" data-l="36">    <i class="tk">return</i> array.<i class="tf">array</i>(<i class="ts">"h"</i>, (<i class="tn">int</i>(<i class="tf">max</i>(<i class="tk">-</i><i class="tn">1</i>, <i class="tf">min</i>(<i class="tn">1</i>, x)) <i class="tk">*</i> <i class="tn">32767</i>) <i class="tk">for</i> x <i class="tk">in</i> sound)).<i class="tf">tobytes</i>()</span>
+<span id="L37" data-l="37"></span>
+<span id="L38" data-l="38"></span>
+<span id="L39" data-l="39"><i class="tc"># ---- 2. VAD: is somebody speaking? ----</i></span>
+<span id="L40" data-l="40"><i class="tk">def</i> <i class="tf">loudness</i>(sound: list[<i class="tn">float</i>]) -&gt; list[<i class="tn">float</i>]:</span>
+<span id="L41" data-l="41">    <i class="tc">"""One number per frame: the root of the mean square."""</i></span>
+<span id="L42" data-l="42" class="used">    <i class="tk">return</i> [math.<i class="tf">sqrt</i>(<i class="tf">sum</i>(x <i class="tk">*</i> x <i class="tk">for</i> x <i class="tk">in</i> sound[i:i <i class="tk">+</i> FRAME]) <i class="tk">/</i> FRAME) <i class="tk">for</i> i <i class="tk">in</i> <i class="tf">range</i>(<i class="tn">0</i>, <i class="tf">len</i>(sound) <i class="tk">-</i> FRAME <i class="tk">+</i> <i class="tn">1</i>, FRAME)]</span>
+<span id="L43" data-l="43"></span>
+<span id="L44" data-l="44"></span>
+<span id="L45" data-l="45"><i class="tk">def</i> <i class="tf">is_speech</i>(frames: list[<i class="tn">float</i>], limit: <i class="tn">float</i>, min_ms: <i class="tn">int</i> <i class="tk">=</i> <i class="tn">0</i>) -&gt; list[<i class="tn">bool</i>]:</span>
+<span id="L46" data-l="46">    <i class="tc">"""Louder than the limit, for at least min_ms without a break."""</i></span>
+<span id="L47" data-l="47">    out, run <i class="tk">=</i> [], <i class="tn">0</i></span>
+<span id="L48" data-l="48">    <i class="tk">for</i> value <i class="tk">in</i> frames:</span>
+<span id="L49" data-l="49" class="used">        run <i class="tk">=</i> run <i class="tk">+</i> <i class="tn">1</i> <i class="tk">if</i> value <i class="tk">&gt;</i> limit <i class="tk">else</i> <i class="tn">0</i></span>
+<span id="L50" data-l="50" class="used">        out.<i class="tf">append</i>(run <i class="tk">&gt;</i> <i class="tn">0</i> <i class="tk">and</i> run <i class="tk">*</i> FRAME_MS <i class="tk">&gt;=</i> min_ms)</span>
+<span id="L51" data-l="51">    <i class="tk">return</i> out</span>
+<span id="L52" data-l="52"></span>
+<span id="L53" data-l="53"></span>
+<span id="L54" data-l="54"><i class="tk">def</i> <i class="tf">turns</i>(speech: list[<i class="tn">bool</i>], silence_ms: <i class="tn">int</i>) -&gt; list[<i class="tn">int</i>]:</span>
+<span id="L55" data-l="55">    <i class="tc">"""Every moment (ms) when the program thinks: the person has finished."""</i></span>
+<span id="L56" data-l="56">    ends, spoke, still <i class="tk">=</i> [], <i class="tn">False</i>, <i class="tn">0</i></span>
+<span id="L57" data-l="57">    <i class="tk">for</i> number, on <i class="tk">in</i> <i class="tf">enumerate</i>(speech, start<i class="tk">=</i><i class="tn">1</i>):</span>
+<span id="L58" data-l="58" class="used">        <i class="tk">if</i> on:</span>
+<span id="L59" data-l="59" class="used">            spoke, still <i class="tk">=</i> <i class="tn">True</i>, <i class="tn">0</i></span>
+<span id="L60" data-l="60">        <i class="tk">elif</i> spoke:</span>
+<span id="L61" data-l="61" class="used">            still <i class="tk">+=</i> FRAME_MS</span>
+<span id="L62" data-l="62" class="used">            <i class="tk">if</i> still <i class="tk">&gt;=</i> silence_ms:</span>
+<span id="L63" data-l="63" class="used">                ends.<i class="tf">append</i>(number <i class="tk">*</i> FRAME_MS)</span>
+<span id="L64" data-l="64">                spoke, still <i class="tk">=</i> <i class="tn">False</i>, <i class="tn">0</i></span>
+<span id="L65" data-l="65">    <i class="tk">return</i> ends</span>
+<span id="L66" data-l="66"></span>
+<span id="L67" data-l="67"></span>
+<span id="L68" data-l="68"><i class="tc"># ---- 3. waiting for each other, or overlapping (times are invented, from Kothok's budget) ----</i></span>
+<span id="L69" data-l="69">WORDS <i class="tk">=</i> <i class="ts">"Delivery inside Dhaka costs 60 taka. It takes one or two days. Outside Dhaka it costs 120 taka."</i>.<i class="tf">split</i>()</span>
+<span id="L70" data-l="70"></span>
+<span id="L71" data-l="71"></span>
+<span id="L72" data-l="72"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">write_words</i>():</span>
+<span id="L73" data-l="73">    <i class="tk">await</i> asyncio.<i class="tf">sleep</i>(<i class="tn">0.4</i>)  <i class="tc"># the first word of the model</i></span>
+<span id="L74" data-l="74">    <i class="tk">for</i> word <i class="tk">in</i> WORDS:</span>
+<span id="L75" data-l="75">        <i class="tk">yield</i> word</span>
+<span id="L76" data-l="76">        <i class="tk">await</i> asyncio.<i class="tf">sleep</i>(<i class="tn">0.04</i>)</span>
+<span id="L77" data-l="77"></span>
+<span id="L78" data-l="78"></span>
+<span id="L79" data-l="79"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">speak</i>(sentence: <i class="tn">str</i>) -&gt; <i class="tn">None</i>:</span>
+<span id="L80" data-l="80">    <i class="tk">await</i> asyncio.<i class="tf">sleep</i>(<i class="tn">0.2</i>)  <i class="tc"># the first sound of TTS</i></span>
+<span id="L81" data-l="81"></span>
+<span id="L82" data-l="82"></span>
+<span id="L83" data-l="83"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">first_sound</i>(overlap: <i class="tn">bool</i>) -&gt; <i class="tn">float</i>:</span>
+<span id="L84" data-l="84">    start, sentence <i class="tk">=</i> time.<i class="tf">perf_counter</i>(), []</span>
+<span id="L85" data-l="85">    <i class="tk">async</i> <i class="tk">for</i> word <i class="tk">in</i> <i class="tf">write_words</i>():</span>
+<span id="L86" data-l="86">        sentence.<i class="tf">append</i>(word)</span>
+<span id="L87" data-l="87">        <i class="tk">if</i> overlap <i class="tk">and</i> word.<i class="tf">endswith</i>(<i class="ts">"."</i>):</span>
+<span id="L88" data-l="88">            <i class="tk">break</i></span>
+<span id="L89" data-l="89">    <i class="tk">await</i> <i class="tf">speak</i>(<i class="ts">" "</i>.<i class="tf">join</i>(sentence))</span>
+<span id="L90" data-l="90">    <i class="tk">return</i> (time.<i class="tf">perf_counter</i>() <i class="tk">-</i> start) <i class="tk">*</i> <i class="tn">1000</i></span>
+<span id="L91" data-l="91"></span>
+<span id="L92" data-l="92"></span>
+<span id="L93" data-l="93"><i class="tc"># ---- 4. packets that come too late (an invented network) ----</i></span>
+<span id="L94" data-l="94"><i class="tk">def</i> <i class="tf">late</i>(buffer_ms: <i class="tn">int</i>, delays: list[<i class="tn">float</i>]) -&gt; <i class="tn">float</i>:</span>
+<span id="L95" data-l="95">    <i class="tk">return</i> <i class="tn">100</i> <i class="tk">*</i> <i class="tf">sum</i>(d <i class="tk">&gt;</i> buffer_ms <i class="tk">for</i> d <i class="tk">in</i> delays) <i class="tk">/</i> <i class="tf">len</i>(delays)</span>
+<span id="L96" data-l="96"></span>
+<span id="L97" data-l="97"></span>
+<span id="L98" data-l="98"><i class="tk">def</i> <i class="tf">main</i>() -&gt; <i class="tn">None</i>:</span>
+<span id="L99" data-l="99">    <i class="tc"># speaks 1.2 s, thinks for 0.24 s, speaks 0.8 s, then is silent</i></span>
+<span id="L100" data-l="100">    clean <i class="tk">=</i> <i class="tf">quiet</i>(<i class="tn">300</i>) <i class="tk">+</i> <i class="tf">talk</i>(<i class="tn">1200</i>) <i class="tk">+</i> <i class="tf">quiet</i>(<i class="tn">240</i>) <i class="tk">+</i> <i class="tf">talk</i>(<i class="tn">800</i>) <i class="tk">+</i> <i class="tf">quiet</i>(<i class="tn">1200</i>)</span>
+<span id="L101" data-l="101">    sound <i class="tk">=</i> <i class="tf">add_noise</i>(clean, <i class="tn">0.01</i>)</span>
+<span id="L102" data-l="102">    <i class="tk">if</i> <i class="tf">len</i>(sys.argv) <i class="tk">&gt;</i> <i class="tn">1</i>:</span>
+<span id="L103" data-l="103">        <i class="tk">with</i> wave.<i class="tf">open</i>(sys.argv[<i class="tn">1</i>], <i class="ts">"wb"</i>) <i class="tk">as</i> f:</span>
+<span id="L104" data-l="104">            f.<i class="tf">setnchannels</i>(<i class="tn">1</i>), f.<i class="tf">setsampwidth</i>(<i class="tn">2</i>), f.<i class="tf">setframerate</i>(RATE)</span>
+<span id="L105" data-l="105">            f.<i class="tf">writeframes</i>(<i class="tf">to_bytes</i>(sound))</span>
+<span id="L106" data-l="106">        <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"saved </i><i class="tn">{</i>sys.argv[<i class="tn">1</i>]<i class="tn">}</i><i class="ts">"</i>)</span>
+<span id="L107" data-l="107"></span>
+<span id="L108" data-l="108">    data, seconds <i class="tk">=</i> <i class="tf">to_bytes</i>(sound), <i class="tf">len</i>(sound) <i class="tk">/</i> RATE</span>
+<span id="L109" data-l="109">    <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"</i>\n<i class="ts">1. Sound</i>\n  <i class="tn">{</i>seconds<i class="tk">:.2f</i><i class="tn">}</i><i class="ts"> s = </i><i class="tn">{</i><i class="tf">len</i>(sound)<i class="tk">:,</i><i class="tn">}</i><i class="ts"> numbers = </i><i class="tn">{</i><i class="tf">len</i>(data) <i class="tk">/</i> <i class="tn">1000</i><i class="tk">:.0f</i><i class="tn">}</i><i class="ts"> KB, that is </i><i class="tn">{</i><i class="tf">len</i>(data) <i class="tk">/</i> <i class="tn">1000</i> <i class="tk">/</i> seconds<i class="tk">:.0f</i><i class="tn">}</i><i class="ts"> KB per second"</i>)</span>
+<span id="L110" data-l="110">    <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"  one frame of </i><i class="tn">{</i>FRAME_MS<i class="tn">}</i><i class="ts"> ms = </i><i class="tn">{</i>FRAME<i class="tn">}</i><i class="ts"> numbers = </i><i class="tn">{</i>FRAME <i class="tk">*</i> <i class="tn">2}</i><i class="ts"> bytes"</i>)</span>
+<span id="L111" data-l="111"></span>
+<span id="L112" data-l="112">    frames <i class="tk">=</i> <i class="tf">loudness</i>(sound)</span>
+<span id="L113" data-l="113">    <i class="tf">print</i>(<i class="ts">"\n2. Loudness, one sign for 40 ms\n  "</i> <i class="tk">+</i> <i class="ts">""</i>.<i class="tf">join</i>(<i class="ts">"▁▂▃▄▅▆▇█"</i>[<i class="tf">min</i>(<i class="tn">7</i>, <i class="tn">int</i>(<i class="tf">max</i>(pair) <i class="tk">*</i> <i class="tn">30</i>))] <i class="tk">for</i> pair <i class="tk">in</i> <i class="tf">zip</i>(frames[::<i class="tn">2</i>], frames[<i class="tn">1</i>::<i class="tn">2</i>])))</span>
+<span id="L114" data-l="114">    <i class="tf">print</i>(<i class="ts">"  the person really stops at 2540 ms"</i>)</span>
+<span id="L115" data-l="115">    <i class="tk">for</i> silence <i class="tk">in</i> (<i class="tn">150</i>, <i class="tn">300</i>, <i class="tn">800</i>):</span>
+<span id="L116" data-l="116">        found <i class="tk">=</i> <i class="tf">turns</i>(<i class="tf">is_speech</i>(frames, <i class="tn">0.05</i>), silence)</span>
+<span id="L117" data-l="117">        <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"  wait for </i><i class="tn">{</i>silence<i class="tn">}</i><i class="ts"> ms of silence: finished at </i><i class="tn">{</i><i class="ts">', '</i>.<i class="tf">join</i>(<i class="tf">map</i>(<i class="tn">str</i>, found))<i class="tn">}</i><i class="ts"> ms</i><i class="tn">{</i><i class="ts">'   ◄ cut in!'</i> <i class="tk">if</i> <i class="tf">len</i>(found) <i class="tk">&gt;</i> <i class="tn">1</i> <i class="tk">else</i> <i class="ts">''</i><i class="tn">}</i><i class="ts">"</i>)</span>
+<span id="L118" data-l="118"></span>
+<span id="L119" data-l="119">    tv <i class="tk">=</i> <i class="tf">loudness</i>(<i class="tf">add_noise</i>(clean, <i class="tn">0.08</i>))</span>
+<span id="L120" data-l="120">    floor <i class="tk">=</i> <i class="tf">sorted</i>(tv)[<i class="tf">len</i>(tv) <i class="tk">//</i> <i class="tn">10</i>]</span>
+<span id="L121" data-l="121">    <i class="tf">print</i>(<i class="ts">"\n3. A loud room (a TV is on)"</i>)</span>
+<span id="L122" data-l="122">    <i class="tk">for</i> name, limit <i class="tk">in</i> ((<i class="ts">"fixed limit 0.05"</i>, <i class="tn">0.05</i>), (<i class="tk">f</i><i class="ts">"limit from the room, 1.5 x </i><i class="tn">{</i>floor<i class="tk">:.2f</i><i class="tn">}</i><i class="ts">"</i>, <i class="tn">1.5</i> <i class="tk">*</i> floor)):</span>
+<span id="L123" data-l="123">        found <i class="tk">=</i> <i class="tf">turns</i>(<i class="tf">is_speech</i>(tv, limit), <i class="tn">300</i>)</span>
+<span id="L124" data-l="124">        <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"  </i><i class="tn">{</i>name<i class="tn">}</i><i class="ts">: </i><i class="tn">{</i><i class="ts">'finished at '</i> <i class="tk">+</i> <i class="ts">', '</i>.<i class="tf">join</i>(<i class="tf">map</i>(<i class="tn">str</i>, found)) <i class="tk">+</i> <i class="ts">' ms'</i> <i class="tk">if</i> found <i class="tk">else</i> <i class="ts">'never finished'</i><i class="tn">}{</i><i class="ts">'   ◄ cut in!'</i> <i class="tk">if</i> <i class="tf">len</i>(found) <i class="tk">&gt;</i> <i class="tn">1</i> <i class="tk">else</i> <i class="ts">''</i><i class="tn">}</i><i class="ts">"</i>)</span>
+<span id="L125" data-l="125"></span>
+<span id="L126" data-l="126">    door <i class="tk">=</i> <i class="tf">loudness</i>(<i class="tf">add_noise</i>(<i class="tf">quiet</i>(<i class="tn">400</i>) <i class="tk">+</i> <i class="tf">talk</i>(<i class="tn">60</i>, <i class="tn">0.9</i>) <i class="tk">+</i> <i class="tf">quiet</i>(<i class="tn">400</i>), <i class="tn">0.01</i>))</span>
+<span id="L127" data-l="127">    <i class="tf">print</i>(<i class="ts">"\n4. A door closes (60 ms, very loud) while the agent is speaking"</i>)</span>
+<span id="L128" data-l="128">    <i class="tk">for</i> least <i class="tk">in</i> (<i class="tn">0</i>, <i class="tn">200</i>):</span>
+<span id="L129" data-l="129">        <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"  speech must last </i><i class="tn">{</i>least<i class="tn">}</i><i class="ts"> ms: </i><i class="tn">{</i><i class="ts">'agent stops talking'</i> <i class="tk">if</i> <i class="tf">any</i>(<i class="tf">is_speech</i>(door, <i class="tn">0.05</i>, least)) <i class="tk">else</i> <i class="ts">'agent goes on'</i><i class="tn">}</i><i class="ts">"</i>)</span>
+<span id="L130" data-l="130"></span>
+<span id="L131" data-l="131">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">race</i>() -&gt; list[<i class="tn">float</i>]:</span>
+<span id="L132" data-l="132">        <i class="tk">return</i> <i class="tn">list</i>(<i class="tk">await</i> asyncio.<i class="tf">gather</i>(<i class="tf">first_sound</i>(<i class="tn">False</i>), <i class="tf">first_sound</i>(<i class="tn">True</i>)))</span>
+<span id="L133" data-l="133"></span>
+<span id="L134" data-l="134">    whole, first <i class="tk">=</i> asyncio.<i class="tf">run</i>(<i class="tf">race</i>())</span>
+<span id="L135" data-l="135">    <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"</i>\n<i class="ts">5. First sound after the question is known (model and TTS are played)</i>\n<i class="ts">  wait for the whole answer: </i><i class="tn">{</i>whole<i class="tk">:.0f</i><i class="tn">}</i><i class="ts"> ms</i>\n<i class="ts">  start with the first sentence: </i><i class="tn">{</i>first<i class="tk">:.0f</i><i class="tn">}</i><i class="ts"> ms"</i>)</span>
+<span id="L136" data-l="136"></span>
+<span id="L137" data-l="137">    delays <i class="tk">=</i> [random.<i class="tf">expovariate</i>(<i class="tn">1</i> <i class="tk">/</i> <i class="tn">15</i>) <i class="tk">for</i> _ <i class="tk">in</i> <i class="tf">range</i>(<i class="tn">20_000</i>)]</span>
+<span id="L138" data-l="138">    <i class="tf">print</i>(<i class="ts">"\n6. Packets that come too late, with an average delay of 15 ms"</i>)</span>
+<span id="L139" data-l="139">    <i class="tk">for</i> size <i class="tk">in</i> (<i class="tn">0</i>, <i class="tn">20</i>, <i class="tn">40</i>, <i class="tn">60</i>, <i class="tn">100</i>):</span>
+<span id="L140" data-l="140">        <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"  buffer </i><i class="tn">{</i>size<i class="tk">:3</i><i class="tn">}</i><i class="ts"> ms: </i><i class="tn">{</i><i class="tf">late</i>(size, delays)<i class="tk">:5.1f</i><i class="tn">}</i><i class="ts"> % lost"</i>)</span>
+<span id="L141" data-l="141"></span>
+<span id="L142" data-l="142"></span>
+<span id="L143" data-l="143"><i class="tk">if</i> <i class="tn">__name__</i> <i class="tk">==</i> <i class="ts">"__main__"</i>:</span>
+<span id="L144" data-l="144">    <i class="tf">main</i>()</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok-learning/experiments/voice/turn.py"}],[null,["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","g20",{"children":[["$","$L11",null,{"href":"/bn/guides/g20-voice/","children":"Voice, শব্দ থেকে ফোনের মতো কথা"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/experiments/voice/turn-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"turn.py · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/experiments/voice/turn.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/experiments/voice/turn-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/experiments/voice/turn-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok-learning/experiments/voice/turn-py/"}],["$","meta","5",{"property":"og:title","content":"turn.py"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/experiments/voice/turn.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/experiments/voice/turn-py/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"turn.py"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/experiments/voice/turn.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

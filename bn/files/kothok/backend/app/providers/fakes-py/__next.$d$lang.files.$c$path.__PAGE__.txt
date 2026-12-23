@@ -1,0 +1,158 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+1a:"ViewportBoundary"
+1b:I[1453,["$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok/backend/app/providers/fakes.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 214","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"যারা এই ফাইল ব্যবহার করে"}],false,[["$","path","kothok/backend/app/providers/registry.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 114 350 114"}],["$","path","kothok/backend/app/providers/base.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 114C304 114 300 114 350 114"}],["$","path","kothok/backend/app/modules/answer_engine/engine.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 174C304 174 300 114 350 114"}]],[],[["$","$L11","kothok/backend/app/providers/registry.py",{"href":"/bn/files/kothok/backend/app/providers/registry-py/","aria-label":"kothok/backend/app/providers/registry.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"providers/registry.py"}]]}]}],["$","$L11","kothok/backend/app/providers/base.py",{"href":"/bn/files/kothok/backend/app/providers/base-py/","aria-label":"kothok/backend/app/providers/base.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":119,"className":"mono","children":"providers/base.py"}]]}]}],["$","$L11","kothok/backend/app/modules/answer_engine/engine.py",{"href":"/bn/files/kothok/backend/app/modules/answer_engine/engine-py/","aria-label":"kothok/backend/app/modules/answer_engine/engine.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":179,"className":"mono","children":"answer_engine/engine.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":119,"className":"mono","children":"providers/fakes.py"}]]}],[]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/providers/registry.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/backend/app/providers/registry-py/","children":["$","code",null,{"children":"kothok/backend/app/providers/registry.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/23-grounded-answers/#pic-w-23","children":["ধাপে ধাপে দেখুন",": ","প্রমাণের ওপর উত্তর, আর \"নিশ্চিত নই\""]}]}]]}],["$","li","kothok/backend/app/providers/base.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/backend/app/providers/base-py/","children":["$","code",null,{"children":"kothok/backend/app/providers/base.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/guides/g10-embeddings-pgvector/#pic-w-g10","children":["ধাপে ধাপে দেখুন",": ","Embedding আর pgvector"]}]}]]}],["$","li","kothok/backend/app/modules/answer_engine/engine.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/backend/app/modules/answer_engine/engine-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/answer_engine/engine.py"}]}],["$","small",null,{"children":"$L12"}]]}]]}]]}],"$L13"]}]],"$L14"],"$L15"]}]],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/app/providers/fakes-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"fakes.py · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/providers/fakes.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/providers/fakes-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/providers/fakes-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/app/providers/fakes-py/"}],["$","meta","5",{"property":"og:title","content":"fakes.py"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/providers/fakes.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/providers/fakes-py/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"fakes.py"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/providers/fakes.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"lfW25zm14Lmi4-rPI6Xy8"}
+22:I[1453,["$4"],"OutletBoundary"]
+12:["$","$L11",null,{"href":"/bn/guides/g16-testing/#pic-w-g16","children":["ধাপে ধাপে দেখুন",": ","শূন্য থেকে test: pytest আর Vitest"]}]
+13:["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","p",null,{"className":"note","children":"আমাদের উদাহরণে কেউ না"}]]}]
+14:["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","23",{"children":[["$","$L11",null,{"href":"/bn/lessons/23-grounded-answers/","children":"প্রমাণের ওপর উত্তর, আর \"নিশ্চিত নই\""}],["$","small",null,{"children":"পর্ব 5: উত্তর বের হয়"}]]}],["$","li","g01",{"children":[["$","$L11",null,{"href":"/bn/guides/g01-python/","children":"Kothok-এর জন্য যতটুকু Python লাগে"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}],["$","li","g20",{"children":[["$","$L11",null,{"href":"/bn/guides/g20-voice/","children":"Voice, শব্দ থেকে ফোনের মতো কথা"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}],["$","li","36",{"children":[["$","$L11",null,{"href":"/bn/lessons/36-voice-pipeline/","children":"Voice: শব্দ থেকে উত্তর, উত্তর থেকে শব্দ"}],["$","small",null,{"children":"পর্ব 8: কাস্টমারের কাছে পৌঁছানো"}]]}],["$","li","g10",{"children":[["$","$L11",null,{"href":"/bn/guides/g10-embeddings-pgvector/","children":"Embedding আর pgvector"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}],["$","li","g16",{"children":[["$","$L11",null,{"href":"/bn/guides/g16-testing/","children":"শূন্য থেকে test: pytest আর Vitest"}],["$","small",null,{"children":"টুলের গাইড: শূন্য থেকে গভীর"}]]}]]}]]}]}]
+21:T3056,<span id="L1" data-l="1"><i class="tc">"""Deterministic fake providers for unit tests and CI (AGENTS.md §7)."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">from</i> collections.abc <i class="tk">import</i> AsyncIterator, Sequence</span>
+<span id="L4" data-l="4"></span>
+<span id="L5" data-l="5"><i class="tk">from</i> app.providers.base <i class="tk">import</i> (</span>
+<span id="L6" data-l="6">    AudioChunk,</span>
+<span id="L7" data-l="7">    ChatMessage,</span>
+<span id="L8" data-l="8">    ProviderError,</span>
+<span id="L9" data-l="9">    ProviderTimeoutError,</span>
+<span id="L10" data-l="10">    TokenChunk,</span>
+<span id="L11" data-l="11">    TranscriptChunk,</span>
+<span id="L12" data-l="12">)</span>
+<span id="L13" data-l="13"></span>
+<span id="L14" data-l="14"></span>
+<span id="L15" data-l="15"><i class="tk">class</i> <i class="tf">FakeLLM</i>:</span>
+<span id="L16" data-l="16">    <i class="tc">"""Deterministic streaming LLM for tests without network or API keys."""</i></span>
+<span id="L17" data-l="17"></span>
+<span id="L18" data-l="18">    <i class="tk">def</i> <i class="tf">__init__</i>(</span>
+<span id="L19" data-l="19">        self,</span>
+<span id="L20" data-l="20">        <i class="tk">*</i>,</span>
+<span id="L21" data-l="21">        response_text: <i class="tn">str</i> <i class="tk">=</i> <i class="ts">"আমি নিশ্চিত নই, আপনাকে একজন প্রতিনিধির সাথে যুক্ত করছি।"</i>,</span>
+<span id="L22" data-l="22">        fail_with: ProviderError <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>,</span>
+<span id="L23" data-l="23">    ) -&gt; <i class="tn">None</i>:</span>
+<span id="L24" data-l="24">        self._response_text <i class="tk">=</i> response_text</span>
+<span id="L25" data-l="25">        self._fail_with <i class="tk">=</i> fail_with</span>
+<span id="L26" data-l="26"></span>
+<span id="L27" data-l="27">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">stream</i>(</span>
+<span id="L28" data-l="28">        self,</span>
+<span id="L29" data-l="29">        messages: Sequence[ChatMessage],</span>
+<span id="L30" data-l="30">        <i class="tk">*</i>,</span>
+<span id="L31" data-l="31">        max_tokens: <i class="tn">int</i> <i class="tk">=</i> <i class="tn">512</i>,</span>
+<span id="L32" data-l="32">        timeout: <i class="tn">float</i> <i class="tk">=</i> <i class="tn">15.0</i>,  <i class="tc"># noqa: ASYNC109</i></span>
+<span id="L33" data-l="33">    ) -&gt; AsyncIterator[TokenChunk]:</span>
+<span id="L34" data-l="34">        <i class="tk">if</i> timeout <i class="tk">&lt;=</i> <i class="tn">0</i>:</span>
+<span id="L35" data-l="35">            <i class="tk">raise</i> <i class="tf">ProviderTimeoutError</i>(<i class="ts">"fake-llm"</i>, <i class="ts">"timeout must be positive"</i>)</span>
+<span id="L36" data-l="36">        <i class="tk">if</i> self._fail_with <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L37" data-l="37">            <i class="tk">raise</i> self._fail_with</span>
+<span id="L38" data-l="38">        _ <i class="tk">=</i> messages</span>
+<span id="L39" data-l="39" class="used">        words <i class="tk">=</i> self._response_text.<i class="tf">split</i>(<i class="ts">" "</i>)</span>
+<span id="L40" data-l="40">        <i class="tk">for</i> idx, word <i class="tk">in</i> <i class="tf">enumerate</i>(words):</span>
+<span id="L41" data-l="41">            <i class="tk">if</i> idx <i class="tk">&gt;=</i> max_tokens:</span>
+<span id="L42" data-l="42">                <i class="tk">break</i></span>
+<span id="L43" data-l="43">            prefix <i class="tk">=</i> <i class="ts">""</i> <i class="tk">if</i> idx <i class="tk">==</i> <i class="tn">0</i> <i class="tk">else</i> <i class="ts">" "</i></span>
+<span id="L44" data-l="44">            <i class="tk">yield</i> <i class="tf">TokenChunk</i>(text<i class="tk">=</i><i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>prefix<i class="tn">}{</i>word<i class="tn">}</i><i class="ts">"</i>, is_final<i class="tk">=</i>idx <i class="tk">==</i> <i class="tf">len</i>(words) <i class="tk">-</i> <i class="tn">1</i>)</span>
+<span id="L45" data-l="45"></span>
+<span id="L46" data-l="46"></span>
+<span id="L47" data-l="47"><i class="tk">class</i> <i class="tf">FakeEmbedder</i>:</span>
+<span id="L48" data-l="48">    <i class="tc">"""Deterministic fixed-dimension embedder for tests."""</i></span>
+<span id="L49" data-l="49"></span>
+<span id="L50" data-l="50">    <i class="tk">def</i> <i class="tf">__init__</i>(self, <i class="tk">*</i>, dimensions: <i class="tn">int</i> <i class="tk">=</i> <i class="tn">8</i>) -&gt; <i class="tn">None</i>:</span>
+<span id="L51" data-l="51">        self._dimensions <i class="tk">=</i> dimensions</span>
+<span id="L52" data-l="52"></span>
+<span id="L53" data-l="53" class="used">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">embed</i>(self, texts: Sequence[<i class="tn">str</i>]) -&gt; list[list[<i class="tn">float</i>]]:</span>
+<span id="L54" data-l="54">        vectors: list[list[<i class="tn">float</i>]] <i class="tk">=</i> []</span>
+<span id="L55" data-l="55">        <i class="tk">for</i> text <i class="tk">in</i> texts:</span>
+<span id="L56" data-l="56">            seed <i class="tk">=</i> <i class="tn">float</i>((<i class="tf">sum</i>(<i class="tf">ord</i>(ch) <i class="tk">for</i> ch <i class="tk">in</i> text) <i class="tk">%</i> <i class="tn">97</i>) <i class="tk">+</i> <i class="tn">1</i>) <i class="tk">/</i> <i class="tn">100.0</i></span>
+<span id="L57" data-l="57">            vectors.<i class="tf">append</i>([seed <i class="tk">for</i> _ <i class="tk">in</i> <i class="tf">range</i>(self._dimensions)])</span>
+<span id="L58" data-l="58">        <i class="tk">return</i> vectors</span>
+<span id="L59" data-l="59"></span>
+<span id="L60" data-l="60"></span>
+<span id="L61" data-l="61"><i class="tk">class</i> <i class="tf">FakeReranker</i>:</span>
+<span id="L62" data-l="62">    <i class="tc">"""Deterministic reranker that scores documents in descending order."""</i></span>
+<span id="L63" data-l="63"></span>
+<span id="L64" data-l="64">    <i class="tk">def</i> <i class="tf">__init__</i>(self, <i class="tk">*</i>, fail_with: ProviderError <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>) -&gt; <i class="tn">None</i>:</span>
+<span id="L65" data-l="65">        self._fail_with <i class="tk">=</i> fail_with</span>
+<span id="L66" data-l="66"></span>
+<span id="L67" data-l="67">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">rerank</i>(</span>
+<span id="L68" data-l="68">        self,</span>
+<span id="L69" data-l="69">        query: <i class="tn">str</i>,</span>
+<span id="L70" data-l="70">        docs: Sequence[<i class="tn">str</i>],</span>
+<span id="L71" data-l="71">        <i class="tk">*</i>,</span>
+<span id="L72" data-l="72">        timeout: <i class="tn">float</i> <i class="tk">=</i> <i class="tn">0.12</i>,  <i class="tc"># noqa: ASYNC109</i></span>
+<span id="L73" data-l="73">    ) -&gt; list[<i class="tn">float</i>]:</span>
+<span id="L74" data-l="74">        _ <i class="tk">=</i> query</span>
+<span id="L75" data-l="75">        <i class="tk">if</i> timeout <i class="tk">&lt;=</i> <i class="tn">0</i>:</span>
+<span id="L76" data-l="76">            <i class="tk">raise</i> <i class="tf">ProviderTimeoutError</i>(<i class="ts">"fake-reranker"</i>, <i class="ts">"rerank timed out"</i>)</span>
+<span id="L77" data-l="77">        <i class="tk">if</i> self._fail_with <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L78" data-l="78">            <i class="tk">raise</i> self._fail_with</span>
+<span id="L79" data-l="79">        count <i class="tk">=</i> <i class="tf">len</i>(docs)</span>
+<span id="L80" data-l="80">        <i class="tk">if</i> count <i class="tk">==</i> <i class="tn">0</i>:</span>
+<span id="L81" data-l="81">            <i class="tk">return</i> []</span>
+<span id="L82" data-l="82">        <i class="tk">return</i> [<i class="tf">round</i>(<i class="tn">1.0</i> <i class="tk">-</i> (idx <i class="tk">/</i> count), <i class="tn">4</i>) <i class="tk">for</i> idx <i class="tk">in</i> <i class="tf">range</i>(count)]</span>
+<span id="L83" data-l="83"></span>
+<span id="L84" data-l="84"></span>
+<span id="L85" data-l="85" class="used"><i class="tk">class</i> <i class="tf">FakeSTT</i>:</span>
+<span id="L86" data-l="86">    <i class="tc">"""Deterministic streaming STT returning one final Bangla transcript."""</i></span>
+<span id="L87" data-l="87"></span>
+<span id="L88" data-l="88">    <i class="tk">def</i> <i class="tf">__init__</i>(self, <i class="tk">*</i>, transcript: <i class="tn">str</i> <i class="tk">=</i> <i class="ts">"ঢাকার ভিতরে ডেলিভারি চার্জ কত?"</i>) -&gt; <i class="tn">None</i>:</span>
+<span id="L89" data-l="89">        self._transcript <i class="tk">=</i> transcript</span>
+<span id="L90" data-l="90"></span>
+<span id="L91" data-l="91">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">stream_transcripts</i>(</span>
+<span id="L92" data-l="92">        self,</span>
+<span id="L93" data-l="93">        audio_chunks: AsyncIterator[<i class="tn">bytes</i>],</span>
+<span id="L94" data-l="94">        <i class="tk">*</i>,</span>
+<span id="L95" data-l="95">        language: <i class="tn">str</i> <i class="tk">=</i> <i class="ts">"bn"</i>,</span>
+<span id="L96" data-l="96">        phrase_hints: Sequence[<i class="tn">str</i>] <i class="tk">=</i> (),</span>
+<span id="L97" data-l="97">    ) -&gt; AsyncIterator[TranscriptChunk]:</span>
+<span id="L98" data-l="98">        _ <i class="tk">=</i> phrase_hints</span>
+<span id="L99" data-l="99">        <i class="tk">async</i> <i class="tk">for</i> _chunk <i class="tk">in</i> audio_chunks:</span>
+<span id="L100" data-l="100">            <i class="tk">pass</i></span>
+<span id="L101" data-l="101">        <i class="tk">yield</i> <i class="tf">TranscriptChunk</i>(text<i class="tk">=</i>self._transcript, is_final<i class="tk">=</i><i class="tn">True</i>, language<i class="tk">=</i>language)</span>
+<span id="L102" data-l="102"></span>
+<span id="L103" data-l="103"></span>
+<span id="L104" data-l="104"><i class="tk">class</i> <i class="tf">FakeTTS</i>:</span>
+<span id="L105" data-l="105">    <i class="tc">"""Deterministic streaming TTS returning one silent PCM-like byte chunk per text chunk."""</i></span>
+<span id="L106" data-l="106"></span>
+<span id="L107" data-l="107">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">synthesize</i>(</span>
+<span id="L108" data-l="108">        self,</span>
+<span id="L109" data-l="109">        text_chunks: AsyncIterator[<i class="tn">str</i>],</span>
+<span id="L110" data-l="110">        <i class="tk">*</i>,</span>
+<span id="L111" data-l="111">        voice: <i class="tn">str</i> <i class="tk">=</i> <i class="ts">"bn-BD-default"</i>,</span>
+<span id="L112" data-l="112">    ) -&gt; AsyncIterator[AudioChunk]:</span>
+<span id="L113" data-l="113">        _ <i class="tk">=</i> voice</span>
+<span id="L114" data-l="114">        buffered: list[<i class="tn">str</i>] <i class="tk">=</i> []</span>
+<span id="L115" data-l="115">        <i class="tk">async</i> <i class="tk">for</i> chunk <i class="tk">in</i> text_chunks:</span>
+<span id="L116" data-l="116">            buffered.<i class="tf">append</i>(chunk)</span>
+<span id="L117" data-l="117">            <i class="tk">yield</i> <i class="tf">AudioChunk</i>(data<i class="tk">=</i>chunk.<i class="tf">encode</i>(<i class="ts">"utf-8"</i>), is_final<i class="tk">=</i><i class="tn">False</i>)</span>
+<span id="L118" data-l="118">        <i class="tk">if</i> <i class="tk">not</i> buffered:</span>
+<span id="L119" data-l="119">            <i class="tk">yield</i> <i class="tf">AudioChunk</i>(data<i class="tk">=</i><i class="tk">b</i><i class="ts">""</i>, is_final<i class="tk">=</i><i class="tn">True</i>)</span>
+<span id="L120" data-l="120">        <i class="tk">else</i>:</span>
+<span id="L121" data-l="121">            <i class="tk">yield</i> <i class="tf">AudioChunk</i>(data<i class="tk">=</i><i class="tk">b</i><i class="ts">""</i>, is_final<i class="tk">=</i><i class="tn">True</i>)</span>15:[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$21"}}]}]]
+16:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+17:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+18:["$","$L22",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+20:true
+9:300
+23:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"

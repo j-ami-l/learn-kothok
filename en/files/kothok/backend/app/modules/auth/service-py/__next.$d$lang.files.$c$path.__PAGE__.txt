@@ -1,0 +1,321 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+1b:"ViewportBoundary"
+1c:I[1453,["$4"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[1453,["$4"],"$1d"]
+1f:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok/backend/app/modules/auth/service.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 214","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"Used by"}],["$","text",null,{"className":"elabel","x":821,"y":"16","children":"This file uses"}],[["$","path","kothok/backend/app/modules/auth/router.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 114 350 114"}],["$","path","kothok/frontend/src/api/client.ts",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 114C304 114 300 114 350 114"}],["$","path","kothok/backend/app/modules/sources/router.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 174C304 174 300 114 350 114"}]],[["$","path","kothok/backend/app/core/errors.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 114C650 114 646 114 696 114"}]],[["$","$L11","kothok/backend/app/modules/auth/router.py",{"href":"/en/files/kothok/backend/app/modules/auth/router-py/","aria-label":"kothok/backend/app/modules/auth/router.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"auth/router.py"}]]}]}],["$","$L11","kothok/frontend/src/api/client.ts",{"href":"/en/files/kothok/frontend/src/api/client-ts/","aria-label":"kothok/frontend/src/api/client.ts","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":119,"className":"mono","children":"api/client.ts"}]]}]}],["$","$L11","kothok/backend/app/modules/sources/router.py",{"href":"/en/files/kothok/backend/app/modules/sources/router-py/","aria-label":"kothok/backend/app/modules/sources/router.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":179,"className":"mono","children":"sources/router.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":119,"className":"mono","children":"auth/service.py"}]]}],[["$","$L11","kothok/backend/app/core/errors.py",{"href":"/en/files/kothok/backend/app/core/errors-py/","aria-label":"kothok/backend/app/core/errors.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":119,"className":"mono","children":"core/errors.py"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/modules/auth/router.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/auth/router-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/auth/router.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/14-auth/#pic-w-14","children":["see it step by step",": ","Sign-in, sessions, CSRF, roles"]}]}]]}],["$","li","kothok/frontend/src/api/client.ts",{"children":[["$","$L11",null,{"href":"/en/files/kothok/frontend/src/api/client-ts/","children":["$","code",null,{"children":"kothok/frontend/src/api/client.ts"}]}],["$","small",null,{"children":"$L12"}]]}],"$L13"]}]]}],"$L14"]}]],"$L15"],"$L16"]}]],["$L17","$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/app/modules/auth/service-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"service.py · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/auth/service.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/auth/service-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/auth/service-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/app/modules/auth/service-py/"}],["$","meta","5",{"property":"og:title","content":"service.py"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/auth/service.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/auth/service-py/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"service.py"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/backend/app/modules/auth/service.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$9"}},"u":"$@21","b":"lfW25zm14Lmi4-rPI6Xy8"}
+23:I[1453,["$4"],"OutletBoundary"]
+12:["$","$L11",null,{"href":"/en/lessons/14-auth/#pic-w-14","children":["see it step by step",": ","Sign-in, sessions, CSRF, roles"]}]
+13:["$","li","kothok/backend/app/modules/sources/router.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/sources/router-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/sources/router.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/guides/g03-fastapi-in-kothok/#pic-w-g03","children":["see it step by step",": ","FastAPI the way Kothok uses it"]}]}]]}]
+14:["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/core/errors.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/core/errors-py/","children":["$","code",null,{"children":"kothok/backend/app/core/errors.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/guides/g03-fastapi-in-kothok/#pic-w-g03","children":["see it step by step",": ","FastAPI the way Kothok uses it"]}]}]]}]]}]]}]
+15:["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","14",{"children":[["$","$L11",null,{"href":"/en/lessons/14-auth/","children":"Sign-in, sessions, CSRF, roles"}],["$","small",null,{"children":"Part 3: Backend"}]]}],["$","li","g03",{"children":[["$","$L11",null,{"href":"/en/guides/g03-fastapi-in-kothok/","children":"FastAPI the way Kothok uses it"}],["$","small",null,{"children":"Tool guides: zero to deep"}]]}]]}]]}]}]
+22:T7504,<span id="L1" data-l="1"><i class="tc">"""Session cookie, DB session, and CSRF protection helpers (FR-1.02, NFR-S-05, ADR-0018)."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> base64</span>
+<span id="L4" data-l="4"><i class="tk">import</i> hashlib</span>
+<span id="L5" data-l="5"><i class="tk">import</i> hmac</span>
+<span id="L6" data-l="6"><i class="tk">import</i> json</span>
+<span id="L7" data-l="7"><i class="tk">import</i> secrets</span>
+<span id="L8" data-l="8"><i class="tk">import</i> uuid</span>
+<span id="L9" data-l="9"><i class="tk">from</i> collections.abc <i class="tk">import</i> Awaitable, Callable</span>
+<span id="L10" data-l="10"><i class="tk">from</i> datetime <i class="tk">import</i> UTC, datetime, timedelta</span>
+<span id="L11" data-l="11"></span>
+<span id="L12" data-l="12"><i class="tk">from</i> fastapi <i class="tk">import</i> Depends, Request, Response</span>
+<span id="L13" data-l="13"><i class="tk">from</i> fastapi.responses <i class="tk">import</i> JSONResponse</span>
+<span id="L14" data-l="14"><i class="tk">from</i> sqlalchemy <i class="tk">import</i> text</span>
+<span id="L15" data-l="15"><i class="tk">from</i> sqlalchemy.exc <i class="tk">import</i> IntegrityError</span>
+<span id="L16" data-l="16"><i class="tk">from</i> starlette.middleware.base <i class="tk">import</i> BaseHTTPMiddleware, RequestResponseEndpoint</span>
+<span id="L17" data-l="17"></span>
+<span id="L18" data-l="18"><i class="tk">from</i> app.core.config <i class="tk">import</i> Settings, get_settings</span>
+<span id="L19" data-l="19"><i class="tk">from</i> app.core.db <i class="tk">import</i> get_session_factory, uuid7</span>
+<span id="L20" data-l="20"><i class="tk">from</i> app.core.errors <i class="tk">import</i> ConflictError, ForbiddenError, UnauthorizedError</span>
+<span id="L21" data-l="21"><i class="tk">from</i> app.modules.auth.oauth <i class="tk">import</i> GoogleUserInfo</span>
+<span id="L22" data-l="22"><i class="tk">from</i> app.modules.auth.schemas <i class="tk">import</i> AuthUserResponse, WorkspaceRole, WorkspaceUser</span>
+<span id="L23" data-l="23"></span>
+<span id="L24" data-l="24">SESSION_COOKIE_NAME <i class="tk">=</i> <i class="ts">"kothok_session"</i></span>
+<span id="L25" data-l="25">CSRF_COOKIE_NAME <i class="tk">=</i> <i class="ts">"kothok_csrf"</i></span>
+<span id="L26" data-l="26">CSRF_HEADER_NAME <i class="tk">=</i> <i class="ts">"X-CSRF-Token"</i></span>
+<span id="L27" data-l="27">OAUTH_STATE_COOKIE_NAME <i class="tk">=</i> <i class="ts">"kothok_oauth_state"</i></span>
+<span id="L28" data-l="28">SESSION_TTL_DAYS <i class="tk">=</i> <i class="tn">7</i></span>
+<span id="L29" data-l="29">_STATE_CHANGING_METHODS <i class="tk">=</i> <i class="tn">frozenset</i>({<i class="ts">"POST"</i>, <i class="ts">"PUT"</i>, <i class="ts">"PATCH"</i>, <i class="ts">"DELETE"</i>})</span>
+<span id="L30" data-l="30">_CSRF_EXEMPT_PATHS <i class="tk">=</i> <i class="tn">frozenset</i>({<i class="ts">"/api/v1/auth/dev-login"</i>})</span>
+<span id="L31" data-l="31"></span>
+<span id="L32" data-l="32"></span>
+<span id="L33" data-l="33"><i class="tk">def</i> <i class="tf">_sign</i>(payload: <i class="tn">str</i>, secret: <i class="tn">str</i>) -&gt; <i class="tn">str</i>:</span>
+<span id="L34" data-l="34">    <i class="tk">return</i> hmac.<i class="tf">new</i>(secret.<i class="tf">encode</i>(<i class="ts">"utf-8"</i>), payload.<i class="tf">encode</i>(<i class="ts">"ascii"</i>), hashlib.sha256).<i class="tf">hexdigest</i>()</span>
+<span id="L35" data-l="35"></span>
+<span id="L36" data-l="36"></span>
+<span id="L37" data-l="37" class="used"><i class="tk">def</i> <i class="tf">hash_token</i>(raw_token: <i class="tn">str</i>) -&gt; <i class="tn">str</i>:</span>
+<span id="L38" data-l="38">    <i class="tc">"""Return SHA-256 hex digest of an opaque session token."""</i></span>
+<span id="L39" data-l="39">    <i class="tk">return</i> hashlib.<i class="tf">sha256</i>(raw_token.<i class="tf">encode</i>(<i class="ts">"utf-8"</i>)).<i class="tf">hexdigest</i>()</span>
+<span id="L40" data-l="40"></span>
+<span id="L41" data-l="41"></span>
+<span id="L42" data-l="42"><i class="tk">def</i> <i class="tf">sign_state</i>(state: <i class="tn">str</i>, secret: <i class="tn">str</i>) -&gt; <i class="tn">str</i>:</span>
+<span id="L43" data-l="43">    <i class="tc">"""Sign an OAuth state value for an HttpOnly cookie."""</i></span>
+<span id="L44" data-l="44">    <i class="tk">return</i> <i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>state<i class="tn">}</i><i class="ts">.</i><i class="tn">{</i><i class="tf">_sign</i>(state, secret)<i class="tn">}</i><i class="ts">"</i></span>
+<span id="L45" data-l="45"></span>
+<span id="L46" data-l="46"></span>
+<span id="L47" data-l="47" class="used"><i class="tk">def</i> <i class="tf">verify_state</i>(cookie_val: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i>, state: <i class="tn">str</i>, secret: <i class="tn">str</i>) -&gt; <i class="tn">bool</i>:</span>
+<span id="L48" data-l="48">    <i class="tc">"""Verify that the OAuth state matches the signed state cookie."""</i></span>
+<span id="L49" data-l="49">    <i class="tk">if</i> <i class="tk">not</i> cookie_val <i class="tk">or</i> <i class="ts">"."</i> <i class="tk">not</i> <i class="tk">in</i> cookie_val <i class="tk">or</i> <i class="tk">not</i> state:</span>
+<span id="L50" data-l="50">        <i class="tk">return</i> <i class="tn">False</i></span>
+<span id="L51" data-l="51">    cookie_state, sig <i class="tk">=</i> cookie_val.<i class="tf">rsplit</i>(<i class="ts">"."</i>, <i class="tn">1</i>)</span>
+<span id="L52" data-l="52">    <i class="tk">if</i> <i class="tk">not</i> hmac.<i class="tf">compare_digest</i>(cookie_state, state):</span>
+<span id="L53" data-l="53">        <i class="tk">return</i> <i class="tn">False</i></span>
+<span id="L54" data-l="54">    <i class="tk">return</i> hmac.<i class="tf">compare_digest</i>(sig, <i class="tf">_sign</i>(cookie_state, secret))</span>
+<span id="L55" data-l="55"></span>
+<span id="L56" data-l="56"></span>
+<span id="L57" data-l="57"><i class="tk">def</i> <i class="tf">sign_session</i>(user: AuthUserResponse, secret: <i class="tn">str</i>) -&gt; <i class="tn">str</i>:</span>
+<span id="L58" data-l="58">    <i class="tc">"""Serialize and HMAC-SHA256 sign an AuthUserResponse (used by dev-login)."""</i></span>
+<span id="L59" data-l="59">    raw <i class="tk">=</i> json.<i class="tf">dumps</i>(user.<i class="tf">model_dump</i>(mode<i class="tk">=</i><i class="ts">"json"</i>), separators<i class="tk">=</i>(<i class="ts">","</i>, <i class="ts">":"</i>)).<i class="tf">encode</i>(<i class="ts">"utf-8"</i>)</span>
+<span id="L60" data-l="60">    payload_b64 <i class="tk">=</i> base64.<i class="tf">urlsafe_b64encode</i>(raw).<i class="tf">decode</i>(<i class="ts">"ascii"</i>)</span>
+<span id="L61" data-l="61">    <i class="tk">return</i> <i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>payload_b64<i class="tn">}</i><i class="ts">.</i><i class="tn">{</i><i class="tf">_sign</i>(payload_b64, secret)<i class="tn">}</i><i class="ts">"</i></span>
+<span id="L62" data-l="62"></span>
+<span id="L63" data-l="63"></span>
+<span id="L64" data-l="64"><i class="tk">def</i> <i class="tf">verify_session</i>(token: <i class="tn">str</i>, secret: <i class="tn">str</i>) -&gt; AuthUserResponse:</span>
+<span id="L65" data-l="65">    <i class="tc">"""Verify an HMAC-signed dev session cookie value and return the user."""</i></span>
+<span id="L66" data-l="66">    <i class="tk">if</i> <i class="ts">"."</i> <i class="tk">not</i> <i class="tk">in</i> token:</span>
+<span id="L67" data-l="67">        <i class="tk">raise</i> <i class="tf">UnauthorizedError</i>(<i class="ts">"Invalid session token"</i>)</span>
+<span id="L68" data-l="68">    payload_b64, sig <i class="tk">=</i> token.<i class="tf">rsplit</i>(<i class="ts">"."</i>, <i class="tn">1</i>)</span>
+<span id="L69" data-l="69">    expected <i class="tk">=</i> <i class="tf">_sign</i>(payload_b64, secret)</span>
+<span id="L70" data-l="70">    <i class="tk">if</i> <i class="tk">not</i> hmac.<i class="tf">compare_digest</i>(sig, expected):</span>
+<span id="L71" data-l="71">        <i class="tk">raise</i> <i class="tf">UnauthorizedError</i>(<i class="ts">"Invalid session signature"</i>)</span>
+<span id="L72" data-l="72">    <i class="tk">try</i>:</span>
+<span id="L73" data-l="73">        raw <i class="tk">=</i> base64.<i class="tf">urlsafe_b64decode</i>(payload_b64.<i class="tf">encode</i>(<i class="ts">"ascii"</i>))</span>
+<span id="L74" data-l="74">        <i class="tk">return</i> AuthUserResponse.<i class="tf">model_validate_json</i>(raw)</span>
+<span id="L75" data-l="75">    <i class="tk">except</i> <i class="tn">Exception</i> <i class="tk">as</i> exc:</span>
+<span id="L76" data-l="76">        <i class="tk">raise</i> <i class="tf">UnauthorizedError</i>(<i class="ts">"Malformed session payload"</i>) <i class="tk">from</i> exc</span>
+<span id="L77" data-l="77"></span>
+<span id="L78" data-l="78"></span>
+<span id="L79" data-l="79"><i class="tk">def</i> <i class="tf">set_auth_cookies</i>(</span>
+<span id="L80" data-l="80">    response: Response,</span>
+<span id="L81" data-l="81">    session_token: <i class="tn">str</i>,</span>
+<span id="L82" data-l="82">    csrf_token: <i class="tn">str</i>,</span>
+<span id="L83" data-l="83">    settings: Settings,</span>
+<span id="L84" data-l="84">) -&gt; <i class="tn">None</i>:</span>
+<span id="L85" data-l="85">    <i class="tc">"""Set HttpOnly session cookie and readable double-submit CSRF cookie."""</i></span>
+<span id="L86" data-l="86">    is_prod <i class="tk">=</i> settings.app_env <i class="tk">==</i> <i class="ts">"production"</i></span>
+<span id="L87" data-l="87">    domain <i class="tk">=</i> settings.cookie_domain <i class="tk">or</i> <i class="tn">None</i></span>
+<span id="L88" data-l="88">    response.<i class="tf">set_cookie</i>(</span>
+<span id="L89" data-l="89">        key<i class="tk">=</i>SESSION_COOKIE_NAME,</span>
+<span id="L90" data-l="90">        value<i class="tk">=</i>session_token,</span>
+<span id="L91" data-l="91" class="used">        httponly<i class="tk">=</i><i class="tn">True</i>,</span>
+<span id="L92" data-l="92">        samesite<i class="tk">=</i><i class="ts">"lax"</i>,</span>
+<span id="L93" data-l="93">        secure<i class="tk">=</i>is_prod,</span>
+<span id="L94" data-l="94">        domain<i class="tk">=</i>domain,</span>
+<span id="L95" data-l="95">    )</span>
+<span id="L96" data-l="96">    response.<i class="tf">set_cookie</i>(</span>
+<span id="L97" data-l="97">        key<i class="tk">=</i>CSRF_COOKIE_NAME,</span>
+<span id="L98" data-l="98">        value<i class="tk">=</i>csrf_token,</span>
+<span id="L99" data-l="99">        httponly<i class="tk">=</i><i class="tn">False</i>,</span>
+<span id="L100" data-l="100">        samesite<i class="tk">=</i><i class="ts">"lax"</i>,</span>
+<span id="L101" data-l="101">        secure<i class="tk">=</i>is_prod,</span>
+<span id="L102" data-l="102">        domain<i class="tk">=</i>domain,</span>
+<span id="L103" data-l="103">    )</span>
+<span id="L104" data-l="104"></span>
+<span id="L105" data-l="105"></span>
+<span id="L106" data-l="106"><i class="tk">def</i> <i class="tf">clear_auth_cookies</i>(response: Response, settings: Settings) -&gt; <i class="tn">None</i>:</span>
+<span id="L107" data-l="107">    <i class="tc">"""Clear session and CSRF cookies on sign-out."""</i></span>
+<span id="L108" data-l="108">    domain <i class="tk">=</i> settings.cookie_domain <i class="tk">or</i> <i class="tn">None</i></span>
+<span id="L109" data-l="109">    response.<i class="tf">delete_cookie</i>(key<i class="tk">=</i>SESSION_COOKIE_NAME, domain<i class="tk">=</i>domain)</span>
+<span id="L110" data-l="110">    response.<i class="tf">delete_cookie</i>(key<i class="tk">=</i>CSRF_COOKIE_NAME, domain<i class="tk">=</i>domain)</span>
+<span id="L111" data-l="111"></span>
+<span id="L112" data-l="112"></span>
+<span id="L113" data-l="113" class="used"><i class="tk">def</i> <i class="tf">verify_csrf</i>(request: Request) -&gt; <i class="tn">None</i>:</span>
+<span id="L114" data-l="114">    <i class="tc">"""Verify double-submit CSRF cookie matches X-CSRF-Token header (NFR-S-05)."""</i></span>
+<span id="L115" data-l="115">    cookie_token <i class="tk">=</i> request.cookies.<i class="tf">get</i>(CSRF_COOKIE_NAME)</span>
+<span id="L116" data-l="116">    header_token <i class="tk">=</i> request.headers.<i class="tf">get</i>(CSRF_HEADER_NAME)</span>
+<span id="L117" data-l="117">    <i class="tk">if</i> <i class="tk">not</i> cookie_token <i class="tk">or</i> <i class="tk">not</i> header_token:</span>
+<span id="L118" data-l="118">        <i class="tk">raise</i> <i class="tf">ForbiddenError</i>(<i class="ts">"Missing CSRF token"</i>)</span>
+<span id="L119" data-l="119">    <i class="tk">if</i> <i class="tk">not</i> hmac.<i class="tf">compare_digest</i>(cookie_token, header_token):</span>
+<span id="L120" data-l="120">        <i class="tk">raise</i> <i class="tf">ForbiddenError</i>(<i class="ts">"Invalid CSRF token"</i>)</span>
+<span id="L121" data-l="121"></span>
+<span id="L122" data-l="122"></span>
+<span id="L123" data-l="123"><i class="tk">class</i> <i class="tf">CSRFMiddleware</i>(<i class="tf">BaseHTTPMiddleware</i>):</span>
+<span id="L124" data-l="124">    <i class="tc">"""Enforce CSRF on every cookie-authenticated state-changing request (NFR-S-05)."""</i></span>
+<span id="L125" data-l="125"></span>
+<span id="L126" data-l="126">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">dispatch</i>(self, request: Request, call_next: RequestResponseEndpoint) -&gt; Response:</span>
+<span id="L127" data-l="127">        <i class="tk">if</i> (</span>
+<span id="L128" data-l="128">            request.method <i class="tk">in</i> _STATE_CHANGING_METHODS</span>
+<span id="L129" data-l="129">            <i class="tk">and</i> SESSION_COOKIE_NAME <i class="tk">in</i> request.cookies</span>
+<span id="L130" data-l="130">            <i class="tk">and</i> request.url.path <i class="tk">not</i> <i class="tk">in</i> _CSRF_EXEMPT_PATHS</span>
+<span id="L131" data-l="131">        ):</span>
+<span id="L132" data-l="132">            <i class="tk">try</i>:</span>
+<span id="L133" data-l="133">                <i class="tf">verify_csrf</i>(request)</span>
+<span id="L134" data-l="134">            <i class="tk">except</i> ForbiddenError <i class="tk">as</i> exc:</span>
+<span id="L135" data-l="135">                <i class="tk">return</i> <i class="tf">JSONResponse</i>(</span>
+<span id="L136" data-l="136">                    status_code<i class="tk">=</i>exc.status_code,</span>
+<span id="L137" data-l="137">                    content<i class="tk">=</i>{<i class="ts">"code"</i>: exc.code, <i class="ts">"message"</i>: exc.message, <i class="ts">"details"</i>: exc.details},</span>
+<span id="L138" data-l="138">                )</span>
+<span id="L139" data-l="139">        <i class="tk">return</i> <i class="tk">await</i> <i class="tf">call_next</i>(request)</span>
+<span id="L140" data-l="140"></span>
+<span id="L141" data-l="141"></span>
+<span id="L142" data-l="142"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">upsert_app_user_and_create_session</i>(user_info: GoogleUserInfo) -&gt; <i class="tn">str</i>:</span>
+<span id="L143" data-l="143">    <i class="tc">"""Persist verified Google user and create a server-side session; return raw token."""</i></span>
+<span id="L144" data-l="144">    <i class="tk">if</i> <i class="tk">not</i> user_info.email_verified:</span>
+<span id="L145" data-l="145">        <i class="tk">raise</i> <i class="tf">UnauthorizedError</i>(<i class="ts">"Google email is not verified"</i>)</span>
+<span id="L146" data-l="146"></span>
+<span id="L147" data-l="147" class="used">    raw_token <i class="tk">=</i> secrets.<i class="tf">token_urlsafe</i>(<i class="tn">32</i>)</span>
+<span id="L148" data-l="148" class="used">    token_digest <i class="tk">=</i> <i class="tf">hash_token</i>(raw_token)</span>
+<span id="L149" data-l="149">    expires_at <i class="tk">=</i> datetime.<i class="tf">now</i>(UTC) <i class="tk">+</i> <i class="tf">timedelta</i>(days<i class="tk">=</i>SESSION_TTL_DAYS)</span>
+<span id="L150" data-l="150"></span>
+<span id="L151" data-l="151">    factory <i class="tk">=</i> <i class="tf">get_session_factory</i>()</span>
+<span id="L152" data-l="152">    <i class="tk">try</i>:</span>
+<span id="L153" data-l="153">        <i class="tk">async</i> <i class="tk">with</i> <i class="tf">factory</i>() <i class="tk">as</i> session, session.<i class="tf">begin</i>():</span>
+<span id="L154" data-l="154">            user_id: uuid.UUID <i class="tk">=</i> (</span>
+<span id="L155" data-l="155">                <i class="tk">await</i> session.<i class="tf">execute</i>(</span>
+<span id="L156" data-l="156">                    <i class="tf">text</i>(<i class="ts">"SELECT upsert_app_user(:id, :sub, :email, :name)"</i>),</span>
+<span id="L157" data-l="157">                    {</span>
+<span id="L158" data-l="158">                        <i class="ts">"id"</i>: <i class="tf">uuid7</i>(),</span>
+<span id="L159" data-l="159">                        <i class="ts">"sub"</i>: user_info.sub,</span>
+<span id="L160" data-l="160">                        <i class="ts">"email"</i>: user_info.email,</span>
+<span id="L161" data-l="161">                        <i class="ts">"name"</i>: user_info.name,</span>
+<span id="L162" data-l="162">                    },</span>
+<span id="L163" data-l="163">                )</span>
+<span id="L164" data-l="164">            ).<i class="tf">scalar_one</i>()</span>
+<span id="L165" data-l="165"></span>
+<span id="L166" data-l="166">            <i class="tk">await</i> session.<i class="tf">execute</i>(</span>
+<span id="L167" data-l="167">                <i class="tf">text</i>(<i class="ts">"SELECT accept_pending_invites(:email, :uid)"</i>),</span>
+<span id="L168" data-l="168">                {<i class="ts">"email"</i>: user_info.email, <i class="ts">"uid"</i>: user_id},</span>
+<span id="L169" data-l="169">            )</span>
+<span id="L170" data-l="170"></span>
+<span id="L171" data-l="171">            <i class="tk">await</i> session.<i class="tf">execute</i>(</span>
+<span id="L172" data-l="172">                <i class="tf">text</i>(<i class="ts">"SELECT create_user_session(:id, :uid, :thash, :exp, :wid)"</i>),</span>
+<span id="L173" data-l="173">                {</span>
+<span id="L174" data-l="174">                    <i class="ts">"id"</i>: <i class="tf">uuid7</i>(),</span>
+<span id="L175" data-l="175">                    <i class="ts">"uid"</i>: user_id,</span>
+<span id="L176" data-l="176">                    <i class="ts">"thash"</i>: token_digest,</span>
+<span id="L177" data-l="177">                    <i class="ts">"exp"</i>: expires_at,</span>
+<span id="L178" data-l="178">                    <i class="ts">"wid"</i>: <i class="tn">None</i>,</span>
+<span id="L179" data-l="179">                },</span>
+<span id="L180" data-l="180">            )</span>
+<span id="L181" data-l="181">    <i class="tk">except</i> IntegrityError <i class="tk">as</i> exc:</span>
+<span id="L182" data-l="182">        <i class="tk">raise</i> <i class="tf">ConflictError</i>(</span>
+<span id="L183" data-l="183">            <i class="ts">"Email is already linked to another account"</i>,</span>
+<span id="L184" data-l="184">            code<i class="tk">=</i><i class="ts">"account_conflict"</i>,</span>
+<span id="L185" data-l="185">        ) <i class="tk">from</i> exc</span>
+<span id="L186" data-l="186">    <i class="tk">return</i> raw_token</span>
+<span id="L187" data-l="187"></span>
+<span id="L188" data-l="188"></span>
+<span id="L189" data-l="189" class="used"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">_resolve_db_session</i>(raw_token: <i class="tn">str</i>) -&gt; AuthUserResponse:</span>
+<span id="L190" data-l="190">    token_digest <i class="tk">=</i> <i class="tf">hash_token</i>(raw_token)</span>
+<span id="L191" data-l="191">    factory <i class="tk">=</i> <i class="tf">get_session_factory</i>()</span>
+<span id="L192" data-l="192">    <i class="tk">async</i> <i class="tk">with</i> <i class="tf">factory</i>() <i class="tk">as</i> session, session.<i class="tf">begin</i>():</span>
+<span id="L193" data-l="193">        row <i class="tk">=</i> (</span>
+<span id="L194" data-l="194">            <i class="tk">await</i> session.<i class="tf">execute</i>(</span>
+<span id="L195" data-l="195">                <i class="tf">text</i>(<i class="ts">"SELECT user_id, workspace_id, email, role FROM resolve_session(:thash)"</i>),</span>
+<span id="L196" data-l="196">                {<i class="ts">"thash"</i>: token_digest},</span>
+<span id="L197" data-l="197">            )</span>
+<span id="L198" data-l="198">        ).<i class="tf">first</i>()</span>
+<span id="L199" data-l="199">    <i class="tk">if</i> row <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L200" data-l="200">        <i class="tk">raise</i> <i class="tf">UnauthorizedError</i>(<i class="ts">"Invalid or expired session"</i>)</span>
+<span id="L201" data-l="201">    workspace_id <i class="tk">=</i> uuid.<i class="tf">UUID</i>(<i class="tn">str</i>(row.workspace_id)) <i class="tk">if</i> row.workspace_id <i class="tk">else</i> <i class="tn">None</i></span>
+<span id="L202" data-l="202">    <i class="tk">return</i> <i class="tf">AuthUserResponse</i>(</span>
+<span id="L203" data-l="203">        user_id<i class="tk">=</i>uuid.<i class="tf">UUID</i>(<i class="tn">str</i>(row.user_id)),</span>
+<span id="L204" data-l="204">        email<i class="tk">=</i><i class="tn">str</i>(row.email),</span>
+<span id="L205" data-l="205">        workspace_id<i class="tk">=</i>workspace_id,</span>
+<span id="L206" data-l="206">        role<i class="tk">=</i><i class="tn">str</i>(row.role) <i class="tk">if</i> row.role <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i> <i class="tk">else</i> <i class="tn">None</i>,</span>
+<span id="L207" data-l="207">    )</span>
+<span id="L208" data-l="208"></span>
+<span id="L209" data-l="209"></span>
+<span id="L210" data-l="210"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">switch_db_session_workspace</i>(</span>
+<span id="L211" data-l="211">    raw_token: <i class="tn">str</i>,</span>
+<span id="L212" data-l="212">    user_id: uuid.UUID,</span>
+<span id="L213" data-l="213">    workspace_id: uuid.UUID,</span>
+<span id="L214" data-l="214">) -&gt; <i class="tn">str</i>:</span>
+<span id="L215" data-l="215">    <i class="tc">"""Switch active workspace on a DB session after verifying membership."""</i></span>
+<span id="L216" data-l="216">    token_digest <i class="tk">=</i> <i class="tf">hash_token</i>(raw_token)</span>
+<span id="L217" data-l="217">    factory <i class="tk">=</i> <i class="tf">get_session_factory</i>()</span>
+<span id="L218" data-l="218">    <i class="tk">async</i> <i class="tk">with</i> <i class="tf">factory</i>() <i class="tk">as</i> session, session.<i class="tf">begin</i>():</span>
+<span id="L219" data-l="219">        role: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> (</span>
+<span id="L220" data-l="220">            <i class="tk">await</i> session.<i class="tf">execute</i>(</span>
+<span id="L221" data-l="221">                <i class="tf">text</i>(<i class="ts">"SELECT switch_session_workspace(:thash, :uid, :wid)"</i>),</span>
+<span id="L222" data-l="222">                {<i class="ts">"thash"</i>: token_digest, <i class="ts">"uid"</i>: user_id, <i class="ts">"wid"</i>: workspace_id},</span>
+<span id="L223" data-l="223">            )</span>
+<span id="L224" data-l="224">        ).<i class="tf">scalar_one</i>()</span>
+<span id="L225" data-l="225">    <i class="tk">if</i> role <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L226" data-l="226">        <i class="tk">raise</i> <i class="tf">ForbiddenError</i>(<i class="ts">"Not a member of this workspace"</i>)</span>
+<span id="L227" data-l="227">    <i class="tk">return</i> role</span>
+<span id="L228" data-l="228"></span>
+<span id="L229" data-l="229"></span>
+<span id="L230" data-l="230"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">revoke_db_session</i>(raw_token: <i class="tn">str</i>) -&gt; <i class="tn">None</i>:</span>
+<span id="L231" data-l="231">    <i class="tc">"""Revoke a server-side session row if token is an opaque DB token."""</i></span>
+<span id="L232" data-l="232">    <i class="tc"># </i><i class="tk">TODO</i><i class="tc">(#32): Add arq cron job in scheduler to purge expired and revoked sessions.</i></span>
+<span id="L233" data-l="233">    <i class="tk">if</i> <i class="ts">"."</i> <i class="tk">in</i> raw_token:</span>
+<span id="L234" data-l="234">        <i class="tk">return</i></span>
+<span id="L235" data-l="235">    token_digest <i class="tk">=</i> <i class="tf">hash_token</i>(raw_token)</span>
+<span id="L236" data-l="236">    factory <i class="tk">=</i> <i class="tf">get_session_factory</i>()</span>
+<span id="L237" data-l="237">    <i class="tk">async</i> <i class="tk">with</i> <i class="tf">factory</i>() <i class="tk">as</i> session, session.<i class="tf">begin</i>():</span>
+<span id="L238" data-l="238">        <i class="tk">await</i> session.<i class="tf">execute</i>(</span>
+<span id="L239" data-l="239">            <i class="tf">text</i>(<i class="ts">"SELECT revoke_user_session(:thash)"</i>),</span>
+<span id="L240" data-l="240">            {<i class="ts">"thash"</i>: token_digest},</span>
+<span id="L241" data-l="241">        )</span>
+<span id="L242" data-l="242"></span>
+<span id="L243" data-l="243"></span>
+<span id="L244" data-l="244" class="used"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">current_user</i>(</span>
+<span id="L245" data-l="245">    request: Request,</span>
+<span id="L246" data-l="246">    settings: Settings <i class="tk">=</i> <i class="tf">Depends</i>(get_settings),  <i class="tc"># noqa: B008</i></span>
+<span id="L247" data-l="247">) -&gt; AuthUserResponse:</span>
+<span id="L248" data-l="248">    <i class="tc">"""FastAPI dependency returning the authenticated user from the session cookie."""</i></span>
+<span id="L249" data-l="249">    token <i class="tk">=</i> request.cookies.<i class="tf">get</i>(SESSION_COOKIE_NAME)</span>
+<span id="L250" data-l="250">    <i class="tk">if</i> <i class="tk">not</i> token:</span>
+<span id="L251" data-l="251">        <i class="tk">raise</i> <i class="tf">UnauthorizedError</i>(<i class="ts">"Not authenticated"</i>)</span>
+<span id="L252" data-l="252">    <i class="tk">if</i> <i class="ts">"."</i> <i class="tk">in</i> token:</span>
+<span id="L253" data-l="253">        <i class="tk">if</i> settings.app_env <i class="tk">==</i> <i class="ts">"production"</i>:</span>
+<span id="L254" data-l="254">            <i class="tk">raise</i> <i class="tf">UnauthorizedError</i>(<i class="ts">"Dev session tokens are disabled in production"</i>)</span>
+<span id="L255" data-l="255">        <i class="tk">return</i> <i class="tf">verify_session</i>(token, settings.session_secret)</span>
+<span id="L256" data-l="256">    <i class="tk">return</i> <i class="tk">await</i> <i class="tf">_resolve_db_session</i>(token)</span>
+<span id="L257" data-l="257"></span>
+<span id="L258" data-l="258"></span>
+<span id="L259" data-l="259"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">current_workspace_user</i>(</span>
+<span id="L260" data-l="260">    user: AuthUserResponse <i class="tk">=</i> <i class="tf">Depends</i>(current_user),  <i class="tc"># noqa: B008</i></span>
+<span id="L261" data-l="261">) -&gt; WorkspaceUser:</span>
+<span id="L262" data-l="262">    <i class="tc">"""Require an active workspace and role on workspace-scoped routes (FR-1.06)."""</i></span>
+<span id="L263" data-l="263">    <i class="tk">if</i> user.workspace_id <i class="tk">is</i> <i class="tn">None</i> <i class="tk">or</i> user.role <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L264" data-l="264">        <i class="tk">raise</i> <i class="tf">ForbiddenError</i>(<i class="ts">"Create or choose a workspace first"</i>)</span>
+<span id="L265" data-l="265">    <i class="tk">return</i> <i class="tf">WorkspaceUser</i>(</span>
+<span id="L266" data-l="266">        user_id<i class="tk">=</i>user.user_id,</span>
+<span id="L267" data-l="267">        email<i class="tk">=</i>user.email,</span>
+<span id="L268" data-l="268">        workspace_id<i class="tk">=</i>user.workspace_id,</span>
+<span id="L269" data-l="269">        role<i class="tk">=</i>user.role,</span>
+<span id="L270" data-l="270">    )</span>
+<span id="L271" data-l="271"></span>
+<span id="L272" data-l="272"></span>
+<span id="L273" data-l="273" class="used"><i class="tk">def</i> <i class="tf">require_role</i>(<i class="tk">*</i>allowed_roles: WorkspaceRole) -&gt; Callable[..., Awaitable[WorkspaceUser]]:</span>
+<span id="L274" data-l="274">    <i class="tc">"""FastAPI dependency enforcing workspace membership and role (FR-1.06)."""</i></span>
+<span id="L275" data-l="275"></span>
+<span id="L276" data-l="276">    <i class="tk">async</i> <i class="tk">def</i> <i class="tf">_check</i>(</span>
+<span id="L277" data-l="277" class="used">        user: WorkspaceUser <i class="tk">=</i> <i class="tf">Depends</i>(current_workspace_user),  <i class="tc"># noqa: B008</i></span>
+<span id="L278" data-l="278">    ) -&gt; WorkspaceUser:</span>
+<span id="L279" data-l="279">        <i class="tk">if</i> user.role <i class="tk">not</i> <i class="tk">in</i> allowed_roles:</span>
+<span id="L280" data-l="280" class="used">            <i class="tk">raise</i> <i class="tf">ForbiddenError</i>(<i class="ts">"Insufficient role for this action"</i>)</span>
+<span id="L281" data-l="281">        <i class="tk">return</i> user</span>
+<span id="L282" data-l="282"></span>
+<span id="L283" data-l="283">    <i class="tk">return</i> _check</span>16:[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$22"}}]}]]
+17:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+18:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+19:["$","$L23",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@24"}]}]
+21:true
+9:300
+24:null
+9:C
+b:"$undefined"
+7:"$undefined"
+20:"$undefined"
+1a:"$undefined"

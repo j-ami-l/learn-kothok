@@ -1,0 +1,67 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[64565,["$d","$e","$f"],"DocumentView"]
+1d:"ViewportBoundary"
+1e:I[1453,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[1453,["$4"],"$1f"]
+21:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T92b,<span id="L1" data-l="1"># ADR-0008: Modular monolith organised by domain module; four process types</span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3">**Status:** Proposed (team review pending) · **Date:** 2026-12-02  </span>
+<span id="L4" data-l="4">**Deciders:** Md Hasan Jamil (proposer); to be accepted by `@j-ami-l`, `@cmidul`, `@islamrahat`  </span>
+<span id="L5" data-l="5">**Related:** SRS NFR-M-01; architecture §6.1–6.2</span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7">## Context</span>
+<span id="L8" data-l="8">Three developers, three weeks, strict latency targets. Each member owns features end to end. Batch work must not slow down live conversations.</span>
+<span id="L9" data-l="9"></span>
+<span id="L10" data-l="10">## Decision</span>
+<span id="L11" data-l="11">One Python package (`app`) organised **by domain module** (`modules/sources`, `modules/answer_engine`, …), run as four process types separated by latency class: `voice-agent` (real-time), `api` (interactive), `worker` (batch), `scheduler` (cron). Each container has CPU and memory limits.</span>
+<span id="L12" data-l="12"></span>
+<span id="L13" data-l="13">## Alternatives considered</span>
+<span id="L14" data-l="14">| Option | Pros | Cons |</span>
+<span id="L15" data-l="15">|---|---|---|</span>
+<span id="L16" data-l="16">| **Modular monolith by domain** | No network hops; one deploy; matches feature ownership | Module boundaries need discipline |</span>
+<span id="L17" data-l="17">| Microservices | Independent scaling | Network hops, ops cost, too much for 3 people |</span>
+<span id="L18" data-l="18">| Monolith by layer (api/, models/, services/) | Familiar | Every feature touches every folder; merge conflicts |</span>
+<span id="L19" data-l="19"></span>
+<span id="L20" data-l="20">## Consequences</span>
+<span id="L21" data-l="21">- **Positive:** fewer merge conflicts; identical Answer Engine code in all processes.</span>
+<span id="L22" data-l="22">- **Negative:** rules needed so modules call each other only through services.</span>
+<span id="L23" data-l="23">- **Follow-up:** AGENTS.md §5.1; CODEOWNERS by module.</span>
+<span id="L24" data-l="24"></span>
+<span id="L25" data-l="25">## Verification</span>
+<span id="L26" data-l="26">Code review; latency of live turns unaffected during test runs (Langfuse).</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","div",null,{"className":"reading","children":[["$","article",null,{"children":[["$","p",null,{"className":"where path","children":"kothok/docs/03-decisions/adr/0008-modular-monolith-domain-modules.md"}],["$","$L11",null,{"read":"পড়ুন","raw":"আসল লেখা","source":[false,["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]],"children":["$","div",null,{"className":"doc","lang":"en","children":[false,"$undefined",["$","details",null,{"className":"toc","children":[["$","summary",null,{"children":"এই পাতায়"}],["$","ul",null,{"children":[["$","li","context",{"children":["$","a",null,{"href":"#context","children":"Context"}]}],["$","li","decision",{"children":["$","a",null,{"href":"#decision","children":"Decision"}]}],["$","li","alternatives-considered",{"children":"$L13"}],"$L14","$L15"]}]]}],["$L16"]]}]}],"$L17"]}],"$L18"]}]],["$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/docs/03-decisions/adr/0008-modular-monolith-domain-modules-md","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"0008-modular-monolith-domain-modules.md · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docs/03-decisions/adr/0008-modular-monolith-domain-modules.md"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/03-decisions/adr/0008-modular-monolith-domain-modules-md/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/03-decisions/adr/0008-modular-monolith-domain-modules-md/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/docs/03-decisions/adr/0008-modular-monolith-domain-modules-md/"}],["$","meta","5",{"property":"og:title","content":"0008-modular-monolith-domain-modules.md"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docs/03-decisions/adr/0008-modular-monolith-domain-modules.md"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/03-decisions/adr/0008-modular-monolith-domain-modules-md/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"0008-modular-monolith-domain-modules.md"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docs/03-decisions/adr/0008-modular-monolith-domain-modules.md"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$9"}},"u":"$@23","b":"lfW25zm14Lmi4-rPI6Xy8"}
+24:I[82157,["$d","$e","$f"],"SiteLink"]
+25:I[71746,["$d","$e","$f"],"OnThisPage"]
+26:I[1453,["$4"],"OutletBoundary"]
+13:["$","a",null,{"href":"#alternatives-considered","children":"Alternatives considered"}]
+14:["$","li","consequences",{"children":["$","a",null,{"href":"#consequences","children":"Consequences"}]}]
+15:["$","li","verification",{"children":["$","a",null,{"href":"#verification","children":"Verification"}]}]
+16:["$","$3","0",{"children":[["$","$3","0",{"children":["$","h1",null,{"id":"adr-0008-modular-monolith-organised-by-domain-module-four-process-types","children":[["$","$3","0",{"children":"ADR-0008: Modular monolith organised by domain module; four process types"}]]}]}],["$","$3","1",{"children":["$","p",null,{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Status:"}]]}],["$","$3","1",{"children":" Proposed (team review pending) · "}],["$","strong","2",{"children":[["$","$3","0",{"children":"Date:"}]]}],["$","$3","3",{"children":" 2026-12-02"}],["$","br","4",{}],["$","strong","5",{"children":[["$","$3","0",{"children":"Deciders:"}]]}],["$","$3","6",{"children":" Md Hasan Jamil (proposer); to be accepted by "}],["$","code","7",{"children":"@j-ami-l"}],["$","$3","8",{"children":", "}],["$","code","9",{"children":"@cmidul"}],["$","$3","10",{"children":", "}],["$","code","11",{"children":"@islamrahat"}],["$","br","12",{}],["$","strong","13",{"children":[["$","$3","0",{"children":"Related:"}]]}],["$","$3","14",{"children":" SRS NFR-M-01; architecture §6.1–6.2"}]]}]}],["$","$3","2",{"children":["$","h2",null,{"id":"context","children":[["$","$3","0",{"children":"Context"}]]}]}],["$","$3","3",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"Three developers, three weeks, strict latency targets. Each member owns features end to end. Batch work must not slow down live conversations."}]]}]}],["$","$3","4",{"children":["$","h2",null,{"id":"decision","children":[["$","$3","0",{"children":"Decision"}]]}]}],["$","$3","5",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"One Python package ("}],["$","code","1",{"children":"app"}],["$","$3","2",{"children":") organised "}],["$","strong","3",{"children":[["$","$3","0",{"children":"by domain module"}]]}],["$","$3","4",{"children":" ("}],["$","code","5",{"children":"modules/sources"}],["$","$3","6",{"children":", "}],["$","code","7",{"children":"modules/answer_engine"}],["$","$3","8",{"children":", …), run as four process types separated by latency class: "}],["$","code","9",{"children":"voice-agent"}],["$","$3","10",{"children":" (real-time), "}],["$","code","11",{"children":"api"}],["$","$3","12",{"children":" (interactive), "}],["$","code","13",{"children":"worker"}],["$","$3","14",{"children":" (batch), "}],["$","code","15",{"children":"scheduler"}],["$","$3","16",{"children":" (cron). Each container has CPU and memory limits."}]]}]}],["$","$3","6",{"children":["$","h2",null,{"id":"alternatives-considered","children":[["$","$3","0",{"children":"Alternatives considered"}]]}]}],["$","$3","7",{"children":["$","div",null,{"className":"table","tabIndex":0,"role":"region","aria-label":"Table","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"scope":"col","children":[["$","$3","0",{"children":"Option"}]]}],["$","th","1",{"scope":"col","children":[["$","$3","0",{"children":"Pros"}]]}],["$","th","2",{"scope":"col","children":[["$","$3","0",{"children":"Cons"}]]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Modular monolith by domain"}]]}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"No network hops; one deploy; matches feature ownership"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"Module boundaries need discipline"}]]}]]}],["$","tr","1",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Microservices"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Independent scaling"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"Network hops, ops cost, too much for 3 people"}]]}]]}],["$","tr","2",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Monolith by layer (api/, models/, services/)"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Familiar"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"Every feature touches every folder; merge conflicts"}]]}]]}]]}]]}]}]}],["$","$3","8",{"children":["$","h2",null,{"id":"consequences","children":[["$","$3","0",{"children":"Consequences"}]]}]}],["$","$3","9",{"children":["$","ul",null,{"children":[["$","li","0",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Positive:"}]]}],["$","$3","1",{"children":" fewer merge conflicts; identical Answer Engine code in all processes."}]],[]]}],["$","li","1",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Negative:"}]]}],["$","$3","1",{"children":" rules needed so modules call each other only through services."}]],[]]}],["$","li","2",{"children":[[["$","strong","0",{"children":[["$","$3","0",{"children":"Follow-up:"}]]}],["$","$3","1",{"children":" AGENTS.md §5.1; CODEOWNERS by module."}]],[]]}]]}]}],["$","$3","10",{"children":["$","h2",null,{"id":"verification","children":[["$","$3","0",{"children":"Verification"}]]}]}],["$","$3","11",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"Code review; latency of live turns unaffected during test runs (Langfuse)."}]]}]}]]}]
+17:[null,["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","11",{"children":[["$","$L24",null,{"href":"/bn/lessons/11-request-path/","children":"একটা request-এর পথ"}],["$","small",null,{"children":"পর্ব 3: Backend"}]]}]]}]]}]}]]
+18:["$","$L25",null,{"heads":[{"id":"context","text":"Context"},{"id":"decision","text":"Decision"},{"id":"alternatives-considered","text":"Alternatives considered"},{"id":"consequences","text":"Consequences"},{"id":"verification","text":"Verification"}],"label":"এই পাতায়"}]
+19:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+1a:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+1b:["$","$L26",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+23:true
+9:300
+27:null
+9:C
+b:"$undefined"
+7:"$undefined"
+22:"$undefined"
+1c:"$undefined"

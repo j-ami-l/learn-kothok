@@ -1,0 +1,110 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+1a:"ViewportBoundary"
+1b:I[1453,["$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok-learning/mini-kothok/app/worker.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 154","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"যারা এই ফাইল ব্যবহার করে"}],["$","text",null,{"className":"elabel","x":821,"y":"16","children":"এই ফাইল যাদের ব্যবহার করে"}],[["$","path","kothok-learning/mini-kothok/app/main.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 84 350 84"}],["$","path","kothok-learning/mini-kothok/compose.yml",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 114C304 114 300 84 350 84"}]],[["$","path","kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 84C650 84 646 84 696 84"}]],[["$","$L11","kothok-learning/mini-kothok/app/main.py",{"href":"/bn/files/kothok-learning/mini-kothok/app/main-py/","aria-label":"kothok-learning/mini-kothok/app/main.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"app/main.py"}]]}]}],["$","$L11","kothok-learning/mini-kothok/compose.yml",{"href":"/bn/files/kothok-learning/mini-kothok/compose-yml/","aria-label":"kothok-learning/mini-kothok/compose.yml","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":119,"className":"mono","children":"mini-kothok/compose.yml"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":60,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":89,"className":"mono","children":"app/worker.py"}]]}],[["$","$L11","kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql",{"href":"/bn/files/kothok-learning/mini-kothok/migrations/0003_fact_release_version-sql/","aria-label":"kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":60,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":89,"className":"mono","children":"…03_fact_release_version.sql"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/app/main.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/app/main-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/main.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/02-how-programs-talk/#pic-w-02","children":["ধাপে ধাপে দেখুন",": ","প্রোগ্রামরা কীভাবে কথা বলে"]}]}]]}],["$","li","kothok-learning/mini-kothok/compose.yml",{"children":[["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/compose-yml/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/compose.yml"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/42-system-design/#pic-w-42","children":["ধাপে ধাপে দেখুন",": ","System design, সব একসাথে"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql",{"children":["$L12","$L13"]}]]}]]}]]}]],"$L14"],"$L15"]}]],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/mini-kothok/app/worker-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"worker.py · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/app/worker.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/app/worker-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/app/worker-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok-learning/mini-kothok/app/worker-py/"}],["$","meta","5",{"property":"og:title","content":"worker.py"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/app/worker.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/app/worker-py/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"worker.py"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok-learning/mini-kothok/app/worker.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"lfW25zm14Lmi4-rPI6Xy8"}
+22:I[1453,["$4"],"OutletBoundary"]
+12:["$","$L11",null,{"href":"/bn/files/kothok-learning/mini-kothok/migrations/0003_fact_release_version-sql/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/migrations/0003_fact_release_version.sql"}]}]
+13:["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/20-facts/#pic-w-20","children":["ধাপে ধাপে দেখুন",": ","Fact: বের করা, কী নেই, কোথায় বিরোধ"]}]}]
+14:["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","16",{"children":[["$","$L11",null,{"href":"/bn/lessons/16-background-jobs/","children":"Background job"}],["$","small",null,{"children":"পর্ব 4: জ্ঞান ভেতরে যায়"}]]}],["$","li","02",{"children":[["$","$L11",null,{"href":"/bn/lessons/02-how-programs-talk/","children":"প্রোগ্রামরা কীভাবে কথা বলে"}],["$","small",null,{"children":"পর্ব 0: পুরো ছবিটা"}]]}],["$","li","10",{"children":[["$","$L11",null,{"href":"/bn/lessons/10-async/","children":"Async: না আটকে অপেক্ষা করা"}],["$","small",null,{"children":"পর্ব 3: Backend"}]]}],["$","li","20",{"children":[["$","$L11",null,{"href":"/bn/lessons/20-facts/","children":"Fact: বের করা, কী নেই, কোথায় বিরোধ"}],["$","small",null,{"children":"পর্ব 4: জ্ঞান ভেতরে যায়"}]]}],["$","li","30",{"children":[["$","$L11",null,{"href":"/bn/lessons/30-test-callers/","children":"Scenario আর নকল কাস্টমার"}],["$","small",null,{"children":"পর্ব 7: যাচাই"}]]}],["$","li","39",{"children":[["$","$L11",null,{"href":"/bn/lessons/39-change-monitoring/","children":"বদলের নজরদারি আর আবার পরীক্ষা"}],["$","small",null,{"children":"পর্ব 8: কাস্টমারের কাছে পৌঁছানো"}]]}],["$","li","42",{"children":[["$","$L11",null,{"href":"/bn/lessons/42-system-design/","children":"System design, সব একসাথে"}],["$","small",null,{"children":"পর্ব 9: চালু করা"}]]}]]}]]}]}]
+21:T1fdb,<span id="L1" data-l="1"><i class="tc">"""Background jobs (like Kothok's worker.py and sources/jobs.py)."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> asyncio</span>
+<span id="L4" data-l="4"><i class="tk">import</i> os</span>
+<span id="L5" data-l="5"><i class="tk">from</i> typing <i class="tk">import</i> Any</span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7"><i class="tk">from</i> arq <i class="tk">import</i> Retry</span>
+<span id="L8" data-l="8"><i class="tk">from</i> arq.connections <i class="tk">import</i> RedisSettings</span>
+<span id="L9" data-l="9"></span>
+<span id="L10" data-l="10"><i class="tk">from</i> app <i class="tk">import</i> db, knowledge, testing, text</span>
+<span id="L11" data-l="11"></span>
+<span id="L12" data-l="12" class="used">MAX_TRIES <i class="tk">=</i> <i class="tn">3</i></span>
+<span id="L13" data-l="13"></span>
+<span id="L14" data-l="14"></span>
+<span id="L15" data-l="15"><i class="tk">def</i> <i class="tf">_prepare</i>(title: <i class="tn">str</i>, body: <i class="tn">str</i>) -&gt; list[tuple[<i class="tn">str</i>, <i class="tn">str</i>]]:</span>
+<span id="L16" data-l="16">    <i class="tk">return</i> [(c, text.<i class="tf">vector_literal</i>(text.<i class="tf">embed</i>(c))) <i class="tk">for</i> c <i class="tk">in</i> text.<i class="tf">chunk</i>(title, body)]</span>
+<span id="L17" data-l="17"></span>
+<span id="L18" data-l="18"></span>
+<span id="L19" data-l="19" class="used"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">ingest_source</i>(ctx: dict[<i class="tn">str</i>, Any], workspace_id: <i class="tn">str</i>, source_id: <i class="tn">str</i>) -&gt; <i class="tn">int</i>:</span>
+<span id="L20" data-l="20">    <i class="tk">async</i> <i class="tk">with</i> db.<i class="tf">tenant_session</i>(workspace_id) <i class="tk">as</i> conn:</span>
+<span id="L21" data-l="21">        source <i class="tk">=</i> <i class="tk">await</i> conn.<i class="tf">fetchrow</i>(</span>
+<span id="L22" data-l="22" class="used">            <i class="ts">"UPDATE source SET status = 'processing' WHERE id = $1 RETURNING title, body"</i>, source_id</span>
+<span id="L23" data-l="23">        )</span>
+<span id="L24" data-l="24">    <i class="tk">if</i> source <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L25" data-l="25">        <i class="tk">return</i> <i class="tn">0</i></span>
+<span id="L26" data-l="26">    <i class="tk">try</i>:</span>
+<span id="L27" data-l="27">        <i class="tc"># CPU work goes to a thread, so the event loop stays free</i></span>
+<span id="L28" data-l="28" class="used">        rows <i class="tk">=</i> <i class="tk">await</i> asyncio.<i class="tf">to_thread</i>(_prepare, source[<i class="ts">"title"</i>], source[<i class="ts">"body"</i>])</span>
+<span id="L29" data-l="29">        <i class="tk">async</i> <i class="tk">with</i> db.<i class="tf">tenant_session</i>(workspace_id) <i class="tk">as</i> conn:</span>
+<span id="L30" data-l="30" class="used">            <i class="tc"># Delete first: running the job twice gives the same result.</i></span>
+<span id="L31" data-l="31" class="used">            <i class="tc"># Only pending rows: approved ones belong to a release.</i></span>
+<span id="L32" data-l="32">            <i class="tk">for</i> table <i class="tk">in</i> (<i class="ts">"chunk"</i>, <i class="ts">"fact"</i>):</span>
+<span id="L33" data-l="33">                <i class="tk">await</i> conn.<i class="tf">execute</i>(</span>
+<span id="L34" data-l="34" class="used">                    <i class="tk">f</i><i class="ts">"DELETE FROM </i><i class="tn">{</i>table<i class="tn">}</i><i class="ts"> WHERE source_id = $1 AND review_status = 'pending'"</i>, source_id</span>
+<span id="L35" data-l="35" class="used">                )</span>
+<span id="L36" data-l="36">            <i class="tk">await</i> conn.<i class="tf">executemany</i>(</span>
+<span id="L37" data-l="37">                <i class="ts">"INSERT INTO chunk (workspace_id, source_id, content, embedding)"</i></span>
+<span id="L38" data-l="38">                <i class="ts">" VALUES ($1, $2, $3, $4::text::vector)"</i>,</span>
+<span id="L39" data-l="39">                [(workspace_id, source_id, content, vector) <i class="tk">for</i> content, vector <i class="tk">in</i> rows],</span>
+<span id="L40" data-l="40">            )</span>
+<span id="L41" data-l="41">            <i class="tk">await</i> conn.<i class="tf">executemany</i>(</span>
+<span id="L42" data-l="42" class="used">                <i class="ts">"INSERT INTO fact (workspace_id, source_id, name, value, snippet) VALUES ($1, $2, $3, $4, $5)"</i>,</span>
+<span id="L43" data-l="43">                [(workspace_id, source_id, <i class="tk">*</i>fact) <i class="tk">for</i> fact <i class="tk">in</i> knowledge.<i class="tf">extract</i>(source[<i class="ts">"body"</i>])],</span>
+<span id="L44" data-l="44">            )</span>
+<span id="L45" data-l="45">            <i class="tk">await</i> conn.<i class="tf">execute</i>(<i class="ts">"UPDATE source SET status = 'done' WHERE id = $1"</i>, source_id)</span>
+<span id="L46" data-l="46">        <i class="tk">return</i> <i class="tf">len</i>(rows)</span>
+<span id="L47" data-l="47">    <i class="tk">except</i> <i class="tn">Exception</i> <i class="tk">as</i> exc:</span>
+<span id="L48" data-l="48" class="used">        <i class="tk">if</i> ctx[<i class="ts">"job_try"</i>] <i class="tk">&lt;</i> MAX_TRIES:</span>
+<span id="L49" data-l="49" class="used">            <i class="tk">raise</i> <i class="tf">Retry</i>(defer<i class="tk">=</i><i class="tn">2</i> <i class="tk">**</i> ctx[<i class="ts">"job_try"</i>]) <i class="tk">from</i> exc</span>
+<span id="L50" data-l="50">        <i class="tk">async</i> <i class="tk">with</i> db.<i class="tf">tenant_session</i>(workspace_id) <i class="tk">as</i> conn:</span>
+<span id="L51" data-l="51" class="used">            <i class="tk">await</i> conn.<i class="tf">execute</i>(<i class="ts">"UPDATE source SET status = 'failed' WHERE id = $1"</i>, source_id)</span>
+<span id="L52" data-l="52">        <i class="tk">raise</i></span>
+<span id="L53" data-l="53"></span>
+<span id="L54" data-l="54"></span>
+<span id="L55" data-l="55" class="used"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">run_tests</i>(ctx: dict[<i class="tn">str</i>, Any], workspace_id: <i class="tn">str</i>, number: <i class="tn">int</i>) -&gt; dict[<i class="tn">str</i>, <i class="tn">object</i>]:</span>
+<span id="L56" data-l="56">    <i class="tk">return</i> <i class="tk">await</i> testing.<i class="tf">run</i>(workspace_id, number, ctx[<i class="ts">"redis"</i>])</span>
+<span id="L57" data-l="57"></span>
+<span id="L58" data-l="58"></span>
+<span id="L59" data-l="59"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">startup</i>(_: dict[<i class="tn">str</i>, Any]) -&gt; <i class="tn">None</i>:</span>
+<span id="L60" data-l="60">    <i class="tk">await</i> db.<i class="tf">open_pool</i>()</span>
+<span id="L61" data-l="61"></span>
+<span id="L62" data-l="62"></span>
+<span id="L63" data-l="63"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">shutdown</i>(_: dict[<i class="tn">str</i>, Any]) -&gt; <i class="tn">None</i>:</span>
+<span id="L64" data-l="64">    <i class="tk">await</i> db.<i class="tf">close_pool</i>()</span>
+<span id="L65" data-l="65"></span>
+<span id="L66" data-l="66"></span>
+<span id="L67" data-l="67"><i class="tk">class</i> <i class="tf">WorkerSettings</i>:</span>
+<span id="L68" data-l="68" class="used">    functions <i class="tk">=</i> [ingest_source, run_tests]</span>
+<span id="L69" data-l="69">    on_startup <i class="tk">=</i> startup</span>
+<span id="L70" data-l="70">    on_shutdown <i class="tk">=</i> shutdown</span>
+<span id="L71" data-l="71">    max_tries <i class="tk">=</i> MAX_TRIES</span>
+<span id="L72" data-l="72">    health_check_interval <i class="tk">=</i> <i class="tn">10</i></span>
+<span id="L73" data-l="73">    redis_settings <i class="tk">=</i> RedisSettings.<i class="tf">from_dsn</i>(os.environ.<i class="tf">get</i>(<i class="ts">"REDIS_URL"</i>, <i class="ts">"redis://redis:6379/0"</i>))</span>15:[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$21"}}]}]]
+16:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+17:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+18:["$","$L22",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+20:true
+9:300
+23:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"

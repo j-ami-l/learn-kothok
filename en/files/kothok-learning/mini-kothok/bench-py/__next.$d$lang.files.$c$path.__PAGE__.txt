@@ -1,0 +1,91 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T1ecf,<span id="L1" data-l="1"><i class="tc">"""Time to the first word: docker compose exec api python bench.py"""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> asyncio</span>
+<span id="L4" data-l="4"><i class="tk">import</i> json</span>
+<span id="L5" data-l="5"><i class="tk">import</i> statistics</span>
+<span id="L6" data-l="6"><i class="tk">import</i> time</span>
+<span id="L7" data-l="7"><i class="tk">import</i> urllib.request</span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9"><i class="tk">import</i> websockets</span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11">QUESTION <i class="tk">=</i> <i class="ts">"ঢাকার ভিতরে ডেলিভারি চার্জ কত?"</i></span>
+<span id="L12" data-l="12"></span>
+<span id="L13" data-l="13"></span>
+<span id="L14" data-l="14" class="used"><i class="tk">def</i> <i class="tf">percentile</i>(values: list[<i class="tn">float</i>], pct: <i class="tn">float</i>) -&gt; <i class="tn">float</i>:</span>
+<span id="L15" data-l="15">    ordered <i class="tk">=</i> <i class="tf">sorted</i>(values)</span>
+<span id="L16" data-l="16">    <i class="tk">return</i> ordered[<i class="tf">round</i>(pct <i class="tk">/</i> <i class="tn">100</i> <i class="tk">*</i> (<i class="tf">len</i>(ordered) <i class="tk">-</i> <i class="tn">1</i>))]</span>
+<span id="L17" data-l="17"></span>
+<span id="L18" data-l="18"></span>
+<span id="L19" data-l="19"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">first_word</i>(socket: websockets.ClientConnection, question: <i class="tn">str</i>) -&gt; tuple[<i class="tn">float</i>, <i class="tn">str</i>]:</span>
+<span id="L20" data-l="20">    start, first <i class="tk">=</i> time.<i class="tf">perf_counter</i>(), <i class="tn">0.0</i></span>
+<span id="L21" data-l="21" class="used">    <i class="tk">await</i> socket.<i class="tf">send</i>(json.<i class="tf">dumps</i>({<i class="ts">"text"</i>: question}))</span>
+<span id="L22" data-l="22">    <i class="tk">while</i> (msg <i class="tk">:=</i> json.<i class="tf">loads</i>(<i class="tk">await</i> socket.<i class="tf">recv</i>()))[<i class="ts">"type"</i>] <i class="tk">==</i> <i class="ts">"delta"</i>:</span>
+<span id="L23" data-l="23" class="used">        first <i class="tk">=</i> first <i class="tk">or</i> (time.<i class="tf">perf_counter</i>() <i class="tk">-</i> start) <i class="tk">*</i> <i class="tn">1000</i></span>
+<span id="L24" data-l="24">    <i class="tk">return</i> first, msg.<i class="tf">get</i>(<i class="ts">"outcome"</i>, <i class="ts">"error"</i>)</span>
+<span id="L25" data-l="25"></span>
+<span id="L26" data-l="26"></span>
+<span id="L27" data-l="27"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">ask_all</i>(cookie: <i class="tn">str</i>, questions: list[<i class="tn">str</i>], expected: <i class="tn">str</i>) -&gt; list[<i class="tn">float</i>]:</span>
+<span id="L28" data-l="28">    times: list[<i class="tn">float</i>] <i class="tk">=</i> []</span>
+<span id="L29" data-l="29">    <i class="tc"># A new line for every 10 questions, because one line may ask only 20 per minute</i></span>
+<span id="L30" data-l="30">    <i class="tk">for</i> start <i class="tk">in</i> <i class="tf">range</i>(<i class="tn">0</i>, <i class="tf">len</i>(questions), <i class="tn">10</i>):</span>
+<span id="L31" data-l="31">        <i class="tk">async</i> <i class="tk">with</i> websockets.<i class="tf">connect</i>(<i class="ts">"ws://127.0.0.1:8000/ws/chat"</i>, origin<i class="tk">=</i><i class="ts">"http://localhost:8100"</i>,</span>
+<span id="L32" data-l="32">                                      additional_headers<i class="tk">=</i>{<i class="ts">"Cookie"</i>: cookie}) <i class="tk">as</i> socket:</span>
+<span id="L33" data-l="33">            <i class="tk">for</i> question <i class="tk">in</i> questions[start : start <i class="tk">+</i> <i class="tn">10</i>]:</span>
+<span id="L34" data-l="34">                ms, outcome <i class="tk">=</i> <i class="tk">await</i> <i class="tf">first_word</i>(socket, question)</span>
+<span id="L35" data-l="35">                <i class="tk">if</i> outcome <i class="tk">!=</i> expected:</span>
+<span id="L36" data-l="36">                    <i class="tk">raise</i> <i class="tn">SystemExit</i>(<i class="tk">f</i><i class="ts">"Stopped: got </i><i class="tn">{</i>outcome<i class="tk">!r</i><i class="tn">}</i><i class="ts">, not </i><i class="tn">{</i>expected<i class="tk">!r</i><i class="tn">}</i><i class="ts">. The times would mean nothing."</i>)</span>
+<span id="L37" data-l="37">                times.<i class="tf">append</i>(ms)</span>
+<span id="L38" data-l="38">    <i class="tk">return</i> times</span>
+<span id="L39" data-l="39"></span>
+<span id="L40" data-l="40"></span>
+<span id="L41" data-l="41"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">main</i>() -&gt; <i class="tn">None</i>:</span>
+<span id="L42" data-l="42">    request <i class="tk">=</i> urllib.request.<i class="tf">Request</i>(</span>
+<span id="L43" data-l="43">        <i class="ts">"http://127.0.0.1:8000/login"</i>, <i class="tk">b</i><i class="ts">'{"workspace": "red-shop"}'</i>, {<i class="ts">"content-type"</i>: <i class="ts">"application/json"</i>}</span>
+<span id="L44" data-l="44">    )</span>
+<span id="L45" data-l="45">    cookie <i class="tk">=</i> urllib.request.<i class="tf">urlopen</i>(request).headers[<i class="ts">"set-cookie"</i>].<i class="tf">split</i>(<i class="ts">";"</i>)[<i class="tn">0</i>]</span>
+<span id="L46" data-l="46">    <i class="tc"># A new number each time, so the cache never helps</i></span>
+<span id="L47" data-l="47" class="used">    fresh <i class="tk">=</i> [<i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>QUESTION<i class="tn">}</i> <i class="tn">{</i>time.<i class="tf">time_ns</i>()<i class="tn">}{</i>i<i class="tn">}</i><i class="ts">"</i> <i class="tk">for</i> i <i class="tk">in</i> <i class="tf">range</i>(<i class="tn">21</i>)]</span>
+<span id="L48" data-l="48">    <i class="tk">async</i> <i class="tk">with</i> websockets.<i class="tf">connect</i>(<i class="ts">"ws://127.0.0.1:8000/ws/chat"</i>, origin<i class="tk">=</i><i class="ts">"http://localhost:8100"</i>,</span>
+<span id="L49" data-l="49">                                  additional_headers<i class="tk">=</i>{<i class="ts">"Cookie"</i>: cookie}) <i class="tk">as</i> socket:</span>
+<span id="L50" data-l="50">        <i class="tk">await</i> <i class="tf">first_word</i>(socket, QUESTION)  <i class="tc"># fills the cache</i></span>
+<span id="L51" data-l="51">    <i class="tk">for</i> name, questions, expected <i class="tk">in</i> (</span>
+<span id="L52" data-l="52">        (<i class="ts">"asks the model"</i>, fresh, <i class="ts">"grounded"</i>), (<i class="ts">"from the cache"</i>, [QUESTION] <i class="tk">*</i> <i class="tn">100</i>, <i class="ts">"cache_hit"</i>),</span>
+<span id="L53" data-l="53">    ):</span>
+<span id="L54" data-l="54" class="used">        times <i class="tk">=</i> (<i class="tk">await</i> <i class="tf">ask_all</i>(cookie, questions, expected))[<i class="tn">1</i>:]  <i class="tc"># the first one is a warm-up</i></span>
+<span id="L55" data-l="55" class="used">        <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>name<i class="tn">}</i><i class="ts">: p50 </i><i class="tn">{</i>statistics.<i class="tf">median</i>(times)<i class="tk">:.1f</i><i class="tn">}</i><i class="ts"> ms, p95 </i><i class="tn">{</i><i class="tf">percentile</i>(times, <i class="tn">95</i>)<i class="tk">:.1f</i><i class="tn">}</i><i class="ts"> ms, n=</i><i class="tn">{</i><i class="tf">len</i>(times)<i class="tn">}</i><i class="ts">"</i>)</span>
+<span id="L56" data-l="56"></span>
+<span id="L57" data-l="57"></span>
+<span id="L58" data-l="58">asyncio.<i class="tf">run</i>(<i class="tf">main</i>())</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok-learning/mini-kothok/bench.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"Used by"}],["$","text",null,{"className":"elabel","x":821,"y":"16","children":"This file uses"}],[["$","path","kothok-learning/mini-kothok/app/chat.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 54 350 54"}]],[["$","path","kothok-learning/mini-kothok/app/chat.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 54C650 54 646 54 696 54"}]],[["$","$L11","kothok-learning/mini-kothok/app/chat.py",{"href":"/en/files/kothok-learning/mini-kothok/app/chat-py/","aria-label":"kothok-learning/mini-kothok/app/chat.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"app/chat.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"mini-kothok/bench.py"}]]}],[["$","$L11","kothok-learning/mini-kothok/app/chat.py",{"href":"/en/files/kothok-learning/mini-kothok/app/chat-py/","aria-label":"kothok-learning/mini-kothok/app/chat.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"app/chat.py"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/app/chat.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/app/chat-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/chat.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/26-measuring/#pic-w-26","children":["see it step by step",": ","Measure first: p50, p95, budgets"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/app/chat.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/app/chat-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/chat.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/26-measuring/#pic-w-26","children":["see it step by step",": ","Measure first: p50, p95, budgets"]}]}]]}]]}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","44",{"children":[["$","$L11",null,{"href":"/en/lessons/44-operations/","children":"Operations: backup, load test, incidents"}],["$","small",null,{"children":"Part 9: Ship it"}]]}],["$","li","26",{"children":[["$","$L11",null,{"href":"/en/lessons/26-measuring/","children":"Measure first: p50, p95, budgets"}],["$","small",null,{"children":"Part 6: Latency"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/mini-kothok/bench-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"bench.py · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok-learning/mini-kothok/bench.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/bench-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/bench-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok-learning/mini-kothok/bench-py/"}],["$","meta","5",{"property":"og:title","content":"bench.py"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok-learning/mini-kothok/bench.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/bench-py/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"bench.py"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok-learning/mini-kothok/bench.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

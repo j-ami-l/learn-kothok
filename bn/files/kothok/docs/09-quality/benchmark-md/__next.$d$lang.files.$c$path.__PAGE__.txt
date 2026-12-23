@@ -1,0 +1,70 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[64565,["$d","$e","$f"],"DocumentView"]
+23:"ViewportBoundary"
+24:I[1453,["$4"],"$23"]
+25:"MetadataBoundary"
+26:I[1453,["$4"],"$25"]
+27:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T848,<span id="L1" data-l="1"># Bangla Benchmark Results &amp; Provider Selection (F11-3)</span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3">**Version:** 0.1 · **Date:** 2026-12-22 · **Owner:** Muhammad Rahatul Islam · **Status:** Draft</span>
+<span id="L4" data-l="4"></span>
+<span id="L5" data-l="5">**Requirements:** `FR-11.03`, `NFR-L-04`</span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7">## Summary</span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9">This document records the Bangla, English, and Banglish benchmark results across candidate LLM, STT, TTS, and CPU-ONNX embedding providers (`FR-11.02`), and the final provider choices before `F11-4` wires them into `backend/app/providers/`.</span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11">| Layer | Candidate | Bangla Quality / Accuracy | STT WER | TTS Naturalness &amp; Pronunciation | Retrieval Accuracy | Latency (p50) | Selected |</span>
+<span id="L12" data-l="12">|---|---|---|---|---|---|---|---|</span>
+<span id="L13" data-l="13">| LLM (live) | Pending live run | — | n/a | n/a | n/a | — | TBD |</span>
+<span id="L14" data-l="14">| LLM (grader) | Pending live run | — | n/a | n/a | n/a | — | TBD |</span>
+<span id="L15" data-l="15">| Embedder (ONNX CPU) | Pending live run | n/a | n/a | n/a | — | — | TBD |</span>
+<span id="L16" data-l="16">| STT | Pending live run | n/a | — | n/a | n/a | — | TBD |</span>
+<span id="L17" data-l="17">| TTS | Pending live run | n/a | n/a | — | n/a | — | TBD |</span>
+<span id="L18" data-l="18"></span>
+<span id="L19" data-l="19">## Next Steps</span>
+<span id="L20" data-l="20"></span>
+<span id="L21" data-l="21">1. Run `python -m benchmark.run` (`F11-2`) against the candidate providers for each layer and record the metrics above (`F11-3`).</span>
+<span id="L22" data-l="22">2. Record the selected STT provider's Word Error Rate (WER) on the Bangla benchmark set (`NFR-L-04`).</span>
+<span id="L23" data-l="23">3. Team reviews the results and picks the providers; then `F11-4` connects the chosen providers with timeouts and fallbacks.</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","div",null,{"className":"reading","children":[["$","article",null,{"children":[["$","p",null,{"className":"where path","children":"kothok/docs/09-quality/benchmark.md"}],["$","$L11",null,{"read":"পড়ুন","raw":"আসল লেখা","source":[false,["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]],"children":["$","div",null,{"className":"doc","lang":"en","children":[false,"$undefined",false,[["$","$3","0",{"children":[["$","$3","0",{"children":["$","h1",null,{"id":"bangla-benchmark-results--provider-selection-f11-3","children":[["$","$3","0",{"children":"Bangla Benchmark Results & Provider Selection (F11-3)"}]]}]}],["$","$3","1",{"children":["$","p",null,{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Version:"}]]}],["$","$3","1",{"children":" 0.1 · "}],["$","strong","2",{"children":[["$","$3","0",{"children":"Date:"}]]}],["$","$3","3",{"children":" 2026-12-22 · "}],["$","strong","4",{"children":[["$","$3","0",{"children":"Owner:"}]]}],["$","$3","5",{"children":" Muhammad Rahatul Islam · "}],["$","strong","6",{"children":[["$","$3","0",{"children":"Status:"}]]}],["$","$3","7",{"children":" Draft"}]]}]}],["$","$3","2",{"children":["$","p",null,{"children":[["$","strong","0",{"children":["$L13"]}],"$L14","$L15","$L16","$L17"]}]}],"$L18","$L19","$L1a","$L1b","$L1c"]}]]]}]}],"$L1d"]}],"$L1e"]}]],["$L1f","$L20"],"$L21"]}],"p":"$@22","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/docs/09-quality/benchmark-md","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L24",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L26",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$27",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"benchmark.md · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docs/09-quality/benchmark.md"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/09-quality/benchmark-md/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/09-quality/benchmark-md/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/docs/09-quality/benchmark-md/"}],["$","meta","5",{"property":"og:title","content":"benchmark.md"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docs/09-quality/benchmark.md"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/docs/09-quality/benchmark-md/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"benchmark.md"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/docs/09-quality/benchmark.md"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@28","v":null,"s":"$9"}},"u":"$@29","b":"lfW25zm14Lmi4-rPI6Xy8"}
+2a:I[82157,["$d","$e","$f"],"SiteLink"]
+2b:I[71746,["$d","$e","$f"],"OnThisPage"]
+2c:I[1453,["$4"],"OutletBoundary"]
+13:["$","$3","0",{"children":"Requirements:"}]
+14:["$","$3","1",{"children":" "}]
+15:["$","code","2",{"children":"FR-11.03"}]
+16:["$","$3","3",{"children":", "}]
+17:["$","code","4",{"children":"NFR-L-04"}]
+18:["$","$3","3",{"children":["$","h2",null,{"id":"summary","children":[["$","$3","0",{"children":"Summary"}]]}]}]
+19:["$","$3","4",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"This document records the Bangla, English, and Banglish benchmark results across candidate LLM, STT, TTS, and CPU-ONNX embedding providers ("}],["$","code","1",{"children":"FR-11.02"}],["$","$3","2",{"children":"), and the final provider choices before "}],["$","code","3",{"children":"F11-4"}],["$","$3","4",{"children":" wires them into "}],["$","code","5",{"children":"backend/app/providers/"}],["$","$3","6",{"children":"."}]]}]}]
+1a:["$","$3","5",{"children":["$","div",null,{"className":"table","tabIndex":0,"role":"region","aria-label":"Table","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"scope":"col","children":[["$","$3","0",{"children":"Layer"}]]}],["$","th","1",{"scope":"col","children":[["$","$3","0",{"children":"Candidate"}]]}],["$","th","2",{"scope":"col","children":[["$","$3","0",{"children":"Bangla Quality / Accuracy"}]]}],["$","th","3",{"scope":"col","children":[["$","$3","0",{"children":"STT WER"}]]}],["$","th","4",{"scope":"col","children":[["$","$3","0",{"children":"TTS Naturalness & Pronunciation"}]]}],["$","th","5",{"scope":"col","children":[["$","$3","0",{"children":"Retrieval Accuracy"}]]}],["$","th","6",{"scope":"col","children":[["$","$3","0",{"children":"Latency (p50)"}]]}],["$","th","7",{"scope":"col","children":[["$","$3","0",{"children":"Selected"}]]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"LLM (live)"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Pending live run"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"—"}]]}],["$","td","3",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","4",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","5",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","6",{"children":[["$","$3","0",{"children":"—"}]]}],["$","td","7",{"children":[["$","$3","0",{"children":"TBD"}]]}]]}],["$","tr","1",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"LLM (grader)"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Pending live run"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"—"}]]}],["$","td","3",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","4",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","5",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","6",{"children":[["$","$3","0",{"children":"—"}]]}],["$","td","7",{"children":[["$","$3","0",{"children":"TBD"}]]}]]}],["$","tr","2",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"Embedder (ONNX CPU)"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Pending live run"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","3",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","4",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","5",{"children":[["$","$3","0",{"children":"—"}]]}],["$","td","6",{"children":[["$","$3","0",{"children":"—"}]]}],["$","td","7",{"children":[["$","$3","0",{"children":"TBD"}]]}]]}],["$","tr","3",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"STT"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Pending live run"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","3",{"children":[["$","$3","0",{"children":"—"}]]}],["$","td","4",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","5",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","6",{"children":[["$","$3","0",{"children":"—"}]]}],["$","td","7",{"children":[["$","$3","0",{"children":"TBD"}]]}]]}],["$","tr","4",{"children":[["$","td","0",{"children":[["$","$3","0",{"children":"TTS"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Pending live run"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","3",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","4",{"children":[["$","$3","0",{"children":"—"}]]}],["$","td","5",{"children":[["$","$3","0",{"children":"n/a"}]]}],["$","td","6",{"children":[["$","$3","0",{"children":"—"}]]}],["$","td","7",{"children":[["$","$3","0",{"children":"TBD"}]]}]]}]]}]]}]}]}]
+1b:["$","$3","6",{"children":["$","h2",null,{"id":"next-steps","children":[["$","$3","0",{"children":"Next Steps"}]]}]}]
+1c:["$","$3","7",{"children":["$","ol",null,{"children":[["$","li","0",{"children":[[["$","$3","0",{"children":"Run "}],["$","code","1",{"children":"python -m benchmark.run"}],["$","$3","2",{"children":" ("}],["$","code","3",{"children":"F11-2"}],["$","$3","4",{"children":") against the candidate providers for each layer and record the metrics above ("}],["$","code","5",{"children":"F11-3"}],["$","$3","6",{"children":")."}]],[]]}],["$","li","1",{"children":[[["$","$3","0",{"children":"Record the selected STT provider's Word Error Rate (WER) on the Bangla benchmark set ("}],["$","code","1",{"children":"NFR-L-04"}],["$","$3","2",{"children":")."}]],[]]}],["$","li","2",{"children":[[["$","$3","0",{"children":"Team reviews the results and picks the providers; then "}],["$","code","1",{"children":"F11-4"}],["$","$3","2",{"children":" connects the chosen providers with timeouts and fallbacks."}]],[]]}]]}]}]
+1d:[null,["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","29",{"children":[["$","$L2a",null,{"href":"/bn/lessons/29-benchmark/","children":"বাংলা benchmark: মডেল বাছাই"}],["$","small",null,{"children":"পর্ব 7: যাচাই"}]]}]]}]]}]}]]
+1e:["$","$L2b",null,{"heads":[{"id":"summary","text":"Summary"},{"id":"next-steps","text":"Next Steps"}],"label":"এই পাতায়"}]
+1f:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+20:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+21:["$","$L2c",null,{"children":["$","$27",null,{"name":"Next.MetadataOutlet","children":"$@2d"}]}]
+29:true
+9:300
+2d:null
+9:C
+b:"$undefined"
+7:"$undefined"
+28:"$undefined"
+22:"$undefined"

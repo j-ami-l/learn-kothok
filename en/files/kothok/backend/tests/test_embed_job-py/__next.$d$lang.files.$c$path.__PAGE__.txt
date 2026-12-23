@@ -1,0 +1,62 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+16:"ViewportBoundary"
+17:I[1453,["$4"],"$16"]
+18:"MetadataBoundary"
+19:I[1453,["$4"],"$18"]
+1a:"$Sreact.suspense"
+8:X
+8:C
+9:X
+11:Td62,<span id="L1" data-l="1"><i class="tc">"""Tests for F4-1 arq worker and seed chunk embedding job."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> uuid</span>
+<span id="L4" data-l="4"></span>
+<span id="L5" data-l="5"><i class="tk">from</i> app.modules.answer_engine.jobs <i class="tk">import</i> DEFAULT_SEED_CHUNKS, embed_chunks_job</span>
+<span id="L6" data-l="6"><i class="tk">from</i> app.providers.fakes <i class="tk">import</i> FakeEmbedder</span>
+<span id="L7" data-l="7"><i class="tk">from</i> app.worker <i class="tk">import</i> WorkerSettings</span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9">_WORKSPACE_ID <i class="tk">=</i> uuid.<i class="tf">UUID</i>(<i class="ts">"0193a000-0000-7000-8000-000000000001"</i>)</span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11"></span>
+<span id="L12" data-l="12"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">test_embed_chunks_job_embeds_seed_chunks_and_is_idempotent</i>() -&gt; <i class="tn">None</i>:</span>
+<span id="L13" data-l="13">    chunks <i class="tk">=</i> [<i class="tn">dict</i>(c) <i class="tk">for</i> c <i class="tk">in</i> DEFAULT_SEED_CHUNKS]</span>
+<span id="L14" data-l="14">    ctx <i class="tk">=</i> {<i class="ts">"embedder"</i>: <i class="tf">FakeEmbedder</i>()}</span>
+<span id="L15" data-l="15"></span>
+<span id="L16" data-l="16">    first <i class="tk">=</i> <i class="tk">await</i> <i class="tf">embed_chunks_job</i>(ctx, _WORKSPACE_ID, chunks)</span>
+<span id="L17" data-l="17">    <i class="tk">assert</i> first <i class="tk">==</i> {<i class="ts">"embedded"</i>: <i class="tn">2</i>, <i class="ts">"skipped"</i>: <i class="tn">0</i>}</span>
+<span id="L18" data-l="18">    <i class="tk">assert</i> <i class="tf">all</i>(<i class="tf">isinstance</i>(c[<i class="ts">"embedding"</i>], <i class="tn">list</i>) <i class="tk">and</i> <i class="tf">len</i>(c[<i class="ts">"embedding"</i>]) <i class="tk">&gt;</i> <i class="tn">0</i> <i class="tk">for</i> c <i class="tk">in</i> chunks)</span>
+<span id="L19" data-l="19"></span>
+<span id="L20" data-l="20">    <i class="tc"># Second run without force skips already-embedded chunks</i></span>
+<span id="L21" data-l="21">    second <i class="tk">=</i> <i class="tk">await</i> <i class="tf">embed_chunks_job</i>(ctx, _WORKSPACE_ID, chunks)</span>
+<span id="L22" data-l="22">    <i class="tk">assert</i> second <i class="tk">==</i> {<i class="ts">"embedded"</i>: <i class="tn">0</i>, <i class="ts">"skipped"</i>: <i class="tn">2</i>}</span>
+<span id="L23" data-l="23"></span>
+<span id="L24" data-l="24">    <i class="tc"># With force=True, all chunks are re-embedded</i></span>
+<span id="L25" data-l="25">    forced <i class="tk">=</i> <i class="tk">await</i> <i class="tf">embed_chunks_job</i>(ctx, _WORKSPACE_ID, chunks, force<i class="tk">=</i><i class="tn">True</i>)</span>
+<span id="L26" data-l="26">    <i class="tk">assert</i> forced <i class="tk">==</i> {<i class="ts">"embedded"</i>: <i class="tn">2</i>, <i class="ts">"skipped"</i>: <i class="tn">0</i>}</span>
+<span id="L27" data-l="27"></span>
+<span id="L28" data-l="28"></span>
+<span id="L29" data-l="29"><i class="tk">def</i> <i class="tf">test_worker_settings_registers_embed_job</i>() -&gt; <i class="tn">None</i>:</span>
+<span id="L30" data-l="30">    <i class="tk">assert</i> embed_chunks_job <i class="tk">in</i> WorkerSettings.functions</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok/backend/tests/test_embed_job.py"}],[null,false],[false,["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$11"}}]}]]]}]],["$L12","$L13"],"$L14"]}],"p":"$@15","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/tests/test_embed_job-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"test_embed_job.py · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/backend/tests/test_embed_job.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/tests/test_embed_job-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/tests/test_embed_job-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/tests/test_embed_job-py/"}],["$","meta","5",{"property":"og:title","content":"test_embed_job.py"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/backend/tests/test_embed_job.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/tests/test_embed_job-py/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"test_embed_job.py"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/backend/tests/test_embed_job.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$9"}},"u":"$@1c","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1d:I[1453,["$4"],"OutletBoundary"]
+12:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+13:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+14:["$","$L1d",null,{"children":["$","$1a",null,{"name":"Next.MetadataOutlet","children":"$@1e"}]}]
+1c:true
+9:300
+1e:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1b:"$undefined"
+15:"$undefined"

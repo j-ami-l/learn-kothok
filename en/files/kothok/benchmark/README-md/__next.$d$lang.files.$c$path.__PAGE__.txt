@@ -1,0 +1,115 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[64565,["$d","$e","$f"],"DocumentView"]
+1a:"ViewportBoundary"
+1b:I[1453,["$4"],"$1a"]
+1c:"MetadataBoundary"
+1d:I[1453,["$4"],"$1c"]
+1e:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T12be,<span id="L1" data-l="1"># Bangla, English, and Banglish Benchmark (F11-1, F11-2)</span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3">**Requirements:** `FR-11.01`, `FR-11.02` · **Design:** [F11-bangla-benchmark.md](../docs/04-design/F11-bangla-benchmark.md)</span>
+<span id="L4" data-l="4"></span>
+<span id="L5" data-l="5">We ask every candidate provider the same questions, so we can choose with numbers instead of guesses.</span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7">**Every line is made up.** Never add real customer messages, names, phone numbers, or account data (AGENTS.md rules 2 and 15).</span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9">The set has **90 questions** (10 for each language and vertical) and **32 made-up passages**.</span>
+<span id="L10" data-l="10"></span>
+<span id="L11" data-l="11">| File | What it holds |</span>
+<span id="L12" data-l="12">|---|---|</span>
+<span id="L13" data-l="13">| `dataset.jsonl` | The customer questions, one JSON object per line |</span>
+<span id="L14" data-l="14">| `passages.jsonl` | The made-up business texts that hold the answers |</span>
+<span id="L15" data-l="15">| `test_dataset.py` | Checks every line; runs in `make test` and in CI |</span>
+<span id="L16" data-l="16">| `run.py` | Asks the LLM every question and saves the answers and times |</span>
+<span id="L17" data-l="17">| `test_run.py` | Tests the script with a fake LLM |</span>
+<span id="L18" data-l="18"></span>
+<span id="L19" data-l="19">## Fields in `dataset.jsonl`</span>
+<span id="L20" data-l="20"></span>
+<span id="L21" data-l="21">| Field | Meaning | Allowed values |</span>
+<span id="L22" data-l="22">|---|---|---|</span>
+<span id="L23" data-l="23">| `id` | `&lt;language&gt;-&lt;vertical&gt;-&lt;number&gt;`, for example `mix-ec-2` | `bn`, `en`, `mix` · `ec`, `bk`, `is` |</span>
+<span id="L24" data-l="24">| `vertical` | Business type | `ecommerce`, `bank`, `islamic` |</span>
+<span id="L25" data-l="25">| `language` | Language of the question | `bn`, `en`, `mixed` (Banglish, in Bangla or Latin script) |</span>
+<span id="L26" data-l="26">| `utterance` | What the customer says | text |</span>
+<span id="L27" data-l="27">| `expected_intent` | Short name of the topic | snake_case |</span>
+<span id="L28" data-l="28">| `domain_terms` | Special words that must be understood; each one appears in `utterance` | list |</span>
+<span id="L29" data-l="29">| `expected_behaviour` | What a good agent does | `answer`, `not_sure`, `handoff`, `refuse` |</span>
+<span id="L30" data-l="30">| `passage_id` | The passage a search should find | ID from `passages.jsonl`, or `null` |</span>
+<span id="L31" data-l="31">| `expected_answer` | The fact the answer must contain | text for `answer`, otherwise `null` |</span>
+<span id="L32" data-l="32">| `stt_references` | Correct transcripts; the first is always `utterance` | list; at least two for `mixed` |</span>
+<span id="L33" data-l="33"></span>
+<span id="L34" data-l="34">`not_sure` means the passages do not hold the answer, so a model that answers anyway is inventing it.</span>
+<span id="L35" data-l="35"></span>
+<span id="L36" data-l="36">## Add a line</span>
+<span id="L37" data-l="37"></span>
+<span id="L38" data-l="38">1. Copy a line from the same language and vertical, and give it the next number.</span>
+<span id="L39" data-l="39">2. If the question has an answer, add the passage to `passages.jsonl` first.</span>
+<span id="L40" data-l="40">3. For Banglish, add the other common spellings to `stt_references`, with at least one in Bangla script.</span>
+<span id="L41" data-l="41">4. Run `make test`.</span>
+<span id="L42" data-l="42"></span>
+<span id="L43" data-l="43">## Run the benchmark</span>
+<span id="L44" data-l="44"></span>
+<span id="L45" data-l="45">From the repository root:</span>
+<span id="L46" data-l="46"></span>
+<span id="L47" data-l="47">```bash</span>
+<span id="L48" data-l="48">docker compose run --rm --no-deps -e PYTHONPATH=. backend uv run python ../benchmark/run.py</span>
+<span id="L49" data-l="49">```</span>
+<span id="L50" data-l="50"></span>
+<span id="L51" data-l="51">- It asks each question 3 times. Add `--repeat 5` to change that.</span>
+<span id="L52" data-l="52">- It prints the time to the first token and the total time (p50 and p95).</span>
+<span id="L53" data-l="53">- The full report, with every answer, goes to `benchmark/results/raw/` (Git ignores it). A person reads the answers and scores them.</span>
+<span id="L54" data-l="54">- A failed question is saved as an error, and the run goes on.</span>
+<span id="L55" data-l="55"></span>
+<span id="L56" data-l="56">Only the fake LLM is connected today. Its report has `"is_fake": true`, so never publish those numbers. The script does not measure STT, TTS, or retrieval yet.</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","div",null,{"className":"reading","children":[["$","article",null,{"children":[["$","p",null,{"className":"where path","children":"kothok/benchmark/README.md"}],["$","$L11",null,{"read":"Read","raw":"Raw text","source":[false,["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]],"children":"$L13"}],"$L14"]}],"$L15"]}]],["$L16","$L17"],"$L18"]}],"p":"$@19","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/benchmark/README-md","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"README.md · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/benchmark/README.md"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/benchmark/README-md/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/benchmark/README-md/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/benchmark/README-md/"}],["$","meta","5",{"property":"og:title","content":"README.md"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/benchmark/README.md"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/benchmark/README-md/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"README.md"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/benchmark/README.md"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$9"}},"u":"$@20","b":"lfW25zm14Lmi4-rPI6Xy8"}
+21:I[36607,["$d","$e","$f"],"CourseLink"]
+35:I[82157,["$d","$e","$f"],"SiteLink"]
+36:I[71746,["$d","$e","$f"],"OnThisPage"]
+37:I[1453,["$4"],"OutletBoundary"]
+13:["$","div",null,{"className":"doc","lang":"en","children":[false,"$undefined",["$","details",null,{"className":"toc","children":[["$","summary",null,{"children":"On this page"}],["$","ul",null,{"children":[["$","li","fields-in-datasetjsonl",{"children":["$","a",null,{"href":"#fields-in-datasetjsonl","children":"Fields in dataset.jsonl"}]}],["$","li","add-a-line",{"children":["$","a",null,{"href":"#add-a-line","children":"Add a line"}]}],["$","li","run-the-benchmark",{"children":["$","a",null,{"href":"#run-the-benchmark","children":"Run the benchmark"}]}]]}]]}],[["$","$3","0",{"children":[["$","$3","0",{"children":["$","h1",null,{"id":"bangla-english-and-banglish-benchmark-f11-1-f11-2","children":[["$","$3","0",{"children":"Bangla, English, and Banglish Benchmark (F11-1, F11-2)"}]]}]}],["$","$3","1",{"children":["$","p",null,{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Requirements:"}]]}],["$","$3","1",{"children":" "}],["$","code","2",{"children":"FR-11.01"}],["$","$3","3",{"children":", "}],["$","code","4",{"children":"FR-11.02"}],["$","$3","5",{"children":" · "}],["$","strong","6",{"children":[["$","$3","0",{"children":"Design:"}]]}],["$","$3","7",{"children":" "}],["$","$3","8",{"children":["$","$L21",null,{"href":"/en/files/kothok/docs/04-design/F11-bangla-benchmark-md/","children":[["$","$3","0",{"children":"F11-bangla-benchmark.md"}]]}]}]]}]}],["$","$3","2",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"We ask every candidate provider the same questions, so we can choose with numbers instead of guesses."}]]}]}],["$","$3","3",{"children":["$","p",null,{"children":[["$","strong","0",{"children":[["$","$3","0",{"children":"Every line is made up."}]]}],["$","$3","1",{"children":" Never add real customer messages, names, phone numbers, or account data (AGENTS.md rules 2 and 15)."}]]}]}],["$","$3","4",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"The set has "}],["$","strong","1",{"children":[["$","$3","0",{"children":"90 questions"}]]}],["$","$3","2",{"children":" (10 for each language and vertical) and "}],["$","strong","3",{"children":[["$","$3","0",{"children":"32 made-up passages"}]]}],["$","$3","4",{"children":"."}]]}]}],["$","$3","5",{"children":["$","div",null,{"className":"table","tabIndex":0,"role":"region","aria-label":"Table","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"scope":"col","children":[["$","$3","0",{"children":"File"}]]}],["$","th","1",{"scope":"col","children":[["$","$3","0",{"children":"What it holds"}]]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"dataset.jsonl"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"The customer questions, one JSON object per line"}]]}]]}],["$","tr","1",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"passages.jsonl"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"The made-up business texts that hold the answers"}]]}]]}],["$","tr","2",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"test_dataset.py"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Checks every line; runs in "}],["$","code","1",{"children":"make test"}],["$","$3","2",{"children":" and in CI"}]]}]]}],["$","tr","3",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"run.py"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Asks the LLM every question and saves the answers and times"}]]}]]}],["$","tr","4",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"test_run.py"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Tests the script with a fake LLM"}]]}]]}]]}]]}]}]}],["$","$3","6",{"children":["$","h2",null,{"id":"fields-in-datasetjsonl","children":[["$","$3","0",{"children":"Fields in "}],["$","code","1",{"children":"dataset.jsonl"}]]}]}],["$","$3","7",{"children":["$","div",null,{"className":"table","tabIndex":0,"role":"region","aria-label":"Table","children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th","0",{"scope":"col","children":[["$","$3","0",{"children":"Field"}]]}],["$","th","1",{"scope":"col","children":[["$","$3","0",{"children":"Meaning"}]]}],["$","th","2",{"scope":"col","children":[["$","$3","0",{"children":"Allowed values"}]]}]]}]}],["$","tbody",null,{"children":[["$","tr","0",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"id"}]]}],["$","td","1",{"children":[["$","code","0",{"children":"<language>-<vertical>-<number>"}],["$","$3","1",{"children":", for example "}],["$","code","2",{"children":"mix-ec-2"}]]}],["$","td","2",{"children":[["$","code","0",{"children":"bn"}],["$","$3","1",{"children":", "}],["$","code","2",{"children":"en"}],["$","$3","3",{"children":", "}],["$","code","4",{"children":"mix"}],["$","$3","5",{"children":" · "}],["$","code","6",{"children":"ec"}],["$","$3","7",{"children":", "}],["$","code","8",{"children":"bk"}],["$","$3","9",{"children":", "}],["$","code","10",{"children":"is"}]]}]]}],["$","tr","1",{"children":[["$","td","0",{"children":["$L22"]}],"$L23","$L24"]}],"$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c"]}]]}]}]}],"$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34"]}]]]}]
+14:[null,["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","29",{"children":[["$","$L35",null,{"href":"/en/lessons/29-benchmark/","children":"The Bangla benchmark: choosing models"}],["$","small",null,{"children":"Part 7: Verification"}]]}]]}]]}]}]]
+15:["$","$L36",null,{"heads":[{"id":"fields-in-datasetjsonl","text":"Fields in dataset.jsonl"},{"id":"add-a-line","text":"Add a line"},{"id":"run-the-benchmark","text":"Run the benchmark"}],"label":"On this page"}]
+16:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+17:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+18:["$","$L37",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@38"}]}]
+20:true
+39:I[23165,["$d","$e","$f"],"CopyButton"]
+9:300
+22:["$","code","0",{"children":"vertical"}]
+23:["$","td","1",{"children":[["$","$3","0",{"children":"Business type"}]]}]
+24:["$","td","2",{"children":[["$","code","0",{"children":"ecommerce"}],["$","$3","1",{"children":", "}],["$","code","2",{"children":"bank"}],["$","$3","3",{"children":", "}],["$","code","4",{"children":"islamic"}]]}]
+25:["$","tr","2",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"language"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Language of the question"}]]}],["$","td","2",{"children":[["$","code","0",{"children":"bn"}],["$","$3","1",{"children":", "}],["$","code","2",{"children":"en"}],["$","$3","3",{"children":", "}],["$","code","4",{"children":"mixed"}],["$","$3","5",{"children":" (Banglish, in Bangla or Latin script)"}]]}]]}]
+26:["$","tr","3",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"utterance"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"What the customer says"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"text"}]]}]]}]
+27:["$","tr","4",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"expected_intent"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Short name of the topic"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"snake_case"}]]}]]}]
+28:["$","tr","5",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"domain_terms"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Special words that must be understood; each one appears in "}],["$","code","1",{"children":"utterance"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"list"}]]}]]}]
+29:["$","tr","6",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"expected_behaviour"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"What a good agent does"}]]}],["$","td","2",{"children":[["$","code","0",{"children":"answer"}],["$","$3","1",{"children":", "}],["$","code","2",{"children":"not_sure"}],["$","$3","3",{"children":", "}],["$","code","4",{"children":"handoff"}],["$","$3","5",{"children":", "}],["$","code","6",{"children":"refuse"}]]}]]}]
+2a:["$","tr","7",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"passage_id"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"The passage a search should find"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"ID from "}],["$","code","1",{"children":"passages.jsonl"}],["$","$3","2",{"children":", or "}],["$","code","3",{"children":"null"}]]}]]}]
+2b:["$","tr","8",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"expected_answer"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"The fact the answer must contain"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"text for "}],["$","code","1",{"children":"answer"}],["$","$3","2",{"children":", otherwise "}],["$","code","3",{"children":"null"}]]}]]}]
+2c:["$","tr","9",{"children":[["$","td","0",{"children":[["$","code","0",{"children":"stt_references"}]]}],["$","td","1",{"children":[["$","$3","0",{"children":"Correct transcripts; the first is always "}],["$","code","1",{"children":"utterance"}]]}],["$","td","2",{"children":[["$","$3","0",{"children":"list; at least two for "}],["$","code","1",{"children":"mixed"}]]}]]}]
+2d:["$","$3","8",{"children":["$","p",null,{"children":[["$","code","0",{"children":"not_sure"}],["$","$3","1",{"children":" means the passages do not hold the answer, so a model that answers anyway is inventing it."}]]}]}]
+2e:["$","$3","9",{"children":["$","h2",null,{"id":"add-a-line","children":[["$","$3","0",{"children":"Add a line"}]]}]}]
+2f:["$","$3","10",{"children":["$","ol",null,{"children":[["$","li","0",{"children":[[["$","$3","0",{"children":"Copy a line from the same language and vertical, and give it the next number."}]],[]]}],["$","li","1",{"children":[[["$","$3","0",{"children":"If the question has an answer, add the passage to "}],["$","code","1",{"children":"passages.jsonl"}],["$","$3","2",{"children":" first."}]],[]]}],["$","li","2",{"children":[[["$","$3","0",{"children":"For Banglish, add the other common spellings to "}],["$","code","1",{"children":"stt_references"}],["$","$3","2",{"children":", with at least one in Bangla script."}]],[]]}],["$","li","3",{"children":[[["$","$3","0",{"children":"Run "}],["$","code","1",{"children":"make test"}],["$","$3","2",{"children":"."}]],[]]}]]}]}]
+30:["$","$3","11",{"children":["$","h2",null,{"id":"run-the-benchmark","children":[["$","$3","0",{"children":"Run the benchmark"}]]}]}]
+31:["$","$3","12",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"From the repository root:"}]]}]}]
+32:["$","$3","13",{"children":["$","div",null,{"className":"code","children":[["$","pre",null,{"tabIndex":0,"children":["$","code",null,{"dangerouslySetInnerHTML":{"__html":"<i class=\"tf\">docker</i> <i class=\"ts\">compose</i> <i class=\"ts\">run</i> <i class=\"ts\">--rm</i> <i class=\"ts\">--no-deps</i> <i class=\"ts\">-e</i> <i class=\"ts\">PYTHONPATH=.</i> <i class=\"ts\">backend</i> <i class=\"ts\">uv</i> <i class=\"ts\">run</i> <i class=\"ts\">python</i> <i class=\"ts\">../benchmark/run.py</i>"}}]}],["$","$L39",null,{"copy":"Copy","copied":"Copied","selected":"Selected"}]]}]}]
+33:["$","$3","14",{"children":["$","ul",null,{"children":[["$","li","0",{"children":[[["$","$3","0",{"children":"It asks each question 3 times. Add "}],["$","code","1",{"children":"--repeat 5"}],["$","$3","2",{"children":" to change that."}]],[]]}],["$","li","1",{"children":[[["$","$3","0",{"children":"It prints the time to the first token and the total time (p50 and p95)."}]],[]]}],["$","li","2",{"children":[[["$","$3","0",{"children":"The full report, with every answer, goes to "}],["$","code","1",{"children":"benchmark/results/raw/"}],["$","$3","2",{"children":" (Git ignores it). A person reads the answers and scores them."}]],[]]}],["$","li","3",{"children":[[["$","$3","0",{"children":"A failed question is saved as an error, and the run goes on."}]],[]]}]]}]}]
+34:["$","$3","15",{"children":["$","p",null,{"children":[["$","$3","0",{"children":"Only the fake LLM is connected today. Its report has "}],["$","code","1",{"children":"\"is_fake\": true"}],["$","$3","2",{"children":", so never publish those numbers. The script does not measure STT, TTS, or retrieval yet."}]]}]}]
+38:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1f:"$undefined"
+19:"$undefined"

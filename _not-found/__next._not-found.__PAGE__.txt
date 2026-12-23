@@ -1,0 +1,25 @@
+1:"$Sreact.fragment"
+5:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+6:I[95779,["$5"],"default"]
+7:I[85355,["$5"],"default"]
+b:I[1453,["$5"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[1453,["$5"],"$f"]
+11:"MetadataBoundary"
+12:I[1453,["$5"],"$11"]
+:HL["/learn-kothok/_next/static/chunks/0d019r6cg_7ky.css","style"]
+3:X
+9:X
+9:C
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[null,null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$3"}}]]
+4:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$3"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/learn-kothok/_next/static/chunks/0d019r6cg_7ky.css","precedence":"next"}],["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/3ar099z381p2s.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var t=localStorage.getItem(\"theme\");if(t)document.documentElement.dataset.theme=t}catch(e){}"}}]}],["$","body",null,{"className":"choose","children":["$","main",null,{"children":[["$","h1",null,{"children":"This page does not exist"}],["$","p",null,{"children":["The address is wrong, or the page has moved. Start again from the first page. ",["$","span",null,{"lang":"bn","children":"এই পাতাটা নেই। প্রথম পাতা থেকে আবার শুরু করুন।"}]]}],["$","p",null,{"className":"go","children":[["$","a",null,{"className":"btn","href":"/learn-kothok/en/","children":"English"}]," ",["$","a",null,{"className":"btn","href":"/learn-kothok/bn/","lang":"bn","children":"বাংলা"}]]}]]}]}]]}]]}],"p":"$@2","v":null,"s":"$3"},"c":"$Q4"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Page not found · Learn Kothok"}],["$","meta","1",{"name":"robots","content":"noindex"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@13","v":null,"s":"$3"}},"u":"$@14","b":"lfW25zm14Lmi4-rPI6Xy8"}
+d:null
+3:300
+14:true
+3:C
+8:"$undefined"
+2:"$undefined"
+13:"$undefined"
+e:"$undefined"

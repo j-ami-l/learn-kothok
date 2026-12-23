@@ -1,0 +1,169 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+19:"ViewportBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"MetadataBoundary"
+1c:I[1453,["$4"],"$1b"]
+1d:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok/benchmark/run.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 214","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],false,["$","text",null,{"className":"elabel","x":821,"y":"16","children":"This file uses"}],[],[["$","path","kothok/benchmark/dataset.jsonl",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 114C650 114 646 54 696 54"}],["$","path","kothok/benchmark/passages.jsonl",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 114C650 114 646 114 696 114"}],["$","path","kothok/backend/app/modules/answer_engine/prompts/grounded.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 114C650 114 646 174 696 174"}]],[],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":119,"className":"mono","children":"benchmark/run.py"}]]}],[["$","$L11","kothok/benchmark/dataset.jsonl",{"href":"/en/files/kothok/benchmark/dataset-jsonl/","aria-label":"kothok/benchmark/dataset.jsonl","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"benchmark/dataset.jsonl"}]]}]}],["$","$L11","kothok/benchmark/passages.jsonl",{"href":"/en/files/kothok/benchmark/passages-jsonl/","aria-label":"kothok/benchmark/passages.jsonl","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":119,"className":"mono","children":"benchmark/passages.jsonl"}]]}]}],["$","$L11","kothok/backend/app/modules/answer_engine/prompts/grounded.py",{"href":"/en/files/kothok/backend/app/modules/answer_engine/prompts/grounded-py/","aria-label":"kothok/backend/app/modules/answer_engine/prompts/grounded.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":179,"className":"mono","children":"prompts/grounded.py"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","p",null,{"className":"note","children":"nothing in our examples"}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","ul",null,{"children":[["$","li","kothok/benchmark/dataset.jsonl",{"children":[["$","$L11",null,{"href":"/en/files/kothok/benchmark/dataset-jsonl/","children":["$","code",null,{"children":"kothok/benchmark/dataset.jsonl"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/29-benchmark/#pic-w-29","children":["see it step by step",": ","The Bangla benchmark: choosing models"]}]}]]}],["$","li","kothok/benchmark/passages.jsonl",{"children":[["$","$L11",null,{"href":"/en/files/kothok/benchmark/passages-jsonl/","children":["$","code",null,{"children":"kothok/benchmark/passages.jsonl"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/29-benchmark/#pic-w-29","children":["see it step by step",": ","The Bangla benchmark: choosing models"]}]}]]}],["$","li","kothok/backend/app/modules/answer_engine/prompts/grounded.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/answer_engine/prompts/grounded-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/answer_engine/prompts/grounded.py"}]}],"$L12"]}]]}]]}]]}]],"$L13"],"$L14"]}]],["$L15","$L16"],"$L17"]}],"p":"$@18","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/benchmark/run-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"run.py · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/benchmark/run.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/benchmark/run-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/benchmark/run-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/benchmark/run-py/"}],["$","meta","5",{"property":"og:title","content":"run.py"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/benchmark/run.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/benchmark/run-py/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"run.py"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/benchmark/run.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$9"}},"u":"$@1f","b":"lfW25zm14Lmi4-rPI6Xy8"}
+21:I[1453,["$4"],"OutletBoundary"]
+12:["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/29-benchmark/#pic-w-29","children":["see it step by step",": ","The Bangla benchmark: choosing models"]}]}]
+13:["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","29",{"children":[["$","$L11",null,{"href":"/en/lessons/29-benchmark/","children":"The Bangla benchmark: choosing models"}],["$","small",null,{"children":"Part 7: Verification"}]]}]]}]]}]}]
+20:T3c72,<span id="L1" data-l="1"><i class="tc">"""Run the benchmark questions through the LLM and save answers and times (F11-2, FR-11.02)."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">import</i> argparse</span>
+<span id="L4" data-l="4"><i class="tk">import</i> asyncio</span>
+<span id="L5" data-l="5"><i class="tk">import</i> hashlib</span>
+<span id="L6" data-l="6"><i class="tk">import</i> json</span>
+<span id="L7" data-l="7"><i class="tk">import</i> math</span>
+<span id="L8" data-l="8"><i class="tk">import</i> time</span>
+<span id="L9" data-l="9"><i class="tk">import</i> uuid</span>
+<span id="L10" data-l="10"><i class="tk">from</i> collections.abc <i class="tk">import</i> Sequence</span>
+<span id="L11" data-l="11"><i class="tk">from</i> datetime <i class="tk">import</i> UTC, datetime</span>
+<span id="L12" data-l="12"><i class="tk">from</i> pathlib <i class="tk">import</i> Path</span>
+<span id="L13" data-l="13"><i class="tk">from</i> typing <i class="tk">import</i> Any</span>
+<span id="L14" data-l="14"></span>
+<span id="L15" data-l="15"><i class="tk">from</i> app.modules.answer_engine.prompts.grounded <i class="tk">import</i> build_grounded_messages</span>
+<span id="L16" data-l="16"><i class="tk">from</i> app.modules.answer_engine.retrieval <i class="tk">import</i> RetrievedChunk</span>
+<span id="L17" data-l="17"><i class="tk">from</i> app.providers <i class="tk">import</i> LLM, ChatMessage, ProviderError, get_providers</span>
+<span id="L18" data-l="18"></span>
+<span id="L19" data-l="19">HERE <i class="tk">=</i> <i class="tf">Path</i>(<i class="tn">__file__</i>).parent</span>
+<span id="L20" data-l="20"></span>
+<span id="L21" data-l="21"></span>
+<span id="L22" data-l="22"><i class="tk">def</i> <i class="tf">load_jsonl</i>(path: Path) -&gt; list[dict[<i class="tn">str</i>, Any]]:</span>
+<span id="L23" data-l="23">    <i class="tc">"""Read one JSON object per line, skipping empty lines."""</i></span>
+<span id="L24" data-l="24">    lines <i class="tk">=</i> path.<i class="tf">read_text</i>(encoding<i class="tk">=</i><i class="ts">"utf-8"</i>).<i class="tf">splitlines</i>()</span>
+<span id="L25" data-l="25">    <i class="tk">return</i> [json.<i class="tf">loads</i>(line) <i class="tk">for</i> line <i class="tk">in</i> lines <i class="tk">if</i> line.<i class="tf">strip</i>()]</span>
+<span id="L26" data-l="26"></span>
+<span id="L27" data-l="27"></span>
+<span id="L28" data-l="28" class="used"><i class="tk">def</i> <i class="tf">percentile</i>(values: Sequence[<i class="tn">float</i>], percent: <i class="tn">int</i>) -&gt; <i class="tn">float</i> <i class="tk">|</i> <i class="tn">None</i>:</span>
+<span id="L29" data-l="29">    <i class="tc">"""Nearest-rank percentile, or None when there are no values."""</i></span>
+<span id="L30" data-l="30">    <i class="tk">if</i> <i class="tk">not</i> values:</span>
+<span id="L31" data-l="31">        <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L32" data-l="32">    <i class="tk">return</i> <i class="tf">sorted</i>(values)[math.<i class="tf">ceil</i>(<i class="tf">len</i>(values) <i class="tk">*</i> percent <i class="tk">/</i> <i class="tn">100</i>) <i class="tk">-</i> <i class="tn">1</i>]</span>
+<span id="L33" data-l="33"></span>
+<span id="L34" data-l="34"></span>
+<span id="L35" data-l="35"><i class="tk">def</i> <i class="tf">_as_chunk</i>(passage: dict[<i class="tn">str</i>, Any]) -&gt; RetrievedChunk:</span>
+<span id="L36" data-l="36">    <i class="tk">return</i> <i class="tf">RetrievedChunk</i>(</span>
+<span id="L37" data-l="37">        id<i class="tk">=</i>uuid.<i class="tf">uuid5</i>(uuid.NAMESPACE_URL, passage[<i class="ts">"id"</i>]),</span>
+<span id="L38" data-l="38">        source_id<i class="tk">=</i>uuid.<i class="tf">uuid5</i>(uuid.NAMESPACE_URL, passage[<i class="ts">"id"</i>]),</span>
+<span id="L39" data-l="39">        source_page_id<i class="tk">=</i><i class="tn">None</i>,</span>
+<span id="L40" data-l="40">        content<i class="tk">=</i>passage[<i class="ts">"text"</i>],</span>
+<span id="L41" data-l="41">        heading_path<i class="tk">=</i><i class="tn">None</i>,</span>
+<span id="L42" data-l="42">        vec_rank<i class="tk">=</i><i class="tn">None</i>,</span>
+<span id="L43" data-l="43">        trgm_rank<i class="tk">=</i><i class="tn">None</i>,</span>
+<span id="L44" data-l="44">        rrf_score<i class="tk">=</i><i class="tn">0.0</i>,</span>
+<span id="L45" data-l="45">    )</span>
+<span id="L46" data-l="46"></span>
+<span id="L47" data-l="47"></span>
+<span id="L48" data-l="48"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">_ask</i>(llm: LLM, messages: Sequence[ChatMessage]) -&gt; dict[<i class="tn">str</i>, Any]:</span>
+<span id="L49" data-l="49">    <i class="tc">"""Ask once; a provider error becomes a result, so the run can go on."""</i></span>
+<span id="L50" data-l="50">    start <i class="tk">=</i> time.<i class="tf">perf_counter</i>()</span>
+<span id="L51" data-l="51">    first_token_ms: <i class="tn">float</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i></span>
+<span id="L52" data-l="52">    parts: list[<i class="tn">str</i>] <i class="tk">=</i> []</span>
+<span id="L53" data-l="53">    <i class="tk">try</i>:</span>
+<span id="L54" data-l="54" class="used">        <i class="tk">async</i> <i class="tk">for</i> chunk <i class="tk">in</i> llm.<i class="tf">stream</i>(messages):</span>
+<span id="L55" data-l="55" class="used">            <i class="tk">if</i> first_token_ms <i class="tk">is</i> <i class="tn">None</i> <i class="tk">and</i> chunk.text:</span>
+<span id="L56" data-l="56" class="used">                first_token_ms <i class="tk">=</i> <i class="tf">round</i>((time.<i class="tf">perf_counter</i>() <i class="tk">-</i> start) <i class="tk">*</i> <i class="tn">1000</i>, <i class="tn">2</i>)</span>
+<span id="L57" data-l="57">            parts.<i class="tf">append</i>(chunk.text)</span>
+<span id="L58" data-l="58">    <i class="tk">except</i> ProviderError <i class="tk">as</i> exc:</span>
+<span id="L59" data-l="59">        <i class="tk">return</i> {<i class="ts">"answer"</i>: <i class="ts">""</i>.<i class="tf">join</i>(parts), <i class="ts">"error"</i>: <i class="tn">str</i>(exc)}</span>
+<span id="L60" data-l="60">    <i class="tk">if</i> first_token_ms <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L61" data-l="61">        <i class="tk">return</i> {<i class="ts">"answer"</i>: <i class="ts">""</i>, <i class="ts">"error"</i>: <i class="ts">"empty answer"</i>}</span>
+<span id="L62" data-l="62">    total_ms <i class="tk">=</i> <i class="tf">round</i>((time.<i class="tf">perf_counter</i>() <i class="tk">-</i> start) <i class="tk">*</i> <i class="tn">1000</i>, <i class="tn">2</i>)</span>
+<span id="L63" data-l="63">    <i class="tk">return</i> {</span>
+<span id="L64" data-l="64">        <i class="ts">"answer"</i>: <i class="ts">""</i>.<i class="tf">join</i>(parts),</span>
+<span id="L65" data-l="65">        <i class="ts">"error"</i>: <i class="tn">None</i>,</span>
+<span id="L66" data-l="66">        <i class="ts">"first_token_ms"</i>: first_token_ms,</span>
+<span id="L67" data-l="67">        <i class="ts">"total_ms"</i>: total_ms,</span>
+<span id="L68" data-l="68">    }</span>
+<span id="L69" data-l="69"></span>
+<span id="L70" data-l="70"></span>
+<span id="L71" data-l="71"><i class="tk">async</i> <i class="tk">def</i> <i class="tf">run_llm</i>(</span>
+<span id="L72" data-l="72">    llm: LLM,</span>
+<span id="L73" data-l="73">    items: Sequence[dict[<i class="tn">str</i>, Any]],</span>
+<span id="L74" data-l="74">    passages: Sequence[dict[<i class="tn">str</i>, Any]],</span>
+<span id="L75" data-l="75">    <i class="tk">*</i>,</span>
+<span id="L76" data-l="76">    repeat: <i class="tn">int</i>,</span>
+<span id="L77" data-l="77">) -&gt; dict[<i class="tn">str</i>, Any]:</span>
+<span id="L78" data-l="78">    <i class="tc">"""Ask every question `repeat` times, using the real prompt and the texts of its vertical."""</i></span>
+<span id="L79" data-l="79">    results: list[dict[<i class="tn">str</i>, Any]] <i class="tk">=</i> []</span>
+<span id="L80" data-l="80" class="used">    <i class="tk">for</i> item <i class="tk">in</i> items:</span>
+<span id="L81" data-l="81" class="used">        chunks <i class="tk">=</i> [<i class="tf">_as_chunk</i>(p) <i class="tk">for</i> p <i class="tk">in</i> passages <i class="tk">if</i> p[<i class="ts">"vertical"</i>] <i class="tk">==</i> item[<i class="ts">"vertical"</i>]]</span>
+<span id="L82" data-l="82" class="used">        messages <i class="tk">=</i> <i class="tf">build_grounded_messages</i>(item[<i class="ts">"utterance"</i>], chunks)</span>
+<span id="L83" data-l="83" class="used">        results.<i class="tf">append</i>({<i class="tk">**</i>item, <i class="ts">"runs"</i>: [<i class="tk">await</i> <i class="tf">_ask</i>(llm, messages) <i class="tk">for</i> _ <i class="tk">in</i> <i class="tf">range</i>(repeat)]})</span>
+<span id="L84" data-l="84"></span>
+<span id="L85" data-l="85">    runs <i class="tk">=</i> [run <i class="tk">for</i> result <i class="tk">in</i> results <i class="tk">for</i> run <i class="tk">in</i> result[<i class="ts">"runs"</i>]]</span>
+<span id="L86" data-l="86">    good <i class="tk">=</i> [run <i class="tk">for</i> run <i class="tk">in</i> runs <i class="tk">if</i> run[<i class="ts">"error"</i>] <i class="tk">is</i> <i class="tn">None</i>]</span>
+<span id="L87" data-l="87">    summary: dict[<i class="tn">str</i>, Any] <i class="tk">=</i> {<i class="ts">"runs"</i>: <i class="tf">len</i>(runs), <i class="ts">"errors"</i>: <i class="tf">len</i>(runs) <i class="tk">-</i> <i class="tf">len</i>(good)}</span>
+<span id="L88" data-l="88">    <i class="tk">for</i> key <i class="tk">in</i> (<i class="ts">"first_token_ms"</i>, <i class="ts">"total_ms"</i>):</span>
+<span id="L89" data-l="89">        values <i class="tk">=</i> [run[key] <i class="tk">for</i> run <i class="tk">in</i> good]</span>
+<span id="L90" data-l="90">        summary[key] <i class="tk">=</i> {<i class="ts">"p50"</i>: <i class="tf">percentile</i>(values, <i class="tn">50</i>), <i class="ts">"p95"</i>: <i class="tf">percentile</i>(values, <i class="tn">95</i>)}</span>
+<span id="L91" data-l="91">    <i class="tk">return</i> {<i class="ts">"summary"</i>: summary, <i class="ts">"results"</i>: results}</span>
+<span id="L92" data-l="92"></span>
+<span id="L93" data-l="93"></span>
+<span id="L94" data-l="94"><i class="tk">def</i> <i class="tf">main</i>() -&gt; <i class="tn">None</i>:</span>
+<span id="L95" data-l="95">    <i class="tc">"""Run the benchmark, save the full report, and print the summary."""</i></span>
+<span id="L96" data-l="96">    parser <i class="tk">=</i> argparse.<i class="tf">ArgumentParser</i>(description<i class="tk">=</i><i class="tn">__doc__</i>)</span>
+<span id="L97" data-l="97">    parser.<i class="tf">add_argument</i>(<i class="ts">"--repeat"</i>, type<i class="tk">=</i><i class="tn">int</i>, choices<i class="tk">=</i><i class="tf">range</i>(<i class="tn">1</i>, <i class="tn">21</i>), default<i class="tk">=</i><i class="tn">3</i>, metavar<i class="tk">=</i><i class="ts">"1-20"</i>)</span>
+<span id="L98" data-l="98">    parser.<i class="tf">add_argument</i>(<i class="ts">"--data"</i>, type<i class="tk">=</i>Path, default<i class="tk">=</i>HERE)</span>
+<span id="L99" data-l="99">    parser.<i class="tf">add_argument</i>(<i class="ts">"--out"</i>, type<i class="tk">=</i>Path, default<i class="tk">=</i>HERE <i class="tk">/</i> <i class="ts">"results"</i> <i class="tk">/</i> <i class="ts">"raw"</i>)</span>
+<span id="L100" data-l="100">    args <i class="tk">=</i> parser.<i class="tf">parse_args</i>()</span>
+<span id="L101" data-l="101"></span>
+<span id="L102" data-l="102">    dataset <i class="tk">=</i> args.data <i class="tk">/</i> <i class="ts">"dataset.jsonl"</i></span>
+<span id="L103" data-l="103">    llm <i class="tk">=</i> <i class="tf">get_providers</i>().llm</span>
+<span id="L104" data-l="104">    provider <i class="tk">=</i> <i class="tn">type</i>(llm).<i class="tn">__name__</i></span>
+<span id="L105" data-l="105">    started <i class="tk">=</i> datetime.<i class="tf">now</i>(UTC)</span>
+<span id="L106" data-l="106">    report <i class="tk">=</i> {</span>
+<span id="L107" data-l="107">        <i class="ts">"layer"</i>: <i class="ts">"llm"</i>,</span>
+<span id="L108" data-l="108">        <i class="ts">"provider"</i>: provider,</span>
+<span id="L109" data-l="109" class="used">        <i class="ts">"is_fake"</i>: provider.<i class="tf">startswith</i>(<i class="ts">"Fake"</i>),</span>
+<span id="L110" data-l="110">        <i class="ts">"started_at"</i>: started.<i class="tf">isoformat</i>(),</span>
+<span id="L111" data-l="111" class="used">        <i class="ts">"dataset_sha256"</i>: hashlib.<i class="tf">sha256</i>(dataset.<i class="tf">read_bytes</i>()).<i class="tf">hexdigest</i>(),</span>
+<span id="L112" data-l="112">        <i class="ts">"repeat"</i>: args.repeat,</span>
+<span id="L113" data-l="113">        <i class="tk">**</i>asyncio.<i class="tf">run</i>(</span>
+<span id="L114" data-l="114">            <i class="tf">run_llm</i>(</span>
+<span id="L115" data-l="115">                llm,</span>
+<span id="L116" data-l="116">                <i class="tf">load_jsonl</i>(dataset),</span>
+<span id="L117" data-l="117">                <i class="tf">load_jsonl</i>(args.data <i class="tk">/</i> <i class="ts">"passages.jsonl"</i>),</span>
+<span id="L118" data-l="118">                repeat<i class="tk">=</i>args.repeat,</span>
+<span id="L119" data-l="119">            )</span>
+<span id="L120" data-l="120">        ),</span>
+<span id="L121" data-l="121">    }</span>
+<span id="L122" data-l="122"></span>
+<span id="L123" data-l="123">    args.out.<i class="tf">mkdir</i>(parents<i class="tk">=</i><i class="tn">True</i>, exist_ok<i class="tk">=</i><i class="tn">True</i>)</span>
+<span id="L124" data-l="124">    path <i class="tk">=</i> args.out <i class="tk">/</i> <i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>started<i class="tk">:</i>%<i class="tk">Y</i>%<i class="tk">m</i>%<i class="tk">dT</i>%<i class="tk">H</i>%<i class="tk">M</i>%<i class="tk">SZ</i><i class="tn">}</i><i class="ts">-llm-</i><i class="tn">{</i>provider<i class="tn">}</i><i class="ts">.json"</i></span>
+<span id="L125" data-l="125">    path.<i class="tf">write_text</i>(json.<i class="tf">dumps</i>(report, ensure_ascii<i class="tk">=</i><i class="tn">False</i>, indent<i class="tk">=</i><i class="tn">2</i>), encoding<i class="tk">=</i><i class="ts">"utf-8"</i>)</span>
+<span id="L126" data-l="126">    <i class="tk">if</i> report[<i class="ts">"is_fake"</i>]:</span>
+<span id="L127" data-l="127">        <i class="tf">print</i>(<i class="ts">"FAKE provider: these numbers say nothing about a real model."</i>)</span>
+<span id="L128" data-l="128">    <i class="tf">print</i>(json.<i class="tf">dumps</i>(report[<i class="ts">"summary"</i>], indent<i class="tk">=</i><i class="tn">2</i>))</span>
+<span id="L129" data-l="129">    <i class="tf">print</i>(<i class="tk">f</i><i class="ts">"Saved to </i><i class="tn">{</i>path<i class="tn">}</i><i class="ts">"</i>)</span>
+<span id="L130" data-l="130"></span>
+<span id="L131" data-l="131"></span>
+<span id="L132" data-l="132"><i class="tk">if</i> <i class="tn">__name__</i> <i class="tk">==</i> <i class="ts">"__main__"</i>:</span>
+<span id="L133" data-l="133">    <i class="tf">main</i>()</span>14:[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$20"}}]}]]
+15:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+16:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+17:["$","$L21",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@22"}]}]
+1f:true
+9:300
+22:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1e:"$undefined"
+18:"$undefined"

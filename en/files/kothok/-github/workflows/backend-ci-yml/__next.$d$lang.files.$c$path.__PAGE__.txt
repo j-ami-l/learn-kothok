@@ -1,0 +1,119 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T2138,<span id="L1" data-l="1"><i class="tk">name</i><i class="tk">:</i> <i class="ts">Backend CI</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tn">on</i><i class="tk">:</i></span>
+<span id="L4" data-l="4">  <i class="tk">pull_request</i><i class="tk">:</i></span>
+<span id="L5" data-l="5">    <i class="tk">branches</i><i class="tk">:</i> [<i class="ts">dev</i>, <i class="ts">main</i>]</span>
+<span id="L6" data-l="6">  <i class="tk">push</i><i class="tk">:</i></span>
+<span id="L7" data-l="7">    <i class="tk">branches</i><i class="tk">:</i> [<i class="ts">dev</i>, <i class="ts">main</i>]</span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9"><i class="tk">jobs</i><i class="tk">:</i></span>
+<span id="L10" data-l="10">  <i class="tk">lint-and-test</i><i class="tk">:</i></span>
+<span id="L11" data-l="11">    <i class="tk">name</i><i class="tk">:</i> <i class="ts">Lint, type-check, and test</i></span>
+<span id="L12" data-l="12">    <i class="tk">runs-on</i><i class="tk">:</i> <i class="ts">ubuntu-latest</i></span>
+<span id="L13" data-l="13">    <i class="tc"># Real Postgres so RLS isolation tests run instead of being skipped (NFR-S-01)</i></span>
+<span id="L14" data-l="14">    <i class="tk">services</i><i class="tk">:</i></span>
+<span id="L15" data-l="15">      <i class="tk">db</i><i class="tk">:</i></span>
+<span id="L16" data-l="16" class="used">        <i class="tk">image</i><i class="tk">:</i> <i class="ts">pgvector/pgvector:0.8.7-pg17-trixie</i></span>
+<span id="L17" data-l="17">        <i class="tk">env</i><i class="tk">:</i></span>
+<span id="L18" data-l="18">          <i class="tk">POSTGRES_DB</i><i class="tk">:</i> <i class="ts">app</i></span>
+<span id="L19" data-l="19">          <i class="tk">POSTGRES_USER</i><i class="tk">:</i> <i class="ts">admin</i></span>
+<span id="L20" data-l="20">          <i class="tk">POSTGRES_PASSWORD</i><i class="tk">:</i> <i class="ts">admin</i></span>
+<span id="L21" data-l="21">        <i class="tk">ports</i><i class="tk">:</i></span>
+<span id="L22" data-l="22">          - <i class="ts">5432:5432</i></span>
+<span id="L23" data-l="23">        <i class="tk">options</i><i class="tk">:</i> <i class="tk">&gt;-</i></span>
+<span id="L24" data-l="24"><i class="ts">          --health-cmd "pg_isready -U admin -d app"</i></span>
+<span id="L25" data-l="25"><i class="ts">          --health-interval 5s</i></span>
+<span id="L26" data-l="26"><i class="ts">          --health-timeout 3s</i></span>
+<span id="L27" data-l="27"><i class="ts">          --health-retries 10</i></span>
+<span id="L28" data-l="28">    <i class="tk">env</i><i class="tk">:</i></span>
+<span id="L29" data-l="29">      <i class="tk">DATABASE_ADMIN_URL</i><i class="tk">:</i> <i class="ts">postgresql+asyncpg://admin:admin@localhost:5432/app</i></span>
+<span id="L30" data-l="30">      <i class="tk">TEST_DATABASE_URL</i><i class="tk">:</i> <i class="ts">postgresql+asyncpg://app:app@localhost:5432/app</i></span>
+<span id="L31" data-l="31">    <i class="tk">defaults</i><i class="tk">:</i></span>
+<span id="L32" data-l="32">      <i class="tk">run</i><i class="tk">:</i></span>
+<span id="L33" data-l="33">        <i class="tk">working-directory</i><i class="tk">:</i> <i class="ts">backend</i></span>
+<span id="L34" data-l="34"></span>
+<span id="L35" data-l="35">    <i class="tk">steps</i><i class="tk">:</i></span>
+<span id="L36" data-l="36">      - <i class="tk">name</i><i class="tk">:</i> <i class="ts">Checkout repository</i></span>
+<span id="L37" data-l="37">        <i class="tk">uses</i><i class="tk">:</i> <i class="ts">actions/checkout@v4</i></span>
+<span id="L38" data-l="38"></span>
+<span id="L39" data-l="39">      - <i class="tk">name</i><i class="tk">:</i> <i class="ts">Set up uv and Python 3.12</i></span>
+<span id="L40" data-l="40">        <i class="tk">uses</i><i class="tk">:</i> <i class="ts">astral-sh/setup-uv@v5</i></span>
+<span id="L41" data-l="41">        <i class="tk">with</i><i class="tk">:</i></span>
+<span id="L42" data-l="42">          <i class="tk">python-version</i><i class="tk">:</i> <i class="ts">"3.12"</i></span>
+<span id="L43" data-l="43">          <i class="tk">enable-cache</i><i class="tk">:</i> <i class="tn">true</i></span>
+<span id="L44" data-l="44">          <i class="tk">cache-dependency-glob</i><i class="tk">:</i> <i class="ts">"backend/uv.lock"</i></span>
+<span id="L45" data-l="45"></span>
+<span id="L46" data-l="46">      - <i class="tk">name</i><i class="tk">:</i> <i class="ts">Install dependencies</i></span>
+<span id="L47" data-l="47">        <i class="tk">run</i><i class="tk">:</i> <i class="ts">uv sync --frozen</i></span>
+<span id="L48" data-l="48"></span>
+<span id="L49" data-l="49">      - <i class="tk">name</i><i class="tk">:</i> <i class="ts">Create app role and extensions</i></span>
+<span id="L50" data-l="50">        <i class="tk">env</i><i class="tk">:</i></span>
+<span id="L51" data-l="51">          <i class="tk">PGHOST</i><i class="tk">:</i> <i class="ts">localhost</i></span>
+<span id="L52" data-l="52">          <i class="tk">PGPASSWORD</i><i class="tk">:</i> <i class="ts">admin</i></span>
+<span id="L53" data-l="53">          <i class="tk">POSTGRES_USER</i><i class="tk">:</i> <i class="ts">admin</i></span>
+<span id="L54" data-l="54">          <i class="tk">POSTGRES_DB</i><i class="tk">:</i> <i class="ts">app</i></span>
+<span id="L55" data-l="55">          <i class="tk">DB_APP_PASSWORD</i><i class="tk">:</i> <i class="ts">app</i></span>
+<span id="L56" data-l="56">        <i class="tk">run</i><i class="tk">:</i> <i class="ts">bash ../docker/db/init/01-roles.sh</i></span>
+<span id="L57" data-l="57"></span>
+<span id="L58" data-l="58">      - <i class="tk">name</i><i class="tk">:</i> <i class="ts">Apply migrations (one head only)</i></span>
+<span id="L59" data-l="59">        <i class="tk">run</i><i class="tk">:</i> <i class="tk">|</i></span>
+<span id="L60" data-l="60" class="used"><i class="ts">          heads=$(uv run alembic heads | wc -l)</i></span>
+<span id="L61" data-l="61" class="used"><i class="ts">          if [ "$heads" -ne 1 ]; then</i></span>
+<span id="L62" data-l="62"><i class="ts">            echo "Expected 1 Alembic head, found $heads (AGENTS.md rule 11)"; uv run alembic heads; exit 1</i></span>
+<span id="L63" data-l="63"><i class="ts">          fi</i></span>
+<span id="L64" data-l="64"><i class="ts">          uv run alembic upgrade head</i></span>
+<span id="L65" data-l="65"></span>
+<span id="L66" data-l="66">      - <i class="tk">name</i><i class="tk">:</i> <i class="ts">Ruff lint</i></span>
+<span id="L67" data-l="67" class="used">        <i class="tk">run</i><i class="tk">:</i> <i class="ts">uv run ruff check --config pyproject.toml . ../benchmark</i></span>
+<span id="L68" data-l="68"></span>
+<span id="L69" data-l="69">      - <i class="tk">name</i><i class="tk">:</i> <i class="ts">Ruff format check</i></span>
+<span id="L70" data-l="70">        <i class="tk">run</i><i class="tk">:</i> <i class="ts">uv run ruff format --check --config pyproject.toml . ../benchmark</i></span>
+<span id="L71" data-l="71"></span>
+<span id="L72" data-l="72">      - <i class="tk">name</i><i class="tk">:</i> <i class="ts">Mypy type check</i></span>
+<span id="L73" data-l="73">        <i class="tk">run</i><i class="tk">:</i> <i class="tk">|</i></span>
+<span id="L74" data-l="74"><i class="ts">          if [ -d app ]; then</i></span>
+<span id="L75" data-l="75"><i class="ts">            uv run mypy app alembic tests ../benchmark</i></span>
+<span id="L76" data-l="76"><i class="ts">          else</i></span>
+<span id="L77" data-l="77"><i class="ts">            uv run mypy alembic tests</i></span>
+<span id="L78" data-l="78"><i class="ts">          fi</i></span>
+<span id="L79" data-l="79"></span>
+<span id="L80" data-l="80">      - <i class="tk">name</i><i class="tk">:</i> <i class="ts">Pytest with coverage</i></span>
+<span id="L81" data-l="81">        <i class="tk">run</i><i class="tk">:</i> <i class="tk">|</i></span>
+<span id="L82" data-l="82"><i class="ts">          if [ -d app ]; then</i></span>
+<span id="L83" data-l="83" class="used"><i class="ts">            uv run pytest -c pyproject.toml tests ../benchmark --cov=app --cov-report=term-missing --cov-fail-under=70</i></span>
+<span id="L84" data-l="84"><i class="ts">          else</i></span>
+<span id="L85" data-l="85"><i class="ts">            uv run pytest --cov=. --cov-report=term-missing</i></span>
+<span id="L86" data-l="86"><i class="ts">          fi</i></span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok/.github/workflows/backend-ci.yml"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 154","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],false,["$","text",null,{"className":"elabel","x":821,"y":"16","children":"This file uses"}],[],[["$","path","kothok/docker/db/init/01-roles.sh",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 84C650 84 646 54 696 54"}],["$","path","kothok/backend/tests/test_rls_isolation.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 84C650 84 646 114 696 114"}]],[],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":60,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":89,"className":"mono","children":"workflows/backend-ci.yml"}]]}],[["$","$L11","kothok/docker/db/init/01-roles.sh",{"href":"/en/files/kothok/docker/db/init/01-roles-sh/","aria-label":"kothok/docker/db/init/01-roles.sh","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"init/01-roles.sh"}]]}]}],["$","$L11","kothok/backend/tests/test_rls_isolation.py",{"href":"/en/files/kothok/backend/tests/test_rls_isolation-py/","aria-label":"kothok/backend/tests/test_rls_isolation.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":119,"className":"mono","children":"tests/test_rls_isolation.py"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","p",null,{"className":"note","children":"nothing in our examples"}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","ul",null,{"children":[["$","li","kothok/docker/db/init/01-roles.sh",{"children":[["$","$L11",null,{"href":"/en/files/kothok/docker/db/init/01-roles-sh/","children":["$","code",null,{"children":"kothok/docker/db/init/01-roles.sh"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/40-tests-ci/#pic-w-40","children":["see it step by step",": ","Tests and CI"]}]}]]}],["$","li","kothok/backend/tests/test_rls_isolation.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/tests/test_rls_isolation-py/","children":["$","code",null,{"children":"kothok/backend/tests/test_rls_isolation.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/40-tests-ci/#pic-w-40","children":["see it step by step",": ","Tests and CI"]}]}]]}]]}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","40",{"children":[["$","$L11",null,{"href":"/en/lessons/40-tests-ci/","children":"Tests and CI"}],["$","small",null,{"children":"Part 9: Ship it"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/-github/workflows/backend-ci-yml","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"backend-ci.yml · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/.github/workflows/backend-ci.yml"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/-github/workflows/backend-ci-yml/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/-github/workflows/backend-ci-yml/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/-github/workflows/backend-ci-yml/"}],["$","meta","5",{"property":"og:title","content":"backend-ci.yml"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/.github/workflows/backend-ci.yml"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/-github/workflows/backend-ci-yml/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"backend-ci.yml"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/.github/workflows/backend-ci.yml"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

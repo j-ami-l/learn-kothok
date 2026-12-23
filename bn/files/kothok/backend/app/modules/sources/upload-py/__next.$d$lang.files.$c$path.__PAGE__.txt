@@ -1,0 +1,189 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T3db1,<span id="L1" data-l="1"><i class="tc">"""Upload validation: file type, size, and safe object key (FR-2.04, NFR-S-07).</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tc">The client's Content-Type header is ignored: only the file's real bytes decide</i></span>
+<span id="L4" data-l="4"><i class="tc">whether it is allowed.</i></span>
+<span id="L5" data-l="5"><i class="tc">"""</i></span>
+<span id="L6" data-l="6"></span>
+<span id="L7" data-l="7"><i class="tk">from</i> <i class="tn">__future__</i> <i class="tk">import</i> annotations</span>
+<span id="L8" data-l="8"></span>
+<span id="L9" data-l="9"><i class="tk">import</i> codecs</span>
+<span id="L10" data-l="10"><i class="tk">import</i> re</span>
+<span id="L11" data-l="11"><i class="tk">import</i> zipfile</span>
+<span id="L12" data-l="12"><i class="tk">from</i> dataclasses <i class="tk">import</i> dataclass</span>
+<span id="L13" data-l="13"><i class="tk">from</i> enum <i class="tk">import</i> StrEnum</span>
+<span id="L14" data-l="14"><i class="tk">from</i> io <i class="tk">import</i> BytesIO</span>
+<span id="L15" data-l="15"></span>
+<span id="L16" data-l="16"><i class="tk">from</i> app.core.errors <i class="tk">import</i> AppError</span>
+<span id="L17" data-l="17"></span>
+<span id="L18" data-l="18" class="used">MAX_UPLOAD_BYTES <i class="tk">=</i> <i class="tn">20</i> <i class="tk">*</i> <i class="tn">1024</i> <i class="tk">*</i> <i class="tn">1024</i></span>
+<span id="L19" data-l="19"><i class="tc">"""Maximum accepted upload size: 20 MB (FR-2.04)."""</i></span>
+<span id="L20" data-l="20"></span>
+<span id="L21" data-l="21">READ_CHUNK_BYTES <i class="tk">=</i> <i class="tn">1024</i> <i class="tk">*</i> <i class="tn">1024</i></span>
+<span id="L22" data-l="22"><i class="tc">"""Read size while checking and storing an upload."""</i></span>
+<span id="L23" data-l="23"></span>
+<span id="L24" data-l="24">ZIP_HEADER <i class="tk">=</i> <i class="tk">b</i><i class="ts">"PK\x03\x04"</i></span>
+<span id="L25" data-l="25" class="used">PDF_HEADER <i class="tk">=</i> <i class="tk">b</i><i class="ts">"%PDF"</i></span>
+<span id="L26" data-l="26"></span>
+<span id="L27" data-l="27">_CONTROL_CHARS <i class="tk">=</i> re.<i class="tf">compile</i>(<i class="tk">r</i><i class="ts">"[\x00-\x1f\x7f]"</i>)</span>
+<span id="L28" data-l="28">_UNSAFE_CHARS <i class="tk">=</i> re.<i class="tf">compile</i>(<i class="tk">r</i><i class="ts">"[</i><i class="tk">^</i><i class="ts">A-Za-z0-9._-]</i><i class="tk">+</i><i class="ts">"</i>)</span>
+<span id="L29" data-l="29"></span>
+<span id="L30" data-l="30"></span>
+<span id="L31" data-l="31"><i class="tk">class</i> <i class="tf">UploadError</i>(<i class="tf">AppError</i>):</span>
+<span id="L32" data-l="32">    <i class="tc">"""Raised when an uploaded file is rejected."""</i></span>
+<span id="L33" data-l="33"></span>
+<span id="L34" data-l="34">    status_code <i class="tk">=</i> <i class="tn">400</i></span>
+<span id="L35" data-l="35">    code <i class="tk">=</i> <i class="ts">"invalid_file"</i></span>
+<span id="L36" data-l="36"></span>
+<span id="L37" data-l="37"></span>
+<span id="L38" data-l="38"><i class="tk">class</i> <i class="tf">FileTooLargeError</i>(<i class="tf">AppError</i>):</span>
+<span id="L39" data-l="39">    <i class="tc">"""Raised when an uploaded file is larger than the allowed maximum."""</i></span>
+<span id="L40" data-l="40"></span>
+<span id="L41" data-l="41">    status_code <i class="tk">=</i> <i class="tn">413</i></span>
+<span id="L42" data-l="42">    code <i class="tk">=</i> <i class="ts">"file_too_large"</i></span>
+<span id="L43" data-l="43"></span>
+<span id="L44" data-l="44"></span>
+<span id="L45" data-l="45"><i class="tk">class</i> <i class="tf">FileKind</i>(<i class="tf">StrEnum</i>):</span>
+<span id="L46" data-l="46">    <i class="tc">"""Supported upload kinds."""</i></span>
+<span id="L47" data-l="47"></span>
+<span id="L48" data-l="48">    PDF <i class="tk">=</i> <i class="ts">"pdf"</i></span>
+<span id="L49" data-l="49">    DOCX <i class="tk">=</i> <i class="ts">"docx"</i></span>
+<span id="L50" data-l="50">    TEXT <i class="tk">=</i> <i class="ts">"txt"</i></span>
+<span id="L51" data-l="51">    MARKDOWN <i class="tk">=</i> <i class="ts">"md"</i></span>
+<span id="L52" data-l="52">    CSV <i class="tk">=</i> <i class="ts">"csv"</i></span>
+<span id="L53" data-l="53"></span>
+<span id="L54" data-l="54"></span>
+<span id="L55" data-l="55">EXTENSION_KINDS: dict[<i class="tn">str</i>, FileKind] <i class="tk">=</i> {</span>
+<span id="L56" data-l="56">    <i class="ts">".pdf"</i>: FileKind.PDF,</span>
+<span id="L57" data-l="57">    <i class="ts">".docx"</i>: FileKind.DOCX,</span>
+<span id="L58" data-l="58">    <i class="ts">".txt"</i>: FileKind.TEXT,</span>
+<span id="L59" data-l="59">    <i class="ts">".md"</i>: FileKind.MARKDOWN,</span>
+<span id="L60" data-l="60">    <i class="ts">".markdown"</i>: FileKind.MARKDOWN,</span>
+<span id="L61" data-l="61">    <i class="ts">".csv"</i>: FileKind.CSV,</span>
+<span id="L62" data-l="62">}</span>
+<span id="L63" data-l="63"></span>
+<span id="L64" data-l="64"></span>
+<span id="L65" data-l="65"><i class="tf">@dataclass</i>(frozen<i class="tk">=</i><i class="tn">True</i>, slots<i class="tk">=</i><i class="tn">True</i>)</span>
+<span id="L66" data-l="66"><i class="tk">class</i> <i class="tf">ValidatedUpload</i>:</span>
+<span id="L67" data-l="67">    <i class="tc">"""An upload that passed the type and size checks."""</i></span>
+<span id="L68" data-l="68"></span>
+<span id="L69" data-l="69">    data: <i class="tn">bytes</i></span>
+<span id="L70" data-l="70">    filename: <i class="tn">str</i></span>
+<span id="L71" data-l="71">    kind: FileKind</span>
+<span id="L72" data-l="72"></span>
+<span id="L73" data-l="73"></span>
+<span id="L74" data-l="74"><i class="tk">def</i> <i class="tf">safe_filename</i>(filename: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i>) -&gt; <i class="tn">str</i>:</span>
+<span id="L75" data-l="75">    <i class="tc">"""Return a file name that is safe to use inside an S3 key."""</i></span>
+<span id="L76" data-l="76">    name <i class="tk">=</i> (filename <i class="tk">or</i> <i class="ts">""</i>).<i class="tf">strip</i>()</span>
+<span id="L77" data-l="77">    name <i class="tk">=</i> name.<i class="tf">replace</i>(<i class="ts">"\\"</i>, <i class="ts">"/"</i>).<i class="tf">rsplit</i>(<i class="ts">"/"</i>, maxsplit<i class="tk">=</i><i class="tn">1</i>)[<i class="tk">-</i><i class="tn">1</i>]</span>
+<span id="L78" data-l="78">    name <i class="tk">=</i> _CONTROL_CHARS.<i class="tf">sub</i>(<i class="ts">""</i>, name)</span>
+<span id="L79" data-l="79">    name <i class="tk">=</i> name.<i class="tf">lstrip</i>(<i class="ts">"."</i>) <i class="tk">or</i> <i class="ts">"upload"</i></span>
+<span id="L80" data-l="80">    name <i class="tk">=</i> _UNSAFE_CHARS.<i class="tf">sub</i>(<i class="ts">"_"</i>, name)</span>
+<span id="L81" data-l="81">    <i class="tk">if</i> <i class="tf">len</i>(name) <i class="tk">&gt;</i> <i class="tn">120</i>:</span>
+<span id="L82" data-l="82">        name <i class="tk">=</i> name[<i class="tk">-</i><i class="tn">120</i>:]</span>
+<span id="L83" data-l="83">    <i class="tk">return</i> name <i class="tk">or</i> <i class="ts">"upload"</i></span>
+<span id="L84" data-l="84"></span>
+<span id="L85" data-l="85"></span>
+<span id="L86" data-l="86" class="used"><i class="tk">def</i> <i class="tf">build_object_key</i>(workspace_id: <i class="tn">object</i>, source_id: <i class="tn">object</i>, filename: <i class="tn">str</i>) -&gt; <i class="tn">str</i>:</span>
+<span id="L87" data-l="87">    <i class="tc">"""Return the S3 key for an uploaded file (ADR-0017)."""</i></span>
+<span id="L88" data-l="88">    <i class="tk">return</i> <i class="tk">f</i><i class="ts">"</i><i class="tn">{</i>workspace_id<i class="tn">}</i><i class="ts">/sources/</i><i class="tn">{</i>source_id<i class="tn">}</i><i class="ts">/</i><i class="tn">{</i>filename<i class="tn">}</i><i class="ts">"</i></span>
+<span id="L89" data-l="89"></span>
+<span id="L90" data-l="90"></span>
+<span id="L91" data-l="91"><i class="tk">def</i> <i class="tf">_is_pdf</i>(data: <i class="tn">bytes</i>) -&gt; <i class="tn">bool</i>:</span>
+<span id="L92" data-l="92">    <i class="tk">return</i> data.<i class="tf">startswith</i>(PDF_HEADER)</span>
+<span id="L93" data-l="93"></span>
+<span id="L94" data-l="94"></span>
+<span id="L95" data-l="95"><i class="tk">def</i> <i class="tf">_is_docx</i>(data: <i class="tn">bytes</i>) -&gt; <i class="tn">bool</i>:</span>
+<span id="L96" data-l="96">    <i class="tc">"""A DOCX is a zip archive that contains `word/document.xml`."""</i></span>
+<span id="L97" data-l="97">    <i class="tk">if</i> <i class="tk">not</i> data.<i class="tf">startswith</i>(ZIP_HEADER):</span>
+<span id="L98" data-l="98">        <i class="tk">return</i> <i class="tn">False</i></span>
+<span id="L99" data-l="99">    <i class="tk">try</i>:</span>
+<span id="L100" data-l="100">        <i class="tk">with</i> zipfile.<i class="tf">ZipFile</i>(<i class="tf">BytesIO</i>(data)) <i class="tk">as</i> archive:</span>
+<span id="L101" data-l="101">            <i class="tk">return</i> <i class="ts">"word/document.xml"</i> <i class="tk">in</i> archive.<i class="tf">namelist</i>()</span>
+<span id="L102" data-l="102">    <i class="tk">except</i> zipfile.BadZipFile:</span>
+<span id="L103" data-l="103">        <i class="tk">return</i> <i class="tn">False</i></span>
+<span id="L104" data-l="104"></span>
+<span id="L105" data-l="105"></span>
+<span id="L106" data-l="106"><i class="tk">def</i> <i class="tf">_is_utf8</i>(data: <i class="tn">bytes</i>) -&gt; <i class="tn">bool</i>:</span>
+<span id="L107" data-l="107">    <i class="tc">"""Decode the whole file as UTF-8 using an incremental decoder."""</i></span>
+<span id="L108" data-l="108">    decoder <i class="tk">=</i> codecs.<i class="tf">getincrementaldecoder</i>(<i class="ts">"utf-8"</i>)()</span>
+<span id="L109" data-l="109">    <i class="tk">try</i>:</span>
+<span id="L110" data-l="110">        decoder.<i class="tf">decode</i>(data, final<i class="tk">=</i><i class="tn">True</i>)</span>
+<span id="L111" data-l="111">    <i class="tk">except</i> <i class="tn">UnicodeDecodeError</i>:</span>
+<span id="L112" data-l="112">        <i class="tk">return</i> <i class="tn">False</i></span>
+<span id="L113" data-l="113">    <i class="tk">return</i> <i class="tn">True</i></span>
+<span id="L114" data-l="114"></span>
+<span id="L115" data-l="115"></span>
+<span id="L116" data-l="116" class="used"><i class="tk">def</i> <i class="tf">detect_kind</i>(filename: <i class="tn">str</i>, data: <i class="tn">bytes</i>) -&gt; FileKind <i class="tk">|</i> <i class="tn">None</i>:</span>
+<span id="L117" data-l="117">    <i class="tc">"""Return the file kind when the content matches the extension, else None."""</i></span>
+<span id="L118" data-l="118">    suffix <i class="tk">=</i> <i class="ts">"."</i> <i class="tk">+</i> filename.<i class="tf">rsplit</i>(<i class="ts">"."</i>, maxsplit<i class="tk">=</i><i class="tn">1</i>)[<i class="tk">-</i><i class="tn">1</i>].<i class="tf">lower</i>() <i class="tk">if</i> <i class="ts">"."</i> <i class="tk">in</i> filename <i class="tk">else</i> <i class="ts">""</i></span>
+<span id="L119" data-l="119">    kind <i class="tk">=</i> EXTENSION_KINDS.<i class="tf">get</i>(suffix)</span>
+<span id="L120" data-l="120">    <i class="tk">if</i> kind <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L121" data-l="121">        <i class="tk">return</i> <i class="tn">None</i></span>
+<span id="L122" data-l="122"></span>
+<span id="L123" data-l="123">    <i class="tk">if</i> kind <i class="tk">is</i> FileKind.PDF:</span>
+<span id="L124" data-l="124" class="used">        <i class="tk">return</i> kind <i class="tk">if</i> <i class="tf">_is_pdf</i>(data) <i class="tk">else</i> <i class="tn">None</i></span>
+<span id="L125" data-l="125">    <i class="tk">if</i> kind <i class="tk">is</i> FileKind.DOCX:</span>
+<span id="L126" data-l="126">        <i class="tk">return</i> kind <i class="tk">if</i> <i class="tf">_is_docx</i>(data) <i class="tk">else</i> <i class="tn">None</i></span>
+<span id="L127" data-l="127">    <i class="tk">return</i> kind <i class="tk">if</i> <i class="tf">_is_utf8</i>(data) <i class="tk">else</i> <i class="tn">None</i></span>
+<span id="L128" data-l="128"></span>
+<span id="L129" data-l="129"></span>
+<span id="L130" data-l="130"><i class="tk">def</i> <i class="tf">validate_upload</i>(filename: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i>, data: <i class="tn">bytes</i>) -&gt; ValidatedUpload:</span>
+<span id="L131" data-l="131">    <i class="tc">"""Check size, extension, and content, returning the accepted upload."""</i></span>
+<span id="L132" data-l="132">    <i class="tk">if</i> <i class="tf">len</i>(data) <i class="tk">&gt;</i> MAX_UPLOAD_BYTES:</span>
+<span id="L133" data-l="133">        <i class="tk">raise</i> <i class="tf">FileTooLargeError</i>(<i class="ts">"File is larger than 20 MB"</i>)</span>
+<span id="L134" data-l="134"></span>
+<span id="L135" data-l="135">    safe_name <i class="tk">=</i> <i class="tf">safe_filename</i>(filename)</span>
+<span id="L136" data-l="136">    suffix <i class="tk">=</i> <i class="ts">"."</i> <i class="tk">+</i> safe_name.<i class="tf">rsplit</i>(<i class="ts">"."</i>, maxsplit<i class="tk">=</i><i class="tn">1</i>)[<i class="tk">-</i><i class="tn">1</i>].<i class="tf">lower</i>() <i class="tk">if</i> <i class="ts">"."</i> <i class="tk">in</i> safe_name <i class="tk">else</i> <i class="ts">""</i></span>
+<span id="L137" data-l="137">    expected <i class="tk">=</i> EXTENSION_KINDS.<i class="tf">get</i>(suffix)</span>
+<span id="L138" data-l="138">    <i class="tk">if</i> expected <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L139" data-l="139">        <i class="tk">raise</i> <i class="tf">UploadError</i>(</span>
+<span id="L140" data-l="140">            <i class="ts">"Unsupported file type. Allowed: PDF, DOCX, TXT, Markdown, CSV"</i>,</span>
+<span id="L141" data-l="141">            details<i class="tk">=</i>{<i class="ts">"allowed"</i>: [<i class="ts">".pdf"</i>, <i class="ts">".docx"</i>, <i class="ts">".txt"</i>, <i class="ts">".md"</i>, <i class="ts">".markdown"</i>, <i class="ts">".csv"</i>]},</span>
+<span id="L142" data-l="142">        )</span>
+<span id="L143" data-l="143"></span>
+<span id="L144" data-l="144" class="used">    kind <i class="tk">=</i> <i class="tf">detect_kind</i>(safe_name, data)</span>
+<span id="L145" data-l="145">    <i class="tk">if</i> kind <i class="tk">is</i> <i class="tn">None</i>:</span>
+<span id="L146" data-l="146">        <i class="tk">if</i> expected <i class="tk">in</i> (FileKind.TEXT, FileKind.MARKDOWN, FileKind.CSV):</span>
+<span id="L147" data-l="147">            <i class="tk">raise</i> <i class="tf">UploadError</i>(</span>
+<span id="L148" data-l="148">                <i class="ts">"File must be UTF-8 (in Excel: Save As → CSV UTF-8)"</i>,</span>
+<span id="L149" data-l="149">                details<i class="tk">=</i>{<i class="ts">"filename"</i>: safe_name},</span>
+<span id="L150" data-l="150">            )</span>
+<span id="L151" data-l="151">        <i class="tk">raise</i> <i class="tf">UploadError</i>(</span>
+<span id="L152" data-l="152">            <i class="ts">"File content does not match its file type"</i>,</span>
+<span id="L153" data-l="153">            details<i class="tk">=</i>{<i class="ts">"filename"</i>: safe_name},</span>
+<span id="L154" data-l="154">        )</span>
+<span id="L155" data-l="155"></span>
+<span id="L156" data-l="156">    <i class="tk">return</i> <i class="tf">ValidatedUpload</i>(data<i class="tk">=</i>data, filename<i class="tk">=</i>safe_name, kind<i class="tk">=</i>kind)</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← ফিরে যান: ","all":"← সব ফাইল","allHref":"/bn/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা"}],["$","h1",null,{"className":"path","children":"kothok/backend/app/modules/sources/upload.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"ফাইলের মানচিত্র"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"ছবি, পাশে সরানো যায়","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 154","style":{"--w":"950px"},"role":"group","aria-label":"ফাইলের মানচিত্র","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"যারা এই ফাইল ব্যবহার করে"}],false,[["$","path","kothok/backend/app/modules/sources/router.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 54C304 54 300 84 350 84"}],["$","path","kothok/backend/app/modules/sources/service.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 114C304 114 300 84 350 84"}]],[],[["$","$L11","kothok/backend/app/modules/sources/router.py",{"href":"/bn/files/kothok/backend/app/modules/sources/router-py/","aria-label":"kothok/backend/app/modules/sources/router.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":59,"className":"mono","children":"sources/router.py"}]]}]}],["$","$L11","kothok/backend/app/modules/sources/service.py",{"href":"/bn/files/kothok/backend/app/modules/sources/service-py/","aria-label":"kothok/backend/app/modules/sources/service.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":119,"className":"mono","children":"sources/service.py"}]]}]}]],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":60,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":89,"className":"mono","children":"sources/upload.py"}]]}],[]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"যারা এই ফাইল ব্যবহার করে"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/modules/sources/router.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/backend/app/modules/sources/router-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/sources/router.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/15-uploads-storage/#pic-w-15","children":["ধাপে ধাপে দেখুন",": ","Upload আর ফাইল রাখা"]}]}]]}],["$","li","kothok/backend/app/modules/sources/service.py",{"children":[["$","$L11",null,{"href":"/bn/files/kothok/backend/app/modules/sources/service-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/sources/service.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/bn/lessons/15-uploads-storage/#pic-w-15","children":["ধাপে ধাপে দেখুন",": ","Upload আর ফাইল রাখা"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"এই ফাইল যাদের ব্যবহার করে"}],["$","p",null,{"className":"note","children":"আমাদের উদাহরণে কেউ না"}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"যেখানে বোঝানো আছে"}],["$","ul",null,{"children":[["$","li","15",{"children":[["$","$L11",null,{"href":"/bn/lessons/15-uploads-storage/","children":"Upload আর ফাইল রাখা"}],["$","small",null,{"children":"পর্ব 4: জ্ঞান ভেতরে যায়"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"হলুদ লাইনগুলো কোনো পাঠে বোঝানো আছে।"}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/app/modules/sources/upload-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"bn","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"upload.py · Kothok শিখুন"}],["$","meta","1",{"name":"description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/modules/sources/upload.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/sources/upload-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/sources/upload-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/app/modules/sources/upload-py/"}],["$","meta","5",{"property":"og:title","content":"upload.py"}],["$","meta","6",{"property":"og:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/modules/sources/upload.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/app/modules/sources/upload-py/"}],["$","meta","8",{"property":"og:site_name","content":"Kothok শিখুন"}],["$","meta","9",{"property":"og:locale","content":"bn_BD"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"upload.py"}],["$","meta","13",{"name":"twitter:description","content":"Project-এর একটা ফাইল, এই সাইট তৈরির সময় কপি করা: kothok/backend/app/modules/sources/upload.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"

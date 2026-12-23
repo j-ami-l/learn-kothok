@@ -1,0 +1,139 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+22:"ViewportBoundary"
+23:I[1453,["$4"],"$22"]
+24:"MetadataBoundary"
+25:I[1453,["$4"],"$24"]
+26:"$Sreact.suspense"
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok-learning/mini-kothok/compose.yml"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 454","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],["$","text",null,{"className":"elabel","x":129,"y":"16","children":"Used by"}],["$","text",null,{"className":"elabel","x":821,"y":"16","children":"This file uses"}],[["$","path","kothok-learning/mini-kothok/migrate.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 144C304 144 300 234 350 234"}],["$","path","kothok-learning/mini-kothok/app/main.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 204C304 204 300 234 350 234"}],["$","path","kothok-learning/mini-kothok/deploy/Caddyfile",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 264C304 264 300 234 350 234"}],["$","path","kothok-learning/mini-kothok/backup-drill.sh",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M254 324C304 324 300 234 350 234"}]],[["$","path","kothok-learning/mini-kothok/db/init/01-roles.sh",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 234C650 234 646 54 696 54"}],["$","path","kothok-learning/mini-kothok/migrate.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 234C650 234 646 114 696 114"}],["$","path","kothok-learning/mini-kothok/app/db.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 234C650 234 646 174 696 174"}],["$","path","kothok-learning/mini-kothok/app/main.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 234C650 234 646 234 696 234"}],["$","path","kothok-learning/mini-kothok/app/worker.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 234C650 234 646 294 696 294"}],["$","path","kothok-learning/mini-kothok/compose.override.yml",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 234C650 234 646 354 696 354"}],["$","path","kothok-learning/mini-kothok/compose.prod.yml",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 234C650 234 646 414 696 414"}]],[["$","$L11","kothok-learning/mini-kothok/migrate.py",{"href":"/en/files/kothok-learning/mini-kothok/migrate-py/","aria-label":"kothok-learning/mini-kothok/migrate.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":120,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":149,"className":"mono","children":"mini-kothok/migrate.py"}]]}]}],["$","$L11","kothok-learning/mini-kothok/app/main.py",{"href":"/en/files/kothok-learning/mini-kothok/app/main-py/","aria-label":"kothok-learning/mini-kothok/app/main.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":180,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":209,"className":"mono","children":"app/main.py"}]]}]}],["$","$L11","kothok-learning/mini-kothok/deploy/Caddyfile",{"href":"/en/files/kothok-learning/mini-kothok/deploy/Caddyfile/","aria-label":"kothok-learning/mini-kothok/deploy/Caddyfile","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":240,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":269,"className":"mono","children":"deploy/Caddyfile"}]]}]}],["$","$L11","kothok-learning/mini-kothok/backup-drill.sh",{"href":"/en/files/kothok-learning/mini-kothok/backup-drill-sh/","aria-label":"kothok-learning/mini-kothok/backup-drill.sh","children":"$L12"}]],"$L13",["$L14","$L15","$L16","$L17","$L18","$L19","$L1a"]]}]}]]}],"$L1b"],"$L1c"],"$L1d"]}]],["$L1e","$L1f"],"$L20"]}],"p":"$@21","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok-learning/mini-kothok/compose-yml","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L23",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L25",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$26",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"compose.yml · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok-learning/mini-kothok/compose.yml"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/compose-yml/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/compose-yml/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok-learning/mini-kothok/compose-yml/"}],["$","meta","5",{"property":"og:title","content":"compose.yml"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok-learning/mini-kothok/compose.yml"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok-learning/mini-kothok/compose-yml/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"compose.yml"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok-learning/mini-kothok/compose.yml"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@27","v":null,"s":"$9"}},"u":"$@28","b":"lfW25zm14Lmi4-rPI6Xy8"}
+2c:I[1453,["$4"],"OutletBoundary"]
+12:["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":4,"y":300,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":129,"y":329,"className":"mono","children":"mini-kothok/backup-drill.sh"}]]}]
+13:["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":210,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":239,"className":"mono","children":"mini-kothok/compose.yml"}]]}]
+14:["$","$L11","kothok-learning/mini-kothok/db/init/01-roles.sh",{"href":"/en/files/kothok-learning/mini-kothok/db/init/01-roles-sh/","aria-label":"kothok-learning/mini-kothok/db/init/01-roles.sh","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"init/01-roles.sh"}]]}]}]
+15:["$","$L11","kothok-learning/mini-kothok/migrate.py",{"href":"/en/files/kothok-learning/mini-kothok/migrate-py/","aria-label":"kothok-learning/mini-kothok/migrate.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":90,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":119,"className":"mono","children":"mini-kothok/migrate.py"}]]}]}]
+16:["$","$L11","kothok-learning/mini-kothok/app/db.py",{"href":"/en/files/kothok-learning/mini-kothok/app/db-py/","aria-label":"kothok-learning/mini-kothok/app/db.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":150,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":179,"className":"mono","children":"app/db.py"}]]}]}]
+17:["$","$L11","kothok-learning/mini-kothok/app/main.py",{"href":"/en/files/kothok-learning/mini-kothok/app/main-py/","aria-label":"kothok-learning/mini-kothok/app/main.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":210,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":239,"className":"mono","children":"app/main.py"}]]}]}]
+18:["$","$L11","kothok-learning/mini-kothok/app/worker.py",{"href":"/en/files/kothok-learning/mini-kothok/app/worker-py/","aria-label":"kothok-learning/mini-kothok/app/worker.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":270,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":299,"className":"mono","children":"app/worker.py"}]]}]}]
+19:["$","$L11","kothok-learning/mini-kothok/compose.override.yml",{"href":"/en/files/kothok-learning/mini-kothok/compose-override-yml/","aria-label":"kothok-learning/mini-kothok/compose.override.yml","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":330,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":359,"className":"mono","children":"…kothok/compose.override.yml"}]]}]}]
+1a:["$","$L11","kothok-learning/mini-kothok/compose.prod.yml",{"href":"/en/files/kothok-learning/mini-kothok/compose-prod-yml/","aria-label":"kothok-learning/mini-kothok/compose.prod.yml","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":390,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":419,"className":"mono","children":"mini-kothok/compose.prod.yml"}]]}]}]
+1b:["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/migrate.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/migrate-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/migrate.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/08-compose/#pic-w-08","children":["see it step by step",": ","Docker Compose"]}]}]]}],["$","li","kothok-learning/mini-kothok/app/main.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/app/main-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/main.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/42-system-design/#pic-w-42","children":["see it step by step",": ","System design, all together"]}]}]]}],["$","li","kothok-learning/mini-kothok/deploy/Caddyfile",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/deploy/Caddyfile/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/deploy/Caddyfile"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/43-deployment/#pic-w-43","children":["see it step by step",": ","Deployment: VPS, HTTPS, Vercel"]}]}]]}],["$","li","kothok-learning/mini-kothok/backup-drill.sh",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/backup-drill-sh/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/backup-drill.sh"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/44-operations/#pic-w-44","children":["see it step by step",": ","Operations: backup, load test, incidents"]}]}]]}]]}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","ul",null,{"children":[["$","li","kothok-learning/mini-kothok/db/init/01-roles.sh",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/db/init/01-roles-sh/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/db/init/01-roles.sh"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/08-compose/#pic-w-08","children":["see it step by step",": ","Docker Compose"]}]}]]}],["$","li","kothok-learning/mini-kothok/migrate.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/migrate-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/migrate.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/08-compose/#pic-w-08","children":["see it step by step",": ","Docker Compose"]}]}]]}],["$","li","kothok-learning/mini-kothok/app/db.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/app/db-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/db.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/08-compose/#pic-w-08","children":["see it step by step",": ","Docker Compose"]}]}]]}],["$","li","kothok-learning/mini-kothok/app/main.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/app/main-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/main.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/42-system-design/#pic-w-42","children":["see it step by step",": ","System design, all together"]}]}]]}],["$","li","kothok-learning/mini-kothok/app/worker.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/app/worker-py/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/app/worker.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/42-system-design/#pic-w-42","children":["see it step by step",": ","System design, all together"]}]}]]}],["$","li","kothok-learning/mini-kothok/compose.override.yml",{"children":[["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/compose-override-yml/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/compose.override.yml"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/43-deployment/#pic-w-43","children":["see it step by step",": ","Deployment: VPS, HTTPS, Vercel"]}]}]]}],["$","li","kothok-learning/mini-kothok/compose.prod.yml",{"children":["$L29","$L2a"]}]]}]]}]]}]
+1c:["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","08",{"children":[["$","$L11",null,{"href":"/en/lessons/08-compose/","children":"Docker Compose"}],["$","small",null,{"children":"Part 2: Docker"}]]}],["$","li","42",{"children":[["$","$L11",null,{"href":"/en/lessons/42-system-design/","children":"System design, all together"}],["$","small",null,{"children":"Part 9: Ship it"}]]}],["$","li","43",{"children":[["$","$L11",null,{"href":"/en/lessons/43-deployment/","children":"Deployment: VPS, HTTPS, Vercel"}],["$","small",null,{"children":"Part 9: Ship it"}]]}],["$","li","44",{"children":[["$","$L11",null,{"href":"/en/lessons/44-operations/","children":"Operations: backup, load test, incidents"}],["$","small",null,{"children":"Part 9: Ship it"}]]}]]}]]}]}]
+2b:T2703,<span id="L1" data-l="1"><i class="tk">name</i><i class="tk">:</i> <i class="ts">mini-kothok</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">services</i><i class="tk">:</i></span>
+<span id="L4" data-l="4" class="used">  <i class="tk">db</i><i class="tk">:</i></span>
+<span id="L5" data-l="5" class="used">    <i class="tk">image</i><i class="tk">:</i> <i class="ts">pgvector/pgvector:0.8.7-pg17-trixie</i></span>
+<span id="L6" data-l="6">    <i class="tk">restart</i><i class="tk">:</i> <i class="ts">unless-stopped</i></span>
+<span id="L7" data-l="7">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L8" data-l="8">      <i class="tk">POSTGRES_DB</i><i class="tk">:</i> <i class="ts">mini</i></span>
+<span id="L9" data-l="9">      <i class="tk">POSTGRES_USER</i><i class="tk">:</i> <i class="ts">admin</i></span>
+<span id="L10" data-l="10">      <i class="tk">POSTGRES_PASSWORD</i><i class="tk">:</i> <i class="ts">${ADMIN_PASSWORD:?copy .env.example to .env}</i></span>
+<span id="L11" data-l="11">      <i class="tk">APP_PASSWORD</i><i class="tk">:</i> <i class="ts">${APP_PASSWORD:?copy .env.example to .env}</i></span>
+<span id="L12" data-l="12">    <i class="tk">volumes</i><i class="tk">:</i></span>
+<span id="L13" data-l="13" class="used">      - <i class="ts">db-data:/var/lib/postgresql/data</i></span>
+<span id="L14" data-l="14">      - <i class="ts">./db/init:/docker-entrypoint-initdb.d:ro</i></span>
+<span id="L15" data-l="15">    <i class="tk">healthcheck</i><i class="tk">:</i></span>
+<span id="L16" data-l="16">      <i class="tc"># TCP, so it stays unhealthy until the init script finishes</i></span>
+<span id="L17" data-l="17" class="used">      <i class="tk">test</i><i class="tk">:</i> [<i class="ts">"CMD-SHELL"</i>, <i class="ts">"pg_isready -h 127.0.0.1 -U admin -d mini"</i>]</span>
+<span id="L18" data-l="18">      <i class="tk">interval</i><i class="tk">:</i> <i class="ts">3s</i></span>
+<span id="L19" data-l="19">      <i class="tk">timeout</i><i class="tk">:</i> <i class="ts">3s</i></span>
+<span id="L20" data-l="20">      <i class="tk">retries</i><i class="tk">:</i> <i class="tn">15</i></span>
+<span id="L21" data-l="21">    <i class="tk">mem_limit</i><i class="tk">:</i> <i class="ts">256m</i></span>
+<span id="L22" data-l="22"></span>
+<span id="L23" data-l="23" class="used">  <i class="tk">redis</i><i class="tk">:</i></span>
+<span id="L24" data-l="24">    <i class="tk">image</i><i class="tk">:</i> <i class="ts">redis:8.12.2-alpine</i></span>
+<span id="L25" data-l="25">    <i class="tk">restart</i><i class="tk">:</i> <i class="ts">unless-stopped</i></span>
+<span id="L26" data-l="26">    <i class="tk">command</i><i class="tk">:</i> [<i class="ts">"redis-server"</i>, <i class="ts">"--appendonly"</i>, <i class="ts">"yes"</i>]</span>
+<span id="L27" data-l="27">    <i class="tk">volumes</i><i class="tk">:</i></span>
+<span id="L28" data-l="28">      - <i class="ts">redis-data:/data</i></span>
+<span id="L29" data-l="29">    <i class="tk">healthcheck</i><i class="tk">:</i></span>
+<span id="L30" data-l="30">      <i class="tk">test</i><i class="tk">:</i> [<i class="ts">"CMD"</i>, <i class="ts">"redis-cli"</i>, <i class="ts">"ping"</i>]</span>
+<span id="L31" data-l="31">      <i class="tk">interval</i><i class="tk">:</i> <i class="ts">3s</i></span>
+<span id="L32" data-l="32">      <i class="tk">timeout</i><i class="tk">:</i> <i class="ts">3s</i></span>
+<span id="L33" data-l="33">      <i class="tk">retries</i><i class="tk">:</i> <i class="tn">10</i></span>
+<span id="L34" data-l="34">    <i class="tk">mem_limit</i><i class="tk">:</i> <i class="ts">64m</i></span>
+<span id="L35" data-l="35"></span>
+<span id="L36" data-l="36">  <i class="tc"># Runs once, then stops</i></span>
+<span id="L37" data-l="37" class="used">  <i class="tk">migrate</i><i class="tk">:</i></span>
+<span id="L38" data-l="38">    <i class="tk">build</i><i class="tk">:</i> <i class="tn">.</i></span>
+<span id="L39" data-l="39">    <i class="tk">command</i><i class="tk">:</i> [<i class="ts">"python"</i>, <i class="ts">"migrate.py"</i>]</span>
+<span id="L40" data-l="40">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L41" data-l="41">      <i class="tk">ADMIN_DATABASE_URL</i><i class="tk">:</i> <i class="ts">postgresql://admin:${ADMIN_PASSWORD}@db:5432/mini</i></span>
+<span id="L42" data-l="42">    <i class="tk">depends_on</i><i class="tk">:</i></span>
+<span id="L43" data-l="43">      <i class="tk">db</i><i class="tk">:</i></span>
+<span id="L44" data-l="44">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L45" data-l="45"></span>
+<span id="L46" data-l="46" class="used">  <i class="tk">api</i><i class="tk">:</i></span>
+<span id="L47" data-l="47" class="used">    <i class="tk">build</i><i class="tk">:</i> <i class="tn">.</i></span>
+<span id="L48" data-l="48">    <i class="tk">restart</i><i class="tk">:</i> <i class="ts">unless-stopped</i></span>
+<span id="L49" data-l="49">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L50" data-l="50" class="used">      <i class="tk">DATABASE_URL</i><i class="tk">:</i> <i class="ts">postgresql://app:${APP_PASSWORD}@db:5432/mini</i></span>
+<span id="L51" data-l="51">      <i class="tk">REDIS_URL</i><i class="tk">:</i> <i class="ts">redis://redis:6379/0</i></span>
+<span id="L52" data-l="52">      <i class="tk">SESSION_SECRET</i><i class="tk">:</i> <i class="ts">${SESSION_SECRET:?copy .env.example to .env}</i></span>
+<span id="L53" data-l="53">      <i class="tk">PAGE_ORIGIN</i><i class="tk">:</i> <i class="ts">http://localhost:8100</i></span>
+<span id="L54" data-l="54">      <i class="tk">FAKE_LLM_MS</i><i class="tk">:</i> <i class="ts">${FAKE_LLM_MS:-400}</i></span>
+<span id="L55" data-l="55">    <i class="tk">depends_on</i><i class="tk">:</i></span>
+<span id="L56" data-l="56">      <i class="tk">redis</i><i class="tk">:</i></span>
+<span id="L57" data-l="57">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L58" data-l="58">      <i class="tk">migrate</i><i class="tk">:</i></span>
+<span id="L59" data-l="59" class="used">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_completed_successfully</i></span>
+<span id="L60" data-l="60">    <i class="tk">healthcheck</i><i class="tk">:</i></span>
+<span id="L61" data-l="61">      <i class="tk">test</i><i class="tk">:</i> [<i class="ts">"CMD"</i>, <i class="ts">"python"</i>, <i class="ts">"-c"</i>, <i class="ts">"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"</i>]</span>
+<span id="L62" data-l="62">      <i class="tk">interval</i><i class="tk">:</i> <i class="ts">5s</i></span>
+<span id="L63" data-l="63">      <i class="tk">timeout</i><i class="tk">:</i> <i class="ts">3s</i></span>
+<span id="L64" data-l="64">      <i class="tk">retries</i><i class="tk">:</i> <i class="tn">10</i></span>
+<span id="L65" data-l="65">    <i class="tk">mem_limit</i><i class="tk">:</i> <i class="ts">256m</i></span>
+<span id="L66" data-l="66"></span>
+<span id="L67" data-l="67" class="used">  <i class="tc"># Same image as api, different command</i></span>
+<span id="L68" data-l="68" class="used">  <i class="tk">worker</i><i class="tk">:</i></span>
+<span id="L69" data-l="69" class="used">    <i class="tk">build</i><i class="tk">:</i> <i class="tn">.</i></span>
+<span id="L70" data-l="70" class="used">    <i class="tk">restart</i><i class="tk">:</i> <i class="ts">unless-stopped</i></span>
+<span id="L71" data-l="71" class="used">    <i class="tk">command</i><i class="tk">:</i> [<i class="ts">"arq"</i>, <i class="ts">"app.worker.WorkerSettings"</i>]</span>
+<span id="L72" data-l="72">    <i class="tk">environment</i><i class="tk">:</i></span>
+<span id="L73" data-l="73">      <i class="tk">DATABASE_URL</i><i class="tk">:</i> <i class="ts">postgresql://app:${APP_PASSWORD}@db:5432/mini</i></span>
+<span id="L74" data-l="74">      <i class="tk">REDIS_URL</i><i class="tk">:</i> <i class="ts">redis://redis:6379/0</i></span>
+<span id="L75" data-l="75">      <i class="tc"># Tests use the same engine, without the waiting</i></span>
+<span id="L76" data-l="76">      <i class="tk">FAKE_LLM_MS</i><i class="tk">:</i> <i class="ts">"0"</i></span>
+<span id="L77" data-l="77">    <i class="tk">depends_on</i><i class="tk">:</i></span>
+<span id="L78" data-l="78">      <i class="tk">redis</i><i class="tk">:</i></span>
+<span id="L79" data-l="79">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_healthy</i></span>
+<span id="L80" data-l="80">      <i class="tk">migrate</i><i class="tk">:</i></span>
+<span id="L81" data-l="81">        <i class="tk">condition</i><i class="tk">:</i> <i class="ts">service_completed_successfully</i></span>
+<span id="L82" data-l="82">    <i class="tk">healthcheck</i><i class="tk">:</i></span>
+<span id="L83" data-l="83" class="used">      <i class="tk">test</i><i class="tk">:</i> [<i class="ts">"CMD"</i>, <i class="ts">"arq"</i>, <i class="ts">"--check"</i>, <i class="ts">"app.worker.WorkerSettings"</i>]</span>
+<span id="L84" data-l="84">      <i class="tk">interval</i><i class="tk">:</i> <i class="ts">30s</i></span>
+<span id="L85" data-l="85">      <i class="tk">start_interval</i><i class="tk">:</i> <i class="ts">3s</i></span>
+<span id="L86" data-l="86">      <i class="tk">start_period</i><i class="tk">:</i> <i class="ts">15s</i></span>
+<span id="L87" data-l="87">      <i class="tk">timeout</i><i class="tk">:</i> <i class="ts">10s</i></span>
+<span id="L88" data-l="88">    <i class="tk">mem_limit</i><i class="tk">:</i> <i class="ts">256m</i></span>
+<span id="L89" data-l="89"></span>
+<span id="L90" data-l="90"><i class="tk">volumes</i><i class="tk">:</i></span>
+<span id="L91" data-l="91">  <i class="tk">db-data</i><i class="tk">:</i></span>
+<span id="L92" data-l="92">  <i class="tk">redis-data</i><i class="tk">:</i></span>1d:[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$2b"}}]}]]
+1e:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+1f:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+20:["$","$L2c",null,{"children":["$","$26",null,{"name":"Next.MetadataOutlet","children":"$@2d"}]}]
+28:true
+9:300
+29:["$","$L11",null,{"href":"/en/files/kothok-learning/mini-kothok/compose-prod-yml/","children":["$","code",null,{"children":"kothok-learning/mini-kothok/compose.prod.yml"}]}]
+2a:["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/43-deployment/#pic-w-43","children":["see it step by step",": ","Deployment: VPS, HTTPS, Vercel"]}]}]
+2d:null
+9:C
+b:"$undefined"
+7:"$undefined"
+27:"$undefined"
+21:"$undefined"

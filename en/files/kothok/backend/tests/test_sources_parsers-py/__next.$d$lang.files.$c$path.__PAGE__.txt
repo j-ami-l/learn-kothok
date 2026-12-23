@@ -1,0 +1,190 @@
+3:"$Sreact.fragment"
+4:"/learn-kothok/_next/static/chunks/3ar099z381p2s.js"
+5:I[95779,["$4"],"default"]
+6:I[85355,["$4"],"default"]
+d:"/learn-kothok/_next/static/chunks/41hxciiwng-je.js"
+e:"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js"
+f:"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js"
+10:I[89881,["$d","$e","$f"],"BackLink"]
+11:I[82157,["$d","$e","$f"],"SiteLink"]
+17:"ViewportBoundary"
+18:I[1453,["$4"],"$17"]
+19:"MetadataBoundary"
+1a:I[1453,["$4"],"$19"]
+1b:"$Sreact.suspense"
+8:X
+8:C
+9:X
+12:T493e,<span id="L1" data-l="1"><i class="tc">"""Unit tests for file parsers and legacy Bangla detection (F2-3 Slice B)."""</i></span>
+<span id="L2" data-l="2"></span>
+<span id="L3" data-l="3"><i class="tk">from</i> <i class="tn">__future__</i> <i class="tk">import</i> annotations</span>
+<span id="L4" data-l="4"></span>
+<span id="L5" data-l="5"><i class="tk">import</i> zipfile</span>
+<span id="L6" data-l="6"><i class="tk">from</i> io <i class="tk">import</i> BytesIO</span>
+<span id="L7" data-l="7"></span>
+<span id="L8" data-l="8"><i class="tk">import</i> pytest</span>
+<span id="L9" data-l="9"><i class="tk">from</i> docx <i class="tk">import</i> Document</span>
+<span id="L10" data-l="10"><i class="tk">from</i> pypdf <i class="tk">import</i> PdfWriter</span>
+<span id="L11" data-l="11"><i class="tk">from</i> pypdf.generic <i class="tk">import</i> ArrayObject, DictionaryObject, NameObject, StreamObject</span>
+<span id="L12" data-l="12"></span>
+<span id="L13" data-l="13"><i class="tk">from</i> app.modules.sources.parsers <i class="tk">import</i> (</span>
+<span id="L14" data-l="14">    MAX_EXTRACTED_CHARS,</span>
+<span id="L15" data-l="15">    NO_TEXT_ERROR,</span>
+<span id="L16" data-l="16">    PermanentParseError,</span>
+<span id="L17" data-l="17">    detect_legacy_bangla,</span>
+<span id="L18" data-l="18">    parse_file,</span>
+<span id="L19" data-l="19">)</span>
+<span id="L20" data-l="20"><i class="tk">from</i> app.modules.sources.upload <i class="tk">import</i> FileKind</span>
+<span id="L21" data-l="21"></span>
+<span id="L22" data-l="22"></span>
+<span id="L23" data-l="23"><i class="tk">def</i> <i class="tf">_make_pdf_bytes</i>(text: <i class="tn">str</i>, <i class="tk">*</i>, font_name: <i class="tn">str</i> <i class="tk">=</i> <i class="ts">"/Helvetica"</i>) -&gt; <i class="tn">bytes</i>:</span>
+<span id="L24" data-l="24">    <i class="tc">"""Build a minimal single-page PDF in memory with the given text and /BaseFont."""</i></span>
+<span id="L25" data-l="25">    writer <i class="tk">=</i> <i class="tf">PdfWriter</i>()</span>
+<span id="L26" data-l="26">    page <i class="tk">=</i> writer.<i class="tf">add_blank_page</i>(width<i class="tk">=</i><i class="tn">400</i>, height<i class="tk">=</i><i class="tn">400</i>)</span>
+<span id="L27" data-l="27">    font <i class="tk">=</i> <i class="tf">DictionaryObject</i>(</span>
+<span id="L28" data-l="28">        {</span>
+<span id="L29" data-l="29">            <i class="tf">NameObject</i>(<i class="ts">"/Type"</i>): <i class="tf">NameObject</i>(<i class="ts">"/Font"</i>),</span>
+<span id="L30" data-l="30">            <i class="tf">NameObject</i>(<i class="ts">"/Subtype"</i>): <i class="tf">NameObject</i>(<i class="ts">"/Type1"</i>),</span>
+<span id="L31" data-l="31">            <i class="tf">NameObject</i>(<i class="ts">"/BaseFont"</i>): <i class="tf">NameObject</i>(font_name),</span>
+<span id="L32" data-l="32">        }</span>
+<span id="L33" data-l="33">    )</span>
+<span id="L34" data-l="34">    font_ref <i class="tk">=</i> writer.<i class="tf">_add_object</i>(font)</span>
+<span id="L35" data-l="35">    page[<i class="tf">NameObject</i>(<i class="ts">"/Resources"</i>)] <i class="tk">=</i> <i class="tf">DictionaryObject</i>(</span>
+<span id="L36" data-l="36">        {<i class="tf">NameObject</i>(<i class="ts">"/Font"</i>): <i class="tf">DictionaryObject</i>({<i class="tf">NameObject</i>(<i class="ts">"/F1"</i>): font_ref})}</span>
+<span id="L37" data-l="37">    )</span>
+<span id="L38" data-l="38">    escaped <i class="tk">=</i> text.<i class="tf">replace</i>(<i class="ts">"\\"</i>, <i class="ts">"\\\\"</i>).<i class="tf">replace</i>(<i class="ts">"("</i>, <i class="ts">"\\("</i>).<i class="tf">replace</i>(<i class="ts">")"</i>, <i class="ts">"\\)"</i>)</span>
+<span id="L39" data-l="39">    stream <i class="tk">=</i> <i class="tf">StreamObject</i>()</span>
+<span id="L40" data-l="40">    stream.<i class="tf">set_data</i>(<i class="tk">f</i><i class="ts">"BT /F1 12 Tf 50 350 Td (</i><i class="tn">{</i>escaped<i class="tn">}</i><i class="ts">) Tj ET"</i>.<i class="tf">encode</i>(<i class="ts">"cp1252"</i>))</span>
+<span id="L41" data-l="41">    page[<i class="tf">NameObject</i>(<i class="ts">"/Contents"</i>)] <i class="tk">=</i> <i class="tf">ArrayObject</i>([writer.<i class="tf">_add_object</i>(stream)])</span>
+<span id="L42" data-l="42">    buf <i class="tk">=</i> <i class="tf">BytesIO</i>()</span>
+<span id="L43" data-l="43">    writer.<i class="tf">write</i>(buf)</span>
+<span id="L44" data-l="44">    <i class="tk">return</i> buf.<i class="tf">getvalue</i>()</span>
+<span id="L45" data-l="45"></span>
+<span id="L46" data-l="46"></span>
+<span id="L47" data-l="47"><i class="tk">def</i> <i class="tf">_make_docx_bytes</i>(text: <i class="tn">str</i>, <i class="tk">*</i>, font_name: <i class="tn">str</i> <i class="tk">|</i> <i class="tn">None</i> <i class="tk">=</i> <i class="tn">None</i>) -&gt; <i class="tn">bytes</i>:</span>
+<span id="L48" data-l="48">    doc <i class="tk">=</i> <i class="tf">Document</i>()</span>
+<span id="L49" data-l="49">    para <i class="tk">=</i> doc.<i class="tf">add_paragraph</i>()</span>
+<span id="L50" data-l="50">    run <i class="tk">=</i> para.<i class="tf">add_run</i>(text)</span>
+<span id="L51" data-l="51">    <i class="tk">if</i> font_name <i class="tk">is</i> <i class="tk">not</i> <i class="tn">None</i>:</span>
+<span id="L52" data-l="52">        run.font.name <i class="tk">=</i> font_name</span>
+<span id="L53" data-l="53">    buf <i class="tk">=</i> <i class="tf">BytesIO</i>()</span>
+<span id="L54" data-l="54">    doc.<i class="tf">save</i>(buf)</span>
+<span id="L55" data-l="55">    <i class="tk">return</i> buf.<i class="tf">getvalue</i>()</span>
+<span id="L56" data-l="56"></span>
+<span id="L57" data-l="57"></span>
+<span id="L58" data-l="58"><i class="tk">def</i> <i class="tf">test_legacy_bangla_detector_cases</i>() -&gt; <i class="tn">None</i>:</span>
+<span id="L59" data-l="59">    <i class="tc">"""Detect Bijoy fonts (including subset prefixes) and fallback ratio without false positives."""</i></span>
+<span id="L60" data-l="60">    <i class="tc"># Unicode Bangla -&gt; False</i></span>
+<span id="L61" data-l="61">    <i class="tk">assert</i> <i class="tf">detect_legacy_bangla</i>(<i class="ts">"আমাদের দোকানে সব পণ্য আসল এবং ডেলিভারি ২৪ ঘণ্টায়।"</i>) <i class="tk">is</i> <i class="tn">False</i></span>
+<span id="L62" data-l="62">    <i class="tc"># Plain English -&gt; False</i></span>
+<span id="L63" data-l="63">    <i class="tk">assert</i> <i class="tf">detect_legacy_bangla</i>(<i class="ts">"Our store delivers across Dhaka within 24 hours."</i>) <i class="tk">is</i> <i class="tn">False</i></span>
+<span id="L64" data-l="64">    <i class="tc"># Mixed Bangla + English Unicode -&gt; False</i></span>
+<span id="L65" data-l="65">    <i class="tk">assert</i> <i class="tf">detect_legacy_bangla</i>(<i class="ts">"Cash on Delivery (ক্যাশ অন ডেলিভারি) available in Dhaka."</i>) <i class="tk">is</i> <i class="tn">False</i></span>
+<span id="L66" data-l="66">    <i class="tc"># Bijoy font sample (with PDF subset prefix) -&gt; True</i></span>
+<span id="L67" data-l="67">    <i class="tk">assert</i> <i class="tf">detect_legacy_bangla</i>(<i class="ts">"Avgv‡`i †`vKvb"</i>, fonts<i class="tk">=</i>[<i class="ts">"/ABCDEF+SutonnyMJ"</i>]) <i class="tk">is</i> <i class="tn">True</i></span>
+<span id="L68" data-l="68">    <i class="tk">assert</i> <i class="tf">detect_legacy_bangla</i>(<i class="ts">"Avgv‡`i †`vKvb"</i>, fonts<i class="tk">=</i>[<i class="ts">"NikoshMJ"</i>]) <i class="tk">is</i> <i class="tn">True</i></span>
+<span id="L69" data-l="69">    <i class="tc"># Unicode Bangla in a Unicode font whose name also ends in "MJ" -&gt; False</i></span>
+<span id="L70" data-l="70">    <i class="tk">assert</i> (</span>
+<span id="L71" data-l="71">        <i class="tf">detect_legacy_bangla</i>(<i class="ts">"ঢাকা ডেলিভারি চার্জ ৬০ টাকা এবং ২৪ ঘণ্টা লাগে"</i>, fonts<i class="tk">=</i>[<i class="ts">"SutonnyOMJ"</i>]) <i class="tk">is</i> <i class="tn">False</i></span>
+<span id="L72" data-l="72">    )</span>
+<span id="L73" data-l="73">    <i class="tc"># All-caps English price list -&gt; False</i></span>
+<span id="L74" data-l="74">    caps_csv <i class="tk">=</i> <i class="ts">"SKU,PRODUCT,PRICE,STOCK\nTSH-001,COTTON TSHIRT,450,YES\nPNT-002,DENIM PANT,1200,NO"</i></span>
+<span id="L75" data-l="75">    <i class="tk">assert</i> <i class="tf">detect_legacy_bangla</i>(caps_csv) <i class="tk">is</i> <i class="tn">False</i></span>
+<span id="L76" data-l="76">    <i class="tc"># Bijoy text without font metadata (letter-ratio backup) -&gt; True</i></span>
+<span id="L77" data-l="77">    <i class="tk">assert</i> <i class="tf">detect_legacy_bangla</i>(<i class="ts">"Avgv‡`i †`vKv‡b me cY¨ Avmj Ges †Wwjfvwi 24 NÈvq|"</i>) <i class="tk">is</i> <i class="tn">True</i></span>
+<span id="L78" data-l="78"></span>
+<span id="L79" data-l="79"></span>
+<span id="L80" data-l="80"><i class="tk">def</i> <i class="tf">test_parse_text_nfc_normalization_and_empty</i>() -&gt; <i class="tn">None</i>:</span>
+<span id="L81" data-l="81">    <i class="tc">"""TXT/MD/CSV text is NFC-normalized; empty files raise PermanentParseError."""</i></span>
+<span id="L82" data-l="82">    <i class="tc"># Decomposed Bangla + combining mark (NFD-like) -&gt; NFC</i></span>
+<span id="L83" data-l="83">    decomposed <i class="tk">=</i> <i class="ts">"ক\u09beজ"</i></span>
+<span id="L84" data-l="84">    pages <i class="tk">=</i> <i class="tf">parse_file</i>(FileKind.TEXT, decomposed.<i class="tf">encode</i>(<i class="ts">"utf-8"</i>))</span>
+<span id="L85" data-l="85">    <i class="tk">assert</i> <i class="tf">len</i>(pages) <i class="tk">==</i> <i class="tn">1</i></span>
+<span id="L86" data-l="86">    <i class="tk">assert</i> pages[<i class="tn">0</i>].text <i class="tk">==</i> <i class="ts">"কাজ"</i></span>
+<span id="L87" data-l="87">    <i class="tk">assert</i> pages[<i class="tn">0</i>].is_legacy_bangla <i class="tk">is</i> <i class="tn">False</i></span>
+<span id="L88" data-l="88"></span>
+<span id="L89" data-l="89">    <i class="tk">with</i> pytest.<i class="tf">raises</i>(PermanentParseError, match<i class="tk">=</i>NO_TEXT_ERROR):</span>
+<span id="L90" data-l="90">        <i class="tf">parse_file</i>(FileKind.TEXT, <i class="tk">b</i><i class="ts">"   \n  "</i>)</span>
+<span id="L91" data-l="91"></span>
+<span id="L92" data-l="92"></span>
+<span id="L93" data-l="93"><i class="tk">def</i> <i class="tf">test_parse_pdf_extracts_text_and_detects_subset_bijoy_font</i>() -&gt; <i class="tn">None</i>:</span>
+<span id="L94" data-l="94">    <i class="tc">"""PDF parser extracts text, detects subset-prefixed Bijoy fonts, and rejects empty/locked."""</i></span>
+<span id="L95" data-l="95">    pdf_english <i class="tk">=</i> <i class="tf">_make_pdf_bytes</i>(<i class="ts">"Hello Kothok store"</i>, font_name<i class="tk">=</i><i class="ts">"/Helvetica"</i>)</span>
+<span id="L96" data-l="96">    pages <i class="tk">=</i> <i class="tf">parse_file</i>(FileKind.PDF, pdf_english)</span>
+<span id="L97" data-l="97">    <i class="tk">assert</i> <i class="tf">len</i>(pages) <i class="tk">==</i> <i class="tn">1</i></span>
+<span id="L98" data-l="98">    <i class="tk">assert</i> <i class="ts">"Hello Kothok store"</i> <i class="tk">in</i> pages[<i class="tn">0</i>].text</span>
+<span id="L99" data-l="99">    <i class="tk">assert</i> pages[<i class="tn">0</i>].is_legacy_bangla <i class="tk">is</i> <i class="tn">False</i></span>
+<span id="L100" data-l="100"></span>
+<span id="L101" data-l="101" class="used">    pdf_bijoy <i class="tk">=</i> <i class="tf">_make_pdf_bytes</i>(<i class="ts">"Avgv‡`i"</i>, font_name<i class="tk">=</i><i class="ts">"/ABCDEF+SutonnyMJ"</i>)</span>
+<span id="L102" data-l="102">    bijoy_pages <i class="tk">=</i> <i class="tf">parse_file</i>(FileKind.PDF, pdf_bijoy)</span>
+<span id="L103" data-l="103">    <i class="tk">assert</i> <i class="tf">len</i>(bijoy_pages) <i class="tk">==</i> <i class="tn">1</i></span>
+<span id="L104" data-l="104">    <i class="tk">assert</i> bijoy_pages[<i class="tn">0</i>].is_legacy_bangla <i class="tk">is</i> <i class="tn">True</i></span>
+<span id="L105" data-l="105"></span>
+<span id="L106" data-l="106" class="used">    <i class="tc"># Scanned / blank PDF -&gt; NO_TEXT_ERROR</i></span>
+<span id="L107" data-l="107">    writer <i class="tk">=</i> <i class="tf">PdfWriter</i>()</span>
+<span id="L108" data-l="108">    writer.<i class="tf">add_blank_page</i>(width<i class="tk">=</i><i class="tn">200</i>, height<i class="tk">=</i><i class="tn">200</i>)</span>
+<span id="L109" data-l="109">    blank_buf <i class="tk">=</i> <i class="tf">BytesIO</i>()</span>
+<span id="L110" data-l="110">    writer.<i class="tf">write</i>(blank_buf)</span>
+<span id="L111" data-l="111">    <i class="tk">with</i> pytest.<i class="tf">raises</i>(PermanentParseError, match<i class="tk">=</i>NO_TEXT_ERROR):</span>
+<span id="L112" data-l="112">        <i class="tf">parse_file</i>(FileKind.PDF, blank_buf.<i class="tf">getvalue</i>())</span>
+<span id="L113" data-l="113"></span>
+<span id="L114" data-l="114">    <i class="tc"># Password-protected PDF -&gt; PermanentParseError</i></span>
+<span id="L115" data-l="115">    enc_writer <i class="tk">=</i> <i class="tf">PdfWriter</i>()</span>
+<span id="L116" data-l="116">    enc_writer.<i class="tf">add_blank_page</i>(width<i class="tk">=</i><i class="tn">200</i>, height<i class="tk">=</i><i class="tn">200</i>)</span>
+<span id="L117" data-l="117">    enc_writer.<i class="tf">encrypt</i>(<i class="ts">"secret"</i>)</span>
+<span id="L118" data-l="118">    enc_buf <i class="tk">=</i> <i class="tf">BytesIO</i>()</span>
+<span id="L119" data-l="119">    enc_writer.<i class="tf">write</i>(enc_buf)</span>
+<span id="L120" data-l="120">    <i class="tk">with</i> pytest.<i class="tf">raises</i>(PermanentParseError, match<i class="tk">=</i><i class="ts">"password-protected"</i>):</span>
+<span id="L121" data-l="121">        <i class="tf">parse_file</i>(FileKind.PDF, enc_buf.<i class="tf">getvalue</i>())</span>
+<span id="L122" data-l="122"></span>
+<span id="L123" data-l="123"></span>
+<span id="L124" data-l="124"><i class="tk">def</i> <i class="tf">test_parse_docx_extracts_text_and_checks_zip_size</i>() -&gt; <i class="tn">None</i>:</span>
+<span id="L125" data-l="125">    <i class="tc">"""DOCX parser extracts text, checks run font names, and enforces uncompressed size limit."""</i></span>
+<span id="L126" data-l="126">    docx_unicode <i class="tk">=</i> <i class="tf">_make_docx_bytes</i>(<i class="ts">"আমাদের ডেলিভারি চার্জ ৬০ টাকা।"</i>)</span>
+<span id="L127" data-l="127">    pages <i class="tk">=</i> <i class="tf">parse_file</i>(FileKind.DOCX, docx_unicode)</span>
+<span id="L128" data-l="128">    <i class="tk">assert</i> <i class="tf">len</i>(pages) <i class="tk">==</i> <i class="tn">1</i></span>
+<span id="L129" data-l="129">    <i class="tk">assert</i> <i class="ts">"৬০ টাকা"</i> <i class="tk">in</i> pages[<i class="tn">0</i>].text</span>
+<span id="L130" data-l="130">    <i class="tk">assert</i> pages[<i class="tn">0</i>].is_legacy_bangla <i class="tk">is</i> <i class="tn">False</i></span>
+<span id="L131" data-l="131"></span>
+<span id="L132" data-l="132">    docx_bijoy <i class="tk">=</i> <i class="tf">_make_docx_bytes</i>(<i class="ts">"Avgv‡`i †Wwjfvwi"</i>, font_name<i class="tk">=</i><i class="ts">"SutonnyMJ"</i>)</span>
+<span id="L133" data-l="133">    <i class="tk">assert</i> <i class="tf">parse_file</i>(FileKind.DOCX, docx_bijoy)[<i class="tn">0</i>].is_legacy_bangla <i class="tk">is</i> <i class="tn">True</i></span>
+<span id="L134" data-l="134"></span>
+<span id="L135" data-l="135">    <i class="tc"># Bijoy font set only on the Normal style, not on the run -&gt; True</i></span>
+<span id="L136" data-l="136">    style_doc <i class="tk">=</i> <i class="tf">Document</i>()</span>
+<span id="L137" data-l="137">    style_doc.styles[<i class="ts">"Normal"</i>].font.name <i class="tk">=</i> <i class="ts">"SutonnyMJ"</i></span>
+<span id="L138" data-l="138">    style_doc.<i class="tf">add_paragraph</i>(<i class="ts">"Avgv‡`i †Wwjfvwi"</i>)</span>
+<span id="L139" data-l="139">    style_buf <i class="tk">=</i> <i class="tf">BytesIO</i>()</span>
+<span id="L140" data-l="140">    style_doc.<i class="tf">save</i>(style_buf)</span>
+<span id="L141" data-l="141">    <i class="tk">assert</i> <i class="tf">parse_file</i>(FileKind.DOCX, style_buf.<i class="tf">getvalue</i>())[<i class="tn">0</i>].is_legacy_bangla <i class="tk">is</i> <i class="tn">True</i></span>
+<span id="L142" data-l="142"></span>
+<span id="L143" data-l="143">    <i class="tc"># Corrupt DOCX</i></span>
+<span id="L144" data-l="144">    <i class="tk">with</i> pytest.<i class="tf">raises</i>(PermanentParseError, match<i class="tk">=</i><i class="ts">"Could not read DOCX"</i>):</span>
+<span id="L145" data-l="145">        <i class="tf">parse_file</i>(FileKind.DOCX, <i class="tk">b</i><i class="ts">"not-a-zip"</i>)</span>
+<span id="L146" data-l="146"></span>
+<span id="L147" data-l="147">    <i class="tc"># Exceeds 5M chars limit</i></span>
+<span id="L148" data-l="148">    huge_text <i class="tk">=</i> <i class="tk">b</i><i class="ts">"a"</i> <i class="tk">*</i> (MAX_EXTRACTED_CHARS <i class="tk">+</i> <i class="tn">1</i>)</span>
+<span id="L149" data-l="149">    <i class="tk">with</i> pytest.<i class="tf">raises</i>(PermanentParseError, match<i class="tk">=</i><i class="ts">"5 million"</i>):</span>
+<span id="L150" data-l="150">        <i class="tf">parse_file</i>(FileKind.TEXT, huge_text)</span>
+<span id="L151" data-l="151"></span>
+<span id="L152" data-l="152">    <i class="tc"># Zip-bomb guard (simulate uncompressed &gt; 100 MB using monkeypatch? test real corrupt/small)</i></span>
+<span id="L153" data-l="153">    buf <i class="tk">=</i> <i class="tf">BytesIO</i>()</span>
+<span id="L154" data-l="154">    <i class="tk">with</i> zipfile.<i class="tf">ZipFile</i>(buf, <i class="ts">"w"</i>) <i class="tk">as</i> zf:</span>
+<span id="L155" data-l="155">        zf.<i class="tf">writestr</i>(<i class="ts">"word/document.xml"</i>, <i class="ts">"&lt;invalid/&gt;"</i>)</span>
+<span id="L156" data-l="156">    <i class="tk">with</i> pytest.<i class="tf">raises</i>(PermanentParseError, match<i class="tk">=</i><i class="ts">"Could not read DOCX"</i>):</span>
+<span id="L157" data-l="157">        <i class="tf">parse_file</i>(FileKind.DOCX, buf.<i class="tf">getvalue</i>())</span>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$L10",null,{"label":"← Back to: ","all":"← All files","allHref":"/en/files/"}],["$","article",null,{"className":"wide","children":[["$","p",null,{"className":"where","children":"A file of the project, copied when this website was built"}],["$","h1",null,{"className":"path","children":"kothok/backend/tests/test_sources_parsers.py"}],[[["$","figure",null,{"className":"viz connections","children":[["$","figcaption",null,{"children":"Map of the files"}],["$","div",null,{"className":"scroll","tabIndex":0,"role":"region","aria-label":"Diagram, can be scrolled","children":["$","svg",null,{"className":"seen","viewBox":"0 0 950 94","style":{"--w":"950px"},"role":"group","aria-label":"Map of the files","children":[["$","defs",null,{"children":["$","marker",null,{"id":"fc","viewBox":"0 0 8 8","refX":"7","refY":"4","markerWidth":"12","markerHeight":"12","markerUnits":"userSpaceOnUse","orient":"auto","children":["$","path",null,{"d":"M0 .8 7 4 0 7.2z"}]}]}],false,["$","text",null,{"className":"elabel","x":821,"y":"16","children":"This file uses"}],[],[["$","path","kothok/backend/app/modules/sources/parsers.py",{"className":"edge flowing","markerEnd":"url(#fc)","d":"M600 54C650 54 646 54 696 54"}]],[],["$","g",null,{"className":"node k-knowledge","children":[["$","rect",null,{"x":350,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":475,"y":59,"className":"mono","children":"…sts/test_sources_parsers.py"}]]}],[["$","$L11","kothok/backend/app/modules/sources/parsers.py",{"href":"/en/files/kothok/backend/app/modules/sources/parsers-py/","aria-label":"kothok/backend/app/modules/sources/parsers.py","children":["$","g",null,{"className":"node k-program","children":[["$","rect",null,{"x":696,"y":30,"width":250,"height":48,"rx":"8"}],["$","text",null,{"x":821,"y":59,"className":"mono","children":"sources/parsers.py"}]]}]}]]]}]}]]}],["$","div",null,{"className":"links","children":[["$","section",null,{"children":[["$","h2",null,{"children":"Used by"}],["$","p",null,{"className":"note","children":"nothing in our examples"}]]}],["$","section",null,{"children":[["$","h2",null,{"children":"This file uses"}],["$","ul",null,{"children":[["$","li","kothok/backend/app/modules/sources/parsers.py",{"children":[["$","$L11",null,{"href":"/en/files/kothok/backend/app/modules/sources/parsers-py/","children":["$","code",null,{"children":"kothok/backend/app/modules/sources/parsers.py"}]}],["$","small",null,{"children":["$","$L11",null,{"href":"/en/lessons/17-parsing-bangla/#pic-w-17","children":["see it step by step",": ","Parsing and Bangla text"]}]}]]}]]}]]}]]}]],["$","div",null,{"className":"links","children":["$","section",null,{"children":[["$","h2",null,{"children":"Explained in"}],["$","ul",null,{"children":[["$","li","17",{"children":[["$","$L11",null,{"href":"/en/lessons/17-parsing-bangla/","children":"Parsing and Bangla text"}],["$","small",null,{"children":"Part 4: Knowledge in"}]]}]]}]]}]}]],[["$","p",null,{"className":"note","children":"Yellow lines are explained in a lesson."}],["$","div",null,{"className":"code src","children":["$","pre",null,{"tabIndex":0,"dangerouslySetInnerHTML":{"__html":"$12"}}]}]]]}]],["$L13","$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"path","t":"c","k":"kothok/backend/tests/test_sources_parsers-py","s":[]},"h":131168,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"files","h":262208,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["fonts"]},"h":393264,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":262224,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"test_sources_parsers.py · Learn Kothok"}],["$","meta","1",{"name":"description","content":"A file of the project, copied when this website was built: kothok/backend/tests/test_sources_parsers.py"}],["$","link","2",{"rel":"canonical","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/tests/test_sources_parsers-py/"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/tests/test_sources_parsers-py/"}],["$","link","4",{"rel":"alternate","hrefLang":"bn","href":"https://j-ami-l.github.io/learn-kothok/bn/files/kothok/backend/tests/test_sources_parsers-py/"}],["$","meta","5",{"property":"og:title","content":"test_sources_parsers.py"}],["$","meta","6",{"property":"og:description","content":"A file of the project, copied when this website was built: kothok/backend/tests/test_sources_parsers.py"}],["$","meta","7",{"property":"og:url","content":"https://j-ami-l.github.io/learn-kothok/en/files/kothok/backend/tests/test_sources_parsers-py/"}],["$","meta","8",{"property":"og:site_name","content":"Learn Kothok"}],["$","meta","9",{"property":"og:locale","content":"en_US"}],["$","meta","10",{"property":"og:type","content":"article"}],["$","meta","11",{"name":"twitter:card","content":"summary"}],["$","meta","12",{"name":"twitter:title","content":"test_sources_parsers.py"}],["$","meta","13",{"name":"twitter:description","content":"A file of the project, copied when this website was built: kothok/backend/tests/test_sources_parsers.py"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1c","v":null,"s":"$9"}},"u":"$@1d","b":"lfW25zm14Lmi4-rPI6Xy8"}
+1e:I[1453,["$4"],"OutletBoundary"]
+13:["$","script","script-0",{"src":"/learn-kothok/_next/static/chunks/1ixzjmhk6c5aj.js","async":true}]
+14:["$","script","script-1",{"src":"/learn-kothok/_next/static/chunks/22vz619wq7qtn.js","async":true}]
+15:["$","$L1e",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+16:"$undefined"
